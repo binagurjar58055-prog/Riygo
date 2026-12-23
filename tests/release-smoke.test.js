@@ -32,6 +32,7 @@ for (const role of roles) {
 assert.match(app, /function appRoleAllowed\(role\)/, 'Authenticated role gate missing');
 assert.match(app, /const portalStaffLogin=!!requestedAppRole&&requestedAppRole!=='customer'/, 'Staff portals must require an existing authorized staff login');
 assert.match(app, /riygo-role-portal-style/, 'Staff portal must hide customer shopping UI');
+assert.match(app, /#customerArea,body\[data-portal-role\]:not\(\[data-portal-role=customer\]\) #kycArea/, 'Staff portals must hide customer-only shopping and KYC sections');
 assert.match(app, /पोर्टल लॉगिन/, 'Staff portals must display a role-specific login title');
 assert.match(app, /if\(\$\('authSignup'\)\)\$\('authSignup'\)\.hidden=true/, 'Staff portals must not offer customer self-signup');
 assert.match(app, /\$\('authSignup'\)\.hidden=portalStaffLogin/, 'Staff portal must remain login-only after logout');
