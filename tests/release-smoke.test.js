@@ -23,6 +23,7 @@ for (const role of roles) {
   assert.ok(fs.existsSync(portalPath), 'Missing portal entry: ' + portalPath);
   const portal = fs.readFileSync(portalPath, 'utf8');
   assert.ok(portal.includes('riygoApp=' + role), 'Portal routes to the wrong role: ' + role);
+  assert.ok(portal.includes('../../?riygoApp=' + role), 'Portal must redirect to the RiyGo root with the correct role: ' + role);
   assert.match(workflow, new RegExp('id: ' + role + '\\b'), 'APK workflow missing ' + role);
   assert.ok(app.includes(role + ':'), 'Role access mapping missing ' + role);
 }
