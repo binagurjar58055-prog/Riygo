@@ -39,7 +39,7 @@ assert.match(app, /shopkeeperApplicantPortal/, 'Shopkeeper portal must allow con
 assert.match(schema, /create policy "shop owner create application" on public\.shops for insert with check \(owner_id=auth\.uid\(\) and approved=false and membership_active=false\)/, 'Shopkeeper application must rely on pending-only owner RLS policy');
 assert.match(app, /approved:false,membership_active:false,is_open:false/, 'Shopkeeper self-application must never self-approve or activate membership');
 assert.match(app, /shopkeeper:\['merchant','customer'\]/, 'Shopkeeper portal must allow customer-role applicants before approval');
-assert.match(app, /\$\('authSignup'\)\.hidden=portalStaffLogin&&!shopkeeperApplicantPortal/, 'Only Shopkeeper portal may retain applicant signup after logout');
+assert.match(app, /\$\('authSignup'\)\.hidden=portalStaffLogin&&!applicantSignupPortal/, 'Applicant signup must be enabled only on Shopkeeper and Careers portals');
 assert.match(app, /if\(\$\('authReset'\)\)\$\('authReset'\)\.hidden=false/, 'Staff users must retain password recovery');
 assert.match(app, /केवल पहले से स्वीकृत और अधिकृत अकाउंट से लॉगिन करें/, 'Staff login must explain approval-only access');
 assert.match(app, /admin:\['admin'\]/, 'Admin app must not admit Super Admin');
@@ -70,6 +70,7 @@ assert.match(workflow, /APP_ROLE:\s*\$\{\{ matrix\.id \}\}/, 'APK build must set
 assert.match(workflow, /assembleDebug/, 'Android debug APK build step missing');
 
 const recruitmentMigration = fs.readFileSync('supabase/migrations/20261224_employee_recruitment_applications.sql', 'utf8');
+const recruitmentHardening = fs.readFileSync('supabase/migrations/20261224_employee_recruitment_privilege_hardening.sql', 'utf8');
 assert.ok(fs.existsSync('portals/careers/index.html'), 'Separate Careers portal entry missing');
 assert.match(fs.readFileSync('portals/careers/index.html', 'utf8'), /riygoApp=careers/, 'Careers portal route missing');
 assert.match(app, /careers:\['customer'\]/, 'Careers portal must allow applicants with customer-role accounts');
@@ -81,5 +82,8 @@ assert.match(recruitmentMigration, /alter table public\.employee_applications en
 assert.match(recruitmentMigration, /alter table public\.employee_application_documents enable row level security/i, 'Employee documents must have RLS enabled');
 assert.match(recruitmentMigration, /public\.employee_documents_applicant_or_hr_read|employee_documents_applicant_or_hr_read/, 'Employee documents need private applicant/HR access policy');
 assert.match(recruitmentMigration, /values \('employee-documents','employee-documents',false,5242880/, 'Employee documents bucket must be private and size-limited');
+assert.match(recruitmentHardening, /revoke update on public\.employee_applications from authenticated/i, 'Applicants must not edit their own HR review status');
+assert.match(recruitmentHardening, /grant update \(status, review_note, reviewed_by, reviewed_at, updated_at\)/i, 'HR must have only review-column updates');
+assert.match(recruitmentHardening, /storage_path like .*application_id/i, 'Uploaded documents must be bound to the applicant and application folder');
 
-console.log('RiyGo release smoke checks passed: 9 portal entry points, 9 APK roles, strict Admin/Super Admin role gates, dashboard handlers, authenticated COD checkout guard, demo-order guard, OTP hook, auth UI, and no service-role secret.');
+console.log('RiyGo release smoke checks passed: 9 role apps plus Careers recruitment, HR review, employee document privacy, role gates, checkout guards, OTP, auth UI, and no service-role secret.');
