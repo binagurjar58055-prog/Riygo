@@ -69,3 +69,7 @@ GitHub Actions deploys the site to GitHub Pages on pushes to main. Check the lat
 - Merchant accounts cannot self-publish products; a database trigger enforces this server-side.
 - HR/payroll, Area/City Manager and generative AI company-management modules remain clearly marked as not operational; no demo metrics are presented as live data.
 - Signed-out users see the account-first screen.
+
+ 
+## Operations modules
+RiyGo starts with empty operational records. Customer, merchant, store staff, rider, support, finance, HR, manager and admin dashboards use role-scoped database records. No demo business data is seeded. COD checkout is guarded by an explicitly active service zone and real approved products/shops. Online payments, SMS OTP, bank payouts and generative AI are not enabled.
