@@ -12,6 +12,9 @@ on:
       - 'portals/**'
 permissions:
   contents: read
+concurrency:
+  group: riygo-android-apks
+  cancel-in-progress: true
 jobs:
   build:
     name: Build ${{ matrix.label }} APK
