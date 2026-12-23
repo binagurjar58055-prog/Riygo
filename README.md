@@ -12,7 +12,7 @@ RiyGo is a Jaipur-first local-shop quick-commerce web app/PWA. The current deplo
 - Server-side role assignment: public signup always creates a customer; privileged roles require Admin.
 - Role-specific routing for Customer, Shopkeeper, Store Staff, Rider, Support, Accounts and Admin.
 - Admin shop approval and membership controls.
-- Merchant product creation, inventory adjustment, product visibility and shop-order status updates.
+- Merchant product creation, inventory adjustment, product visibility, shop-order status updates and restricted product-image uploads.
 - Store staff assignment and packing status updates.
 - Admin rider assignment; riders can view and accept assigned delivery tasks.
 - Customer order history and database-backed support tickets.
@@ -27,7 +27,7 @@ RiyGo is a Jaipur-first local-shop quick-commerce web app/PWA. The current deplo
 - HR employee records/payroll, AI Company Manager automation and full HQ reporting.
 - Customer phone OTP, WhatsApp notifications and provider integrations.
 - Native Android APK: this repository currently deploys a web app/PWA, not a signed native APK.
-- Real product/brand photos: merchant product image upload/storage workflow still needs to be connected.
+- Product image upload/storage is connected for merchant uploads; real product photos still need to be added by shops.
 - End-to-end test with real merchant, rider, customer and a test order.
 
 ## Safety
