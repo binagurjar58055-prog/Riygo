@@ -232,7 +232,14 @@ if(sb){
   $('authSignup').onclick=async()=>{
     const email=$('authEmail').value.trim(),password=$('authPassword').value,name=$('authName').value.trim(),phone=$('authPhone').value.trim();
     if(!name)return toast('अकाउंट के लिए अपना पूरा नाम भरें');
-    if(!email||password.length<8)return toast('ईमेल और कम से कम 8 अक्षर का पासवर्ड भरें');
+    if(!email)return toast('ईमेल भरें');
+    if(typeof window.riygoPasswordPrecheck==='function'){
+      const check=await window.riygoPasswordPrecheck(password);
+      if(!check.ok)return toast(check.message);
+      if(!check.checked)toast('लीक पासवर्ड की मुफ्त ऑनलाइन जाँच अभी उपलब्ध नहीं है; मजबूत पासवर्ड रखें।');
+    }else if(password.length<12||!/[a-z]/.test(password)||!/[A-Z]/.test(password)||!/[0-9]/.test(password)||!/[!@#$%^&*()_+\\-=\\[\\]{};':"\\\\|<>?,./`~]/.test(password)){
+      return toast('पासवर्ड 12+ अक्षर, छोटा-बड़ा अक्षर, नंबर और विशेष चिन्ह वाला रखें।');
+    }
     $('authStatus').textContent='अकाउंट बनाया जा रहा है…';
     const {data,error}=await sb.auth.signUp({email,password,options:{data:{full_name:name,phone},emailRedirectTo:location.origin+location.pathname}});
     if(error){$('authStatus').textContent='Signup error: '+error.message;return}
