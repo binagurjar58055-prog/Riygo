@@ -34,8 +34,11 @@ assert.match(app, /const portalStaffLogin=!!requestedAppRole&&requestedAppRole!=
 assert.match(app, /riygo-role-portal-style/, 'Staff portal must hide customer shopping UI');
 assert.match(app, /#customerArea,body\[data-portal-role\]:not\(\[data-portal-role=customer\]\) #kycArea/, 'Staff portals must hide customer-only shopping and KYC sections');
 assert.match(app, /पोर्टल लॉगिन/, 'Staff portals must display a role-specific login title');
-assert.match(app, /if\(\$\('authSignup'\)\)\$\('authSignup'\)\.hidden=true/, 'Staff portals must not offer customer self-signup');
-assert.match(app, /\$\('authSignup'\)\.hidden=portalStaffLogin/, 'Staff portal must remain login-only after logout');
+assert.match(app, /shopkeeperApplicantPortal/, 'Shopkeeper portal must allow controlled applicant onboarding');
+assert.match(app, /shop owner create application/, 'Shopkeeper application must rely on pending-only owner RLS policy');
+assert.match(app, /approved:false,membership_active:false,is_open:false/, 'Shopkeeper self-application must never self-approve or activate membership');
+assert.match(app, /shopkeeper:\['merchant','customer'\]/, 'Shopkeeper portal must allow customer-role applicants before approval');
+assert.match(app, /\$\('authSignup'\)\.hidden=portalStaffLogin&&!shopkeeperApplicantPortal/, 'Only Shopkeeper portal may retain applicant signup after logout');
 assert.match(app, /if\(\$\('authReset'\)\)\$\('authReset'\)\.hidden=false/, 'Staff users must retain password recovery');
 assert.match(app, /केवल पहले से स्वीकृत और अधिकृत अकाउंट से लॉगिन करें/, 'Staff login must explain approval-only access');
 assert.match(app, /admin:\['admin'\]/, 'Admin app must not admit Super Admin');
