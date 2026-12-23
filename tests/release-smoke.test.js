@@ -138,4 +138,11 @@ assert.match(workforcePanel, /attendanceButton\.disabled=true/, 'Attendance subm
 assert.match(app, /function riygoToday\(\)[\s\S]*?timeZone:'Asia\/Kolkata'/, 'Attendance dates must use Jaipur local calendar date');
 assert.doesNotMatch(app, /attendance_date:new Date\(\)\.toISOString\(\)\.slice\(0,10\)/, 'Attendance must not use UTC date at Jaipur midnight');
 
+const financePanel = app.slice(app.indexOf('async function loadFinanceDashboard(){'), app.indexOf('async function loadAdminOperations(){'));
+assert.match(financePanel, /support_tickets/, 'Finance must load refund requests from Support');
+assert.match(financePanel, /data-refund-review/, 'Finance must offer a review record action for each refund ticket');
+assert.match(financePanel, /support_ticket:/, 'Finance review records must link back to their support ticket');
+assert.match(financePanel, /status:'pending'/, 'Refund review records must remain pending');
+assert.match(financePanel, /actual payout not performed/, 'Finance review must not claim that a refund was paid');
+assert.match(financePanel, /Number\.isFinite\(amount\)/, 'Finance refund amount must be validated');
 console.log('RiyGo release smoke checks passed: 9 role apps plus Careers recruitment, HR review, employee document privacy, role gates, checkout guards, OTP, auth UI, and no service-role secret.');
