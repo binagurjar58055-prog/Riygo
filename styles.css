@@ -42,3 +42,9 @@ body:not(.is-authenticated) #authLogout,body:not(.is-authenticated) #profileSave
 .riygo-help-form{display:flex;gap:6px;padding:10px;border-top:1px solid var(--line)}
 .riygo-help-form input{min-width:0;flex:1;border:1px solid var(--line);border-radius:9px;padding:9px}
 .riygo-help-form button{border:0;background:var(--g);color:#fff;border-radius:9px;padding:8px 12px;font-weight:700}
+
+
+/* Keep the signed-out experience focused on account access only. */
+body:not(.is-authenticated) .top .head > :not(.brand) { display: none !important; }
+body:not(.is-authenticated) main.wrap.auth-locked > :not(#accountPanel) { display: none !important; }
+body:not(.is-authenticated) #accountPanel { display: block !important; }
