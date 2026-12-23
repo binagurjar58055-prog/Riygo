@@ -261,7 +261,7 @@ async function showAuth(user){
   db.role=authRole;save();renderRole();loadMyNotifications();if(['merchant','store_staff','rider','support','accounts','area_manager','city_manager'].includes(authRole))loadMyWorkforcePanel();$('cartCount').textContent=db.cart.reduce((n,x)=>n+x.qty,0);
   if(authRole==='customer'){loadCustomerOrders();loadCustomerTickets()}
   mountFreeHelper(authRole);
-  loadLiveCatalog();if(!['admin','super_admin'].includes(authRole))loadKycRecord();if(!localStorage.getItem('riygo_onboarding_'+user.id))showFirstRunGuide(user);
+  if(authRole==='customer')loadLiveCatalog();if(!['admin','super_admin'].includes(authRole))loadKycRecord();if(!localStorage.getItem('riygo_onboarding_'+user.id))showFirstRunGuide(user);
   out.textContent='लॉगिन: '+(user.email||'Account')+' · आपका डेटा सुरक्षित रूप से सेव है · भूमिका: '+authRole;
 }
 if(sb){
