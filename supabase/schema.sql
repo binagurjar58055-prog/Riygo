@@ -188,3 +188,78 @@ create policy "audit admin read only" on public.audit_logs for select using (pub
 -- IMPORTANT: create orders, decrement inventory, split multi-shop orders, calculate fees,
 -- and initiate payment only through a trusted server-side Edge Function/transaction.
 -- Do not expose service-role keys or allow clients to set paid/refunded statuses.
+
+
+-- Hardening: profile creation and protected platform-controlled fields.
+create or replace function public.handle_new_user()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  insert into public.profiles (id, full_name, phone, role, active)
+  values (
+    new.id,
+    coalesce(new.raw_user_meta_data->>'full_name',''),
+    nullif(new.phone,''),
+    'customer',
+    true
+  )
+  on conflict (id) do nothing;
+  return new;
+end;
+$$;
+
+drop trigger if exists on_auth_user_created on auth.users;
+create trigger on_auth_user_created
+after insert on auth.users
+for each row execute procedure public.handle_new_user();
+
+create or replace function public.protect_profile_privileges()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if auth.uid() is not null and not public.is_admin() then
+    new.role := old.role;
+    new.active := old.active;
+  end if;
+  new.updated_at := now();
+  return new;
+end;
+$$;
+
+drop trigger if exists protect_profile_privileges on public.profiles;
+create trigger protect_profile_privileges
+before update on public.profiles
+for each row execute procedure public.protect_profile_privileges();
+
+create or replace function public.protect_shop_approval()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if auth.uid() is not null and not public.is_admin() then
+    new.approved := old.approved;
+    new.membership_active := old.membership_active;
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists protect_shop_approval on public.shops;
+create trigger protect_shop_approval
+before update on public.shops
+for each row execute procedure public.protect_shop_approval();
+
+-- A browser must never create arbitrary totals or mark orders paid.
+-- Only trusted server-side order functions (service role) may create orders.
+drop policy if exists "customer creates own order" on public.orders;
+
+-- The service-role key bypasses RLS and must exist only in server-side secrets.
+-- Never put it in app.js, index.html, or any public repository file.
