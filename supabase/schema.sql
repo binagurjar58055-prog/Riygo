@@ -1,5 +1,6 @@
--- RiyGo production database foundation for Supabase (PostgreSQL).
--- Apply only after creating a Supabase project. Never commit service-role keys.
+-- LEGACY RiyGo bootstrap snapshot for reference only.
+-- The live project is managed by Supabase migrations; do not rerun this file on the existing database.
+-- It predates the private-schema hardening and supplemental operational policies. Never commit service-role keys.
 create extension if not exists pgcrypto;
 
 create table if not exists public.profiles (
