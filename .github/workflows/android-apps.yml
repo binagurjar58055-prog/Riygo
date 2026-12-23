@@ -6,6 +6,8 @@ on:
       - '.github/workflows/android-apps.yml'
       - 'capacitor.config.json'
       - 'package.json'
+      - 'app.js'
+      - 'index.html'
 permissions:
   contents: read
 jobs:
