@@ -36,6 +36,8 @@ assert.match(app, /async function checkout\(\)[\s\S]*?if\(!sb\)/, 'Checkout must
 assert.match(app, /if\(db\.cart\.some\(x=>!x\.live\)\)/, 'Demo/local products must never be submitted as real orders');
 assert.match(app, /create-order/, 'Secure order Edge Function call missing');
 assert.match(app, /verify-delivery-otp/, 'Delivery OTP verification integration missing');
+assert.match(app, /class=\\"stockAdjustForm\\"/, 'Merchant exact stock adjustment form missing');
+assert.match(app, /Number.isFinite\(stock\).*stock<0/, 'Merchant stock must reject invalid or negative quantities');
 assert.match(app, /riygoApp/, 'Role-specific app routing missing');
 
 for (const fn of ['loadCustomerOrders','loadMerchantDashboard','loadStaffOrders','loadRiderDashboard','loadSupportDashboard','loadFinanceDashboard','loadHRDashboard','loadManagerDashboard','loadAdminOperations','loadAdminKyc']) {
