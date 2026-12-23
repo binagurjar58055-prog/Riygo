@@ -183,4 +183,7 @@ assert.match(customerOrdersPanel, /shop_orders/, 'Customers must see per-shop or
 assert.match(customerOrdersPanel, /order_items/, 'Customers must see the items in each shop order');
 assert.match(customerOrdersPanel, /delivery_tasks/, 'Customers must see the company delivery task status');
 assert.match(customerOrdersPanel, /लाइव GPS ट्रैकिंग अभी उपलब्ध नहीं/, 'Customer tracking limitations must be disclosed');
+assert.match(app, /100 ग्राम/, 'Shopkeepers must be able to list 100 gram products');
+assert.match(app, /1 किलो/, 'Shopkeepers must be able to list kilogram products');
+assert.match(app, /1 लीटर/, 'Shopkeepers must be able to list litre products');
 console.log('RiyGo release smoke checks passed: 9 role apps plus Careers recruitment, HR review, employee document privacy, role gates, checkout guards, OTP, auth UI, and no service-role secret.');
