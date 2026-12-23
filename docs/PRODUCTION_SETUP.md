@@ -107,3 +107,5 @@ The live database was created through Supabase migrations. supabase/schema.sql i
 - SMS/email delivery OTP is not connected. The zero-cost fallback is the authenticated in-app notification inbox; customer must be able to open RiyGo to view the code.
 - Rider location uses browser geolocation only while the Rider has explicitly enabled availability and keeps the app open. It is not background tracking and may stop when the browser/device suspends the page.
 - No map SDK or paid location service is used. Do not describe foreground browser location as guaranteed real-time background tracking.
+
+- Admin Operations shows each Rider's last browser-reported coordinates as a Google Maps link when the Rider is available and has granted location permission. This is a last-known foreground location, not continuous background tracking.
