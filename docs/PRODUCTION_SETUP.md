@@ -1,46 +1,69 @@
-# RiyGo production setup
+# RiyGo — production readiness and verification
 
-## What is in this repository
-The current web interface is a browser-based demo. Demo data is stored locally in the browser and is not shared between customers, shops, staff, riders, or admins. The role switch is a demo selector, not authentication or access control.
+## Current deployment
+- Public web/PWA: https://binagurjar58055-prog.github.io/Riygo/
+- GitHub repository: binagurjar58055-prog/Riygo
+- Supabase project: RiyGo, Mumbai region.
+- The latest successful GitHub Pages workflow is required before using the newest frontend.
+- This repository currently deploys a responsive web app/PWA. It does not contain a signed native Android APK.
 
-## Database foundation
-1. Create a Supabase project in the owner's account.
-2. Open SQL Editor and run `supabase/schema.sql`.
-3. Configure Auth providers and phone OTP only after the owner selects and funds a provider.
-4. Create the first Super Admin securely from the project dashboard. Never allow a public signup to choose an elevated role.
-5. Add server-side Edge Functions for merchant approval, order creation, multi-shop splitting, inventory reservation/decrement, rider assignment, OTP verification, payment webhooks, refunds, settlements and audit logging.
-6. Add automated tests for role boundaries and order/payment state transitions before production use.
+## Verified backend foundation
+- Supabase Auth email/password signup and login are connected.
+- New users are assigned the customer role by the Auth database trigger. Users cannot self-select elevated roles.
+- Profile privilege trigger protects role and active flags; non-Super-Admin admins cannot create or modify a Super Admin.
+- Active Super Admin profile exists.
+- Tables: profiles, shops, shop_staff, categories, products, favorites, orders, shop_orders, order_items, delivery_tasks, support_tickets, audit_logs.
+- RLS is enabled on the public business tables.
+- Secure create-order Edge Function is ACTIVE and requires JWT.
+- COD order RPC validates product IDs, quantities, active/open approved shops, stock and server-side prices; creates parent and per-shop orders; reserves stock; creates an unassigned delivery task.
+- Online payment is rejected by the current Edge Function.
+- Shop approval guard, signup profile email trigger and operational RLS policies were corrected.
+- Foreign-key indexes were added; multiple permissive policy warnings were consolidated.
 
-## Required production secrets (never commit these)
-- Supabase project URL and anon key: public client configuration.
-- Supabase service-role key: server/Edge Function secret only.
-- Payment gateway keys and webhook secret: server-side secrets only.
-- Maps/GPS and SMS/WhatsApp provider credentials: server-side secrets only.
+## Verified frontend workflows
+- Customer account routes to customer storefront.
+- Admin/Super Admin routes to Admin workspace.
+- Admin shop review and role management are connected to Supabase.
+- Merchant product creation and inventory controls are connected.
+- Merchant/store staff shop-order status updates are connected.
+- Admin can assign a rider to a delivery task.
+- Rider can view and accept assigned tasks.
+- Customer order history and support ticket creation are connected.
+- Support can view and update tickets.
+- Accounts role can read order ledgers.
 
-## Business rules to implement server-side
-- Launch geography: Jaipur, beginning with Mansarovar.
-- Only Admin-approved shops are discoverable. Membership status is controlled by Admin.
-- Customer home can prioritize membership shops; nearby and favorites are separate views.
-- RiyGo company riders deliver orders; shops do not self-deliver.
-- Multi-shop cart creates one parent order and one shop suborder per shop.
-- COD and prepaid are supported only after the real order/payment workflow is configured. Until then, checkout is demo-only.
-- Commission, membership charges, delivery charges, settlement cycles, refund policy and taxes must be configured by the owner; do not assume rates.
-- GPS, ETA, OTP, SMS, WhatsApp, payments and AI are inactive until a provider is selected, credentials are securely configured, and end-to-end tests pass.
+## Live data state at last verification
+| Data | Count |
+|---|---:|
+| Profiles | 1 |
+| Shops | 0 |
+| Products | 0 |
+| Orders | 0 |
+| Delivery tasks | 0 |
+| Support tickets | 0 |
+| Categories | 11 |
 
-## GitHub Pages
-The current Pages workflow failed at **Configure Pages**. GitHub Pages must first be enabled for this repository by its owner in repository Settings → Pages, with the source set to GitHub Actions. Then rerun the workflow from Actions. The deployment is not live until the run reports success and a Pages URL is shown.
+The only profile is the project owner Super Admin. No real merchant, rider, customer order or shop data exists yet. Therefore successful end-to-end checkout, fulfillment and support flows cannot be proven with live business data.
 
-## Production readiness checklist
-- [ ] Supabase project created and owner-controlled
-- [ ] SQL schema applied and policies reviewed
-- [ ] Secure server-side order/payment functions implemented and tested
-- [ ] Real authentication and role provisioning tested
-- [ ] Admin approval and audit trail tested
-- [ ] Multi-shop order split and inventory concurrency tested
-- [ ] Rider app, assignment, OTP and live location integrated
-- [ ] Payment gateway, webhook, COD reconciliation and refunds integrated
-- [ ] Privacy policy, terms, cancellation/refund policy and support process published
-- [ ] Monitoring, backups, rate limits, abuse protection and incident response configured
-- [ ] Android app package built, signed and tested on devices
+## Known launch blockers
+1. **Leaked password protection** is reported disabled by Supabase security checks. Enable it in Supabase Dashboard → Authentication → Settings/Password Security (wording may vary).
+2. Email confirmation policy must be reviewed for public signup. The owner's account was individually confirmed; global confirmation settings were not disabled.
+3. Add real shops, owner accounts, verified shop addresses, approved inventory, accurate prices and product images.
+4. Add a secure delivery OTP service: generate and hash pickup/delivery OTPs server-side, send via an SMS provider, verify server-side, and only then allow delivery completion.
+5. Configure a Maps/GPS provider and test rider location updates, route/ETA, background location permissions and customer tracking.
+6. Select and configure a payment provider before enabling prepaid; implement signature-verified webhooks, idempotency, refunds and reconciliation.
+7. Define and approve commission, membership fee, delivery fee, tax, cancellation, refund and settlement rules.
+8. Build HR employee/attendance/payroll data workflows and full HQ/AI management. Current placeholders must not be treated as operational systems.
+9. Connect product image upload/storage and use correct product/brand imagery. Do not invent branded packshots.
+10. Build/sign/test the native Android package if a Play Store APK/AAB is required.
+11. Test customer → multi-shop COD order → merchant acceptance/packing → admin rider assignment → rider pickup → OTP-verified delivery → support/refund/accounting on a controlled test dataset.
+12. Enable monitoring, backups, rate limits, abuse controls, privacy/terms/refund policies and operational incident response.
 
-Do not use this demo to accept real customer payments or promise live deliveries.
+## Security notes
+- Never place Supabase service-role keys, payment secrets, SMS keys or webhook secrets in index.html, app.js, or GitHub.
+- Keep all privileged operations behind RLS and server-side Edge Functions.
+- Do not switch online payments on until the provider and webhook tests pass.
+- Do not advertise 10–30 minute delivery until live rider capacity and serviceability have been proven in Mansarovar.
+
+## Migrations
+The live database was created through Supabase migrations. supabase/schema.sql is the original bootstrap snapshot and is not a safe rerun script for the already-live project. The supplemental SQL in supabase/migrations/20261223_riygo_operational_audit.sql records the additional operational hardening applied during the audit.
