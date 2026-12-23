@@ -5,6 +5,17 @@
 <main class="wrap">
 <section class="hero"><div><span class="pill">आपके शहर की अपनी शॉपिंग ऐप</span><h1>हर जरूरत,<br>आपके पास!</h1><p>आपके आस-पास की स्थानीय दुकानों का सामान भी — अब घर बैठे।</p><button class="btn orange" onclick="document.getElementById('shops').scrollIntoView({behavior:'smooth'})">दुकानें देखें →</button></div><div class="heroart">🛍️🏪</div></section>
 <div class="notice"><b>DEMO MODE:</b> यह अभी परीक्षण योग्य फ्रंटएंड डेमो है। लॉगिन, भुगतान, GPS, OTP, SMS/WhatsApp और वास्तविक डिलीवरी सक्रिय नहीं हैं। डेमो बदलाव इसी ब्राउज़र में सेव होते हैं।</div>
+<section class="panel" id="accountPanel">
+<h2>RiyGo अकाउंट</h2>
+<p class="muted">ईमेल से customer अकाउंट बनाएँ या लॉगिन करें। फोन OTP अभी सेट नहीं है।</p>
+<div class="formgrid">
+<div class="field"><label>नाम (नए अकाउंट के लिए)</label><input id="authName" autocomplete="name" placeholder="आपका नाम"></div>
+<div class="field"><label>ईमेल</label><input id="authEmail" type="email" autocomplete="email" placeholder="name@example.com"></div>
+<div class="field"><label>पासवर्ड (कम से कम 8 अक्षर)</label><input id="authPassword" type="password" autocomplete="current-password" minlength="8"></div>
+</div>
+<div class="actions"><button class="btn primary" id="authSignup" type="button">अकाउंट बनाएँ</button><button class="btn" id="authLogin" type="button">लॉगिन</button><button class="btn" id="authLogout" type="button">लॉगआउट</button></div>
+<p id="authStatus" class="notice" aria-live="polite">अकाउंट सेवा तैयार हो रही है…</p>
+</section>
 <section id="customerArea">
 <section class="section"><div class="sectionhead"><h2>दुकानें खोजें</h2><span class="muted">स्थानीय दुकानों से खरीदारी</span></div><div class="tabs"><button class="tab active" data-tab="member">⭐ सदस्यता वाली दुकानें</button><button class="tab" data-tab="near">📍 नजदीकी दुकानें</button><button class="tab" data-tab="fav">♡ पसंदीदा दुकानें</button></div></section>
 <section class="section" id="shops"><div class="sectionhead"><h2 id="shopTitle">सदस्यता वाली दुकानें</h2><span class="muted">Admin द्वारा अप्रूव्ड डेमो दुकानें</span></div><div class="grid" id="shopList"></div></section>
@@ -17,4 +28,4 @@
 </main>
 <footer class="footer"><div class="wrap"><b>RiyGo</b> — स्थानीय दुकानों से भी अब घर बैठे खरीदारी!<br>© 2026 RiyGo. वास्तविक सेवा शुरू होने से पहले backend, सुरक्षा और payment/delivery integrations की जाँच आवश्यक है।</div></footer>
 <aside class="drawer" id="drawer"><button class="btn close" id="closeCart">बंद करें ✕</button><h2>आपका कार्ट</h2><div id="cartItems"></div><h3 id="cartTotal">कुल: ₹0</h3><div class="notice">यह demo checkout है। कोई वास्तविक ऑर्डर या भुगतान नहीं होगा।</div><button class="btn primary" style="width:100%" id="checkout">डेमो ऑर्डर बनाएँ</button></aside>
-<div id="toast" class="toast" role="status"></div><script src="app.js"></script><script>if ("serviceWorker" in navigator && location.protocol.startsWith("http")) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {})); }</script></body></html>
+<div id="toast" class="toast" role="status"></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>window.RIYGO_SUPABASE_URL="https://ncfrevltmgeovizkmopn.supabase.co";window.RIYGO_SUPABASE_KEY="sb_publishable_fVQV_ZMya5u1f33-JSu7Rw_AftNraj-";</script><script src="app.js"></script><script>if ("serviceWorker" in navigator && location.protocol.startsWith("http")) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {})); }</script></body></html>
