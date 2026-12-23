@@ -38,6 +38,9 @@ assert.match(app, /create-order/, 'Secure order Edge Function call missing');
 assert.match(app, /verify-delivery-otp/, 'Delivery OTP verification integration missing');
 assert.match(app, /class="stockAdjustForm"/, 'Merchant exact stock adjustment form missing');
 assert.match(app, /Number.isFinite\(stock\).*stock<0/, 'Merchant stock must reject invalid or negative quantities');
+assert.match(app, /function productCard\(p\)[\s\S]*?मात्रा: '\+esc\(p\.unit\)/, 'Customer product cards must show the database sale unit');
+assert.doesNotMatch(app, /function productCard\(p\)[\s\S]*?<select id="unit-/, 'Do not offer unsupported weight or volume variants at the base product price');
+assert.match(app, /function add\(id\)[\s\S]*?let unit=p\.unit/, 'Cart quantity must use the actual product sale unit');
 assert.match(app, /riygoApp/, 'Role-specific app routing missing');
 
 for (const fn of ['loadCustomerOrders','loadMerchantDashboard','loadStaffOrders','loadRiderDashboard','loadSupportDashboard','loadFinanceDashboard','loadHRDashboard','loadManagerDashboard','loadAdminOperations','loadAdminKyc']) {
