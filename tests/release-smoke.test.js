@@ -157,4 +157,8 @@ assert.match(financePanel, /refund_reviews/, 'Finance UI must use the dedicated 
 assert.match(financePanel, /data-refund-decision/, 'Finance must be able to record approve or reject decisions');
 assert.match(financePanel, /reviewed_by:user\.id/, 'Finance decisions must record the reviewing user');
 assert.match(financePanel, /आंतरिक Finance स्वीकृति दर्ज हुई; भुगतान नहीं हुआ/, 'Finance approval must clearly not imply payout');
+assert.match(html, /id="customerBottomNav"/, 'Customer app must include its own bottom navigation');
+assert.match(html, /id="categorySection"/, 'Customer navigation must have a category destination');
+assert.match(app, /data-customer-nav/, 'Customer bottom navigation actions must be wired');
+assert.match(app, /is-customer-shell/, 'Customer navigation styling must only activate for customer accounts');
 console.log('RiyGo release smoke checks passed: 9 role apps plus Careers recruitment, HR review, employee document privacy, role gates, checkout guards, OTP, auth UI, and no service-role secret.');
