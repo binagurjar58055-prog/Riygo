@@ -141,9 +141,9 @@ assert.doesNotMatch(app, /attendance_date:new Date\(\)\.toISOString\(\)\.slice\(
 const financePanel = app.slice(app.indexOf('async function loadFinanceDashboard(){'), app.indexOf('async function loadAdminOperations(){'));
 assert.match(financePanel, /support_tickets/, 'Finance must load refund requests from Support');
 assert.match(financePanel, /data-refund-review/, 'Finance must offer a review record action for each refund ticket');
-assert.match(financePanel, /support_ticket:/, 'Finance review records must link back to their support ticket');
+assert.match(financePanel, /support_ticket_id:ticket\.id/, 'Finance review records must link back to their support ticket');
 assert.match(financePanel, /status:'pending'/, 'Refund review records must remain pending');
-assert.match(financePanel, /actual payout not performed/, 'Finance review must not claim that a refund was paid');
+assert.match(financePanel, /इससे ग्राहक को पैसा वापस नहीं जाता/, 'Finance approval must not imply that a refund was paid');
 assert.match(financePanel, /Number\.isFinite\(amount\)/, 'Finance refund amount must be validated');
 const refundMigration = fs.readFileSync('supabase/migrations/20261223225237_refund_review_decision_workflow.sql', 'utf8');
 assert.match(refundMigration, /enable row level security/i, 'Refund review records must have RLS enabled');
