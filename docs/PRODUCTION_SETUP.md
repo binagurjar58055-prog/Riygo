@@ -98,3 +98,12 @@ The live database was created through Supabase migrations. supabase/schema.sql i
 - Customer checkout reads active Jaipur service zones from the database. Checkout is blocked until a zone is explicitly activated and real approved shops/products are available. COD only; online payments remain disabled.
 - Company and manager summaries use live database counts. Unavailable integrations are not simulated.
 - Generative AI, SMS OTP, online payment gateway, live delivery tracking, bank payouts, biometric attendance, and Play Store packaging are not connected. Free local FAQ helper remains non-generative.
+
+ 
+## Free in-app delivery OTP and rider location (2026-12-23)
+- When Admin assigns a Rider, the database generates a cryptographically random six-digit pickup OTP. Only a SHA-256 hash is stored in a private, non-API schema; the plaintext is placed in the customer's authenticated in-app notification inbox.
+- After pickup OTP verification, the backend generates a separate delivery OTP and notifies the customer in-app. Delivery completion requires the second OTP.
+- OTPs expire after 30 minutes and allow at most five attempts per stage. Only the authenticated assigned Rider can submit verification through the JWT-protected Edge Function; its database RPC is executable only by service_role.
+- SMS/email delivery OTP is not connected. The zero-cost fallback is the authenticated in-app notification inbox; customer must be able to open RiyGo to view the code.
+- Rider location uses browser geolocation only while the Rider has explicitly enabled availability and keeps the app open. It is not background tracking and may stop when the browser/device suspends the page.
+- No map SDK or paid location service is used. Do not describe foreground browser location as guaranteed real-time background tracking.
