@@ -178,4 +178,9 @@ const refundQueuePolicy = fs.readFileSync('supabase/migrations/20261223225931_re
 assert.match(refundQueuePolicy, /finance can read reviewed refund requests/i, 'Finance ticket access must be explicitly scoped');
 assert.match(refundQueuePolicy, /status in \('resolved','closed'\)/, 'Finance may only read Support-reviewed refund tickets');
 assert.match(refundQueuePolicy, /ticket_status not in \('resolved','closed'\)/, 'Refund review creation must require completed Support review');
+const customerOrdersPanel = app.slice(app.indexOf('async function loadCustomerOrders(){'), app.indexOf('async function loadCustomerTickets(){'));
+assert.match(customerOrdersPanel, /shop_orders/, 'Customers must see per-shop order progress');
+assert.match(customerOrdersPanel, /order_items/, 'Customers must see the items in each shop order');
+assert.match(customerOrdersPanel, /delivery_tasks/, 'Customers must see the company delivery task status');
+assert.match(customerOrdersPanel, /लाइव GPS ट्रैकिंग अभी उपलब्ध नहीं/, 'Customer tracking limitations must be disclosed');
 console.log('RiyGo release smoke checks passed: 9 role apps plus Careers recruitment, HR review, employee document privacy, role gates, checkout guards, OTP, auth UI, and no service-role secret.');
