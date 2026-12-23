@@ -198,4 +198,6 @@ assert.match(html, /name="latitude"/, 'Shop applications must capture optional p
 assert.match(html, /name="longitude"/, 'Shop applications must capture optional pickup longitude');
 assert.match(app, /shopLocationBtn/, 'Shopkeepers must have an explicit GPS capture action');
 assert.match(app, /latitude:hasLat\?Number\(d\.latitude\):null/, 'Shop GPS coordinates must be stored with the application');
+assert.match(app, /shopApplicationLocationBtn/, 'Shopkeeper portal applicants must be able to capture pickup GPS');
+assert.match(app, /latitude:hasLat\?Number\(d\.latitude\):null/, 'Shopkeeper application must save shop coordinates');
 console.log('RiyGo release smoke checks passed: 9 role apps plus Careers recruitment, HR review, employee document privacy, role gates, checkout guards, OTP, auth UI, and no service-role secret.');
