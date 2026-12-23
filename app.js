@@ -368,7 +368,7 @@ if(sb){
       return toast('पासवर्ड 12+ अक्षर, छोटा-बड़ा अक्षर, नंबर और विशेष चिन्ह वाला रखें।');
     }
     $('authStatus').textContent='अकाउंट बनाया जा रहा है…';
-    const {data,error}=await sb.auth.signUp({email,password,options:{data:{full_name:name,phone},emailRedirectTo:location.origin+location.pathname}});
+    const {data,error}=await sb.auth.signUp({email,password,options:{data:{full_name:name,phone},emailRedirectTo:location.origin+location.pathname+location.search}});
     if(error){$('authStatus').textContent='Signup error: '+error.message;return}
     if(data.session&&data.user){await showAuth(data.user);$('authStatus').textContent='अकाउंट बन गया और लॉगिन हो गया।'}
     else{$('authStatus').textContent='अकाउंट बन गया। अपने ईमेल में verification लिंक खोलें। पुष्टि होने के बाद इसी ईमेल और पासवर्ड से लॉगिन करें।';}
@@ -382,7 +382,7 @@ if(sb){
     await showAuth(data.user);
   };
   $('authLogout').onclick=async()=>{if(riderWatchId!==null&&navigator.geolocation){navigator.geolocation.clearWatch(riderWatchId);riderWatchId=null}await accountSaveQueue;const {error}=await sb.auth.signOut();if(error){$('authStatus').textContent='Logout error: '+error.message;return}$('authStatus').textContent='लॉगआउट हो गया। आपका अकाउंट और सेव डेटा सुरक्षित है।'};
-  if($('authReset'))$('authReset').onclick=async()=>{const email=$('authEmail').value.trim();if(!email)return toast('पहले अपना ईमेल भरें');const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});$('authStatus').textContent=error?'पासवर्ड रीसेट ईमेल नहीं भेजा: '+error.message:'पासवर्ड रीसेट लिंक आपके ईमेल पर भेज दिया गया।'};
+  if($('authReset'))$('authReset').onclick=async()=>{const email=$('authEmail').value.trim();if(!email)return toast('पहले अपना ईमेल भरें');const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname+location.search});$('authStatus').textContent=error?'पासवर्ड रीसेट ईमेल नहीं भेजा: '+error.message:'पासवर्ड रीसेट लिंक आपके ईमेल पर भेज दिया गया।'};
   $('deliveryAddress')?.addEventListener('change',save);
   sb.auth.onAuthStateChange((_event,session)=>{showAuth(session?.user||null)});
   sb.auth.getSession().then(({data})=>showAuth(data.session?.user||null));
