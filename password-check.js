@@ -1,7 +1,7 @@
 (()=>{'use strict';
 window.riygoPasswordPrecheck=async function(password){
   if(typeof password!=='string'||password.length<12)return {ok:false,message:'पासवर्ड कम से कम 12 अक्षर का रखें।'};
-  if(!/[a-z]/.test(password)||!/[A-Z]/.test(password)||!/[0-9]/.test(password)||!/[!@#$%^&*()_+\-=\[\]{};':"\\|<>?,./`~]/.test(password)){
+  if(!/[a-z]/.test(password)||!/[A-Z]/.test(password)||!/[0-9]/.test(password)||!/[^A-Za-z0-9\s]/.test(password)){
     return {ok:false,message:'पासवर्ड में छोटा-बड़ा अक्षर, नंबर और एक विशेष चिन्ह रखें।'};
   }
   try{
