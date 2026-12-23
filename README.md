@@ -56,3 +56,10 @@ GitHub Actions deploys the site to GitHub Pages on pushes to main. Check the lat
 - Password reset is available from the login screen.
 - Phone number is saved as profile/KYC information. SMS/phone OTP verification is not active until an SMS provider is configured.
 - Never put a Supabase service-role key in the browser. The site uses only the publishable key.
+
+
+## Free local-first Smart Sahayak
+
+- A role-aware in-app help panel answers common customer, merchant, rider and admin workflow questions using local rules/FAQ content.
+- It makes no external AI/API calls and has no model subscription or token cost. It is a guided help assistant, **not a generative AI model**; unknown questions are directed to support.
+- A future hosted/free-tier AI model can be evaluated separately after checking provider limits, privacy, reliability and any upgrade charges. No paid provider is enabled.
