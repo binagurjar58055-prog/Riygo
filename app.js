@@ -246,7 +246,8 @@ async function loadCustomerOrders(){
  if(!sb)return;
  const host=$('customerOrders');if(!host)return;
  const {data:{user}}=await sb.auth.getUser();
- if(!user){host.textContent='ऑर्डर देखने के लिए लॉगिन करें।';return}
+ if(!user||user.id!==activeUserId){host.textContent='ऑर्डर देखने के लिए लॉगिन करें।';return}
+ const userId=user.id;
  const {data,error}=await sb.from('orders').select('id,customer_id,created_at,order_status,payment_method,payment_status,total_paise').eq('customer_id',user.id).order('created_at',{ascending:false}).limit(30);
  if(error){host.textContent='ऑर्डर लोड नहीं हुए: '+esc(error.message);return}
  if(!data?.length){host.innerHTML='अभी कोई वास्तविक ऑर्डर नहीं है।';return}
@@ -255,6 +256,7 @@ async function loadCustomerOrders(){
   sb.from('shop_orders').select('id,order_id,shop_id,status,subtotal_paise').in('order_id',orderIds),
   sb.from('delivery_tasks').select('order_id,status,rider_id,assigned_at,delivered_at').in('order_id',orderIds)
  ]);
+ if(activeUserId!==userId||!document.body.classList.contains('is-authenticated'))return;
  const subIds=(suborders||[]).map(x=>x.id),shopIds=[...new Set((suborders||[]).map(x=>x.shop_id))];
  const [{data:items,error:ie},{data:shops,error:she}]=await Promise.all([
   subIds.length?sb.from('order_items').select('shop_order_id,product_name_snapshot,unit_snapshot,quantity,line_total_paise').in('shop_order_id',subIds):Promise.resolve({data:[],error:null}),
