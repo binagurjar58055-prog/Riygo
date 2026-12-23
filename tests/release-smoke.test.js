@@ -34,6 +34,8 @@ assert.match(app, /riygo-role-portal-style/, 'Staff portal must hide customer sh
 assert.match(app, /पोर्टल लॉगिन/, 'Staff portals must display a role-specific login title');
 assert.match(app, /if\(\$\('authSignup'\)\)\$\('authSignup'\)\.hidden=true/, 'Staff portals must not offer customer self-signup');
 assert.match(app, /\$\('authSignup'\)\.hidden=portalStaffLogin/, 'Staff portal must remain login-only after logout');
+assert.match(app, /if\(\$\('authReset'\)\)\$\('authReset'\)\.hidden=false/, 'Staff users must retain password recovery');
+assert.match(app, /केवल पहले से स्वीकृत और अधिकृत अकाउंट से लॉगिन करें/, 'Staff login must explain approval-only access');
 assert.match(app, /admin:\['admin'\]/, 'Admin app must not admit Super Admin');
 assert.match(app, /superadmin:\['super_admin'\]/, 'Super Admin app must require super_admin');
 assert.match(app, /if\(role==='area_manager'\|\|role==='city_manager'\)\{host\.innerHTML=[\s\S]*?return\}const results=/, 'Area/City managers must not receive unfiltered company-wide counts or service zones');
