@@ -234,3 +234,10 @@ $function$;
 drop trigger if exists sync_parent_order_from_delivery_task on public.delivery_tasks;
 create trigger sync_parent_order_from_delivery_task after update of status on public.delivery_tasks
 for each row execute function public.sync_parent_order_from_delivery_task();
+
+-- Trigger-only SECURITY DEFINER functions are not exposed as callable RPC endpoints.
+revoke all on function public.protect_shop_order_workflow() from public, anon, authenticated;
+revoke all on function public.protect_delivery_task_workflow() from public, anon, authenticated;
+revoke all on function public.protect_support_ticket_workflow() from public, anon, authenticated;
+revoke all on function public.sync_parent_order_from_shop_orders() from public, anon, authenticated;
+revoke all on function public.sync_parent_order_from_delivery_task() from public, anon, authenticated;
