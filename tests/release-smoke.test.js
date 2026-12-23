@@ -189,7 +189,7 @@ assert.match(app, /1 लीटर/, 'Shopkeepers must be able to list litre prod
 assert.match(customerOrdersPanel, /activeUserId!==userId\|\|!document\.body\.classList\.contains\('is-authenticated'\)/, 'Customer order details must not render after an account switch');
 assert.match(customerOrdersPanel, /!host\.isConnected/, 'Customer order requests must not render into a removed panel');
 const serviceWorker = fs.readFileSync('sw.js', 'utf8');
-assert.match(serviceWorker, /riygo-live-v28/, 'Service worker must invalidate the previous offline cache');
+assert.match(serviceWorker, /riygo-live-v32/, 'Service worker must invalidate the previous offline cache');
 assert.match(serviceWorker, /styles\.css\?v=20261224-04/, 'Offline cache must include the current stylesheet');
 assert.match(serviceWorker, /app\.js\?v=20261224-16/, 'Offline cache must include the current application script');
 assert.match(serviceWorker, /portals\/careers\//, 'Offline cache must include the Careers portal entry');
