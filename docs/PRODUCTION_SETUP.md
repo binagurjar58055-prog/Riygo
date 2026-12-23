@@ -76,3 +76,12 @@ The live database was created through Supabase migrations. supabase/schema.sql i
 - Shop approval and privileged staff-role assignment now require a verified KYC record.
 - Finance placeholder no longer displays misleading local demo totals.
 - Service-worker cache is versioned to refresh the current account-gated application code.
+
+ 
+## Admin product publication control (2026-12-23)
+- New merchant product submissions are stored as inactive and do not appear in the customer catalog.
+- A database trigger prevents a shop owner/staff member from publishing or moving another shop's product.
+- Admin/Super Admin can review products and explicitly publish or unpublish them.
+- Merchant product inventory updates remain separate from publication approval.
+- HR/payroll, Area/City Manager and generative AI company-management panels are not yet operational; the UI now identifies these as unavailable rather than displaying demo figures.
+- Signed-out page now hides storefront search, location and cart controls and keeps the account panel as the primary screen.
