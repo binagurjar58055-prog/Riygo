@@ -139,7 +139,6 @@ assert.match(workforcePanel, /attendanceButton\.disabled=true/, 'Attendance subm
 assert.match(app, /function riygoToday\(\)[\s\S]*?timeZone:'Asia\/Kolkata'/, 'Attendance dates must use Jaipur local calendar date');
 assert.doesNotMatch(app, /attendance_date:new Date\(\)\.toISOString\(\)\.slice\(0,10\)/, 'Attendance must not use UTC date at Jaipur midnight');
 
-const financePanel = app.slice(app.indexOf('async function loadFinanceDashboard(){'), app.indexOf('async function loadAdminOperations(){'));
 assert.match(financePanel, /support_tickets/, 'Finance must load refund requests from Support');
 assert.match(financePanel, /data-refund-review/, 'Finance must offer a review record action for each refund ticket');
 assert.match(financePanel, /support_ticket_id:ticket\.id/, 'Finance review records must link back to their support ticket');
