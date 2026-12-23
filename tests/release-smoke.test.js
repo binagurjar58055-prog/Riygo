@@ -63,6 +63,10 @@ assert.match(app, /async function checkout\(\)[\s\S]*?if\(!sb\)/, 'Checkout must
 assert.match(app, /if\(db\.cart\.some\(x=>!x\.live\)\)/, 'Demo/local products must never be submitted as real orders');
 assert.match(app, /create-order/, 'Secure order Edge Function call missing');
 assert.match(app, /verify-delivery-otp/, 'Delivery OTP verification integration missing');
+assert.match(app, /रिफंड \/ वापसी समीक्षा/, 'Support must have a dedicated refund and return review queue');
+assert.match(app, /Finance भुगतान स्वीकृति अलग प्रक्रिया है/, 'Support resolution must not imply refund payment approval');
+assert.match(app, /\.in\('status',\['open','in_progress'\]\)/, 'Support ticket review must only update open or in-progress tickets');
+assert.match(app, /current\.id!==activeUserId/, 'Support actions must verify the active account session');
 assert.match(app, /data-refund-order/, 'Delivered customer orders must expose a refund/return request action');
 assert.match(app, /रिफंड अनुरोध · ऑर्डर /, 'Refund request must be routed into the support ticket workflow');
 assert.match(app, /पहले से दर्ज है/, 'Duplicate refund requests for the same order must be blocked');
