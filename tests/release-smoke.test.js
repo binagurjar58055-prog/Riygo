@@ -1,25 +1,53 @@
 const fs = require('node:fs');
 const assert = require('node:assert/strict');
+
 const app = fs.readFileSync('app.js', 'utf8');
 const html = fs.readFileSync('index.html', 'utf8');
 const workflow = fs.readFileSync('.github/workflows/android-apps.yml', 'utf8');
-
 const roles = ['customer','shopkeeper','delivery','admin','superadmin','accounts','support','hr','manager'];
+const portalPaths = {
+  customer: 'customer',
+  shopkeeper: 'shopkeeper',
+  delivery: 'delivery',
+  admin: 'admin',
+  superadmin: 'super-admin',
+  accounts: 'accounts',
+  support: 'support',
+  hr: 'hr',
+  manager: 'manager'
+};
+
+// Every published portal must exist and route to its own app marker.
 for (const role of roles) {
+  const portalPath = 'portals/' + portalPaths[role] + '/index.html';
+  assert.ok(fs.existsSync(portalPath), 'Missing portal entry: ' + portalPath);
+  const portal = fs.readFileSync(portalPath, 'utf8');
+  assert.ok(portal.includes('riygoApp=' + role), 'Portal routes to the wrong role: ' + role);
   assert.match(workflow, new RegExp('id: ' + role + '\\b'), 'APK workflow missing ' + role);
   assert.ok(app.includes(role + ':'), 'Role access mapping missing ' + role);
 }
-for (const fn of ['loadCustomerOrders','loadMerchantDashboard','loadStaffOrders','loadRiderDashboard','loadSupportDashboard','loadFinanceDashboard','loadHRDashboard','loadManagerDashboard','loadAdminOperations','loadAdminKyc']) {
-  assert.ok(app.includes('function ' + fn + '(') || app.includes('async function ' + fn + '('), 'Dashboard workflow missing: ' + fn);
-}
-assert.match(app, /async function checkout\(\)[\s\S]*?if\(!sb\)/, 'Checkout must require backend');
+
+// The app marker is only a routing hint; the authenticated profile role is the authority.
+assert.match(app, /function appRoleAllowed\(role\)/, 'Authenticated role gate missing');
+assert.match(app, /admin:\['admin'\]/, 'Admin app must not admit Super Admin');
+assert.match(app, /superadmin:\['super_admin'\]/, 'Super Admin app must require super_admin');
+assert.match(app, /if\(!appRoleAllowed\(profile\.role\|\|'customer'\)\)/, 'Profile-role authorization check missing');
+assert.match(app, /async function checkout\(\)[\\s\\S]*?if\(!sb\)/, 'Checkout must require backend');
 assert.match(app, /if\(db\.cart\.some\(x=>!x\.live\)\)/, 'Demo/local products must never be submitted as real orders');
 assert.match(app, /create-order/, 'Secure order Edge Function call missing');
 assert.match(app, /verify-delivery-otp/, 'Delivery OTP verification integration missing');
 assert.match(app, /riygoApp/, 'Role-specific app routing missing');
+
+for (const fn of ['loadCustomerOrders','loadMerchantDashboard','loadStaffOrders','loadRiderDashboard','loadSupportDashboard','loadFinanceDashboard','loadHRDashboard','loadManagerDashboard','loadAdminOperations','loadAdminKyc']) {
+  assert.ok(app.includes('function ' + fn + '(') || app.includes('async function ' + fn + '('), 'Dashboard workflow missing: ' + fn);
+}
+
 assert.match(html, /authSignup/, 'Signup UI missing');
 assert.match(html, /authLogin/, 'Login UI missing');
 assert.match(html, /authLogout/, 'Logout UI missing');
 assert.match(html, /sb_publishable_/, 'Expected publishable Supabase key not found');
 assert.doesNotMatch(html, /service_role|SUPABASE_SERVICE_ROLE/i, 'Service-role secret must never be shipped to the client');
-console.log('RiyGo static release checks passed: 9 app portals, dashboard handlers, authenticated checkout guard, demo-order guard, OTP hook, auth UI, and no service-role secret.');
+assert.match(workflow, /APP_ROLE:\s*\$\{\{ matrix\.id \}\}/, 'APK build must set its role marker');
+assert.match(workflow, /assembleDebug/, 'Android debug APK build step missing');
+
+console.log('RiyGo release smoke checks passed: 9 portal entry points, 9 APK roles, strict Admin/Super Admin role gates, dashboard handlers, authenticated COD checkout guard, demo-order guard, OTP hook, auth UI, and no service-role secret.');
