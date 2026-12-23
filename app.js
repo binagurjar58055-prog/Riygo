@@ -39,5 +39,39 @@ if($('ticketSend'))$('ticketSend').onclick=()=>{let t=$('ticketText').value.trim
 }
 $('applyForm').onsubmit=e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));db.applications.push({...d,status:'Pending'});save();e.target.reset();toast('डेमो आवेदन सेव हुआ — Admin review में दिखेगा');};
 $('resetDemo').onclick=()=>{if(confirm('सभी लोकल डेमो बदलाव रीसेट करें?')){db=structuredClone(seed);save();location.reload()}};
+
+const sb = window.supabase?.createClient(window.RIYGO_SUPABASE_URL,window.RIYGO_SUPABASE_KEY);
+async function showAuth(user){
+  const out=$('authStatus');
+  if(!out)return;
+  if(!sb){out.textContent='Backend library लोड नहीं हुई।';return}
+  if(!user){out.textContent='अभी लॉगिन नहीं है। डेमो ब्राउज़िंग जारी है।';return}
+  let profile=null;
+  try{const q=await sb.from('profiles').select('full_name,role,active').eq('id',user.id).maybeSingle();profile=q.data}catch(e){}
+  out.textContent='लॉगिन: '+(user.email||'Customer')+' · भूमिका: '+(profile?.role||'customer')+(profile?.active===false?' · खाता निष्क्रिय':'');
+}
+if(sb){
+  $('authSignup').onclick=async()=>{
+    const email=$('authEmail').value.trim(),password=$('authPassword').value,name=$('authName').value.trim();
+    if(!email||password.length<8)return toast('ईमेल और कम से कम 8 अक्षर का पासवर्ड भरें');
+    $('authStatus').textContent='अकाउंट बनाया जा रहा है…';
+    const {data,error}=await sb.auth.signUp({email,password,options:{data:{full_name:name}}});
+    if(error){$('authStatus').textContent='Signup error: '+error.message;return}
+    $('authStatus').textContent=data.session?'अकाउंट बन गया और लॉगिन हो गया।':'अकाउंट बन गया। ईमेल confirmation लिंक खोलें, फिर लॉगिन करें।';
+    if(data.user)await showAuth(data.user);
+  };
+  $('authLogin').onclick=async()=>{
+    const email=$('authEmail').value.trim(),password=$('authPassword').value;
+    if(!email||!password)return toast('ईमेल और पासवर्ड भरें');
+    $('authStatus').textContent='लॉगिन हो रहा है…';
+    const {data,error}=await sb.auth.signInWithPassword({email,password});
+    if(error){$('authStatus').textContent='Login error: '+error.message;return}
+    await showAuth(data.user);
+  };
+  $('authLogout').onclick=async()=>{const {error}=await sb.auth.signOut();$('authStatus').textContent=error?'Logout error: '+error.message:'लॉगआउट हो गया।';};
+  sb.auth.onAuthStateChange((_event,session)=>{showAuth(session?.user||null)});
+  sb.auth.getSession().then(({data})=>showAuth(data.session?.user||null));
+}else if($('authStatus'))$('authStatus').textContent='Supabase client लोड नहीं हुआ। इंटरनेट कनेक्शन जाँचें।';
+
 $('cartCount').textContent=db.cart.reduce((n,x)=>n+x.qty,0);renderCustomer();renderRole();
 })();
