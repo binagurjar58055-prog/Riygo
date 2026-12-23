@@ -33,6 +33,7 @@ assert.match(app, /const portalStaffLogin=!!requestedAppRole&&requestedAppRole!=
 assert.match(app, /riygo-role-portal-style/, 'Staff portal must hide customer shopping UI');
 assert.match(app, /पोर्टल लॉगिन/, 'Staff portals must display a role-specific login title');
 assert.match(app, /if\(\$\('authSignup'\)\)\$\('authSignup'\)\.hidden=true/, 'Staff portals must not offer customer self-signup');
+assert.match(app, /\$\('authSignup'\)\.hidden=portalStaffLogin/, 'Staff portal must remain login-only after logout');
 assert.match(app, /admin:\['admin'\]/, 'Admin app must not admit Super Admin');
 assert.match(app, /superadmin:\['super_admin'\]/, 'Super Admin app must require super_admin');
 assert.match(app, /if\(!appRoleAllowed\(profile\.role\|\|'customer'\)\)/, 'Profile-role authorization check missing');
