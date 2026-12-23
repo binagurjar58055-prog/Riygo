@@ -100,6 +100,12 @@ assert.match(recruitmentHardening, /revoke update on public\.employee_applicatio
 assert.match(recruitmentHardening, /grant update \(status, review_note, reviewed_by, reviewed_at, updated_at\)/i, 'HR must have only review-column updates');
 assert.match(recruitmentHardening, /storage_path like .*application_id/i, 'Uploaded documents must be bound to the applicant and application folder');
 
+const workforcePanel = app.slice(app.indexOf('async function loadMyWorkforcePanel(){'), app.indexOf('async function loadMyNotifications(){'));
+assert.match(workforcePanel, /const userId=activeUserId/, 'Self-service must bind queries to the authenticated user snapshot');
+assert.match(workforcePanel, /activeUserId!==userId\|\|!p\.isConnected/, 'Stale employee requests must not render into another session');
+assert.match(workforcePanel, /d\.ends_on<d\.starts_on/, 'Leave requests must reject reversed date ranges');
+assert.match(workforcePanel, /min="\'+today\+'"/, 'Leave date inputs must block past dates');
+assert.match(workforcePanel, /attendanceButton\.disabled=true/, 'Attendance submission must prevent duplicate clicks');
 assert.match(app, /function riygoToday\(\)[\s\S]*?timeZone:'Asia\/Kolkata'/, 'Attendance dates must use Jaipur local calendar date');
 assert.doesNotMatch(app, /attendance_date:new Date\(\)\.toISOString\(\)\.slice\(0,10\)/, 'Attendance must not use UTC date at Jaipur midnight');
 
