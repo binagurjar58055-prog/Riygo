@@ -1,5 +1,5 @@
-const CACHE = "riygo-live-v25";
-const CORE = ["./", "./index.html", "./styles.css?v=20261223-33", "./app.js?v=20261223-33", "./password-check.js?v=20261223-33", "./manifest.webmanifest", "./icon.svg"];
+const CACHE = "riygo-live-v26";
+const CORE = ["./", "./index.html", "./styles.css?v=20261224-01", "./app.js?v=20261224-01", "./password-check.js?v=20261223-33", "./manifest.webmanifest", "./icon.svg"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));
 });
