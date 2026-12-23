@@ -4,6 +4,7 @@ const assert = require('node:assert/strict');
 const app = fs.readFileSync('app.js', 'utf8');
 const html = fs.readFileSync('index.html', 'utf8');
 const workflow = fs.readFileSync('.github/workflows/android-apps.yml', 'utf8');
+const schema = fs.readFileSync('supabase/schema.sql', 'utf8');
 const roles = ['customer','shopkeeper','delivery','admin','superadmin','accounts','support','hr','manager'];
 const portalPaths = {
   customer: 'customer',
@@ -35,7 +36,7 @@ assert.match(app, /riygo-role-portal-style/, 'Staff portal must hide customer sh
 assert.match(app, /#customerArea,body\[data-portal-role\]:not\(\[data-portal-role=customer\]\) #kycArea/, 'Staff portals must hide customer-only shopping and KYC sections');
 assert.match(app, /पोर्टल लॉगिन/, 'Staff portals must display a role-specific login title');
 assert.match(app, /shopkeeperApplicantPortal/, 'Shopkeeper portal must allow controlled applicant onboarding');
-assert.match(app, /shop owner create application/, 'Shopkeeper application must rely on pending-only owner RLS policy');
+assert.match(schema, /create policy "shop owner create application" on public\.shops for insert with check \(owner_id=auth\.uid\(\) and approved=false and membership_active=false\)/, 'Shopkeeper application must rely on pending-only owner RLS policy');
 assert.match(app, /approved:false,membership_active:false,is_open:false/, 'Shopkeeper self-application must never self-approve or activate membership');
 assert.match(app, /shopkeeper:\['merchant','customer'\]/, 'Shopkeeper portal must allow customer-role applicants before approval');
 assert.match(app, /\$\('authSignup'\)\.hidden=portalStaffLogin&&!shopkeeperApplicantPortal/, 'Only Shopkeeper portal may retain applicant signup after logout');
