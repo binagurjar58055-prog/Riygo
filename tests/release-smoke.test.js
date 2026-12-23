@@ -100,6 +100,14 @@ assert.match(recruitmentHardening, /revoke update on public\.employee_applicatio
 assert.match(recruitmentHardening, /grant update \(status, review_note, reviewed_by, reviewed_at, updated_at\)/i, 'HR must have only review-column updates');
 assert.match(recruitmentHardening, /storage_path like .*application_id/i, 'Uploaded documents must be bound to the applicant and application folder');
 
+const financePanel = app.slice(app.indexOf('async function loadFinanceDashboard(){'), app.indexOf('async function loadAdminOperations(){'));
+assert.match(financePanel, /Number\.isFinite\(amount\)/, 'Finance entries must reject invalid amounts');
+assert.match(financePanel, /description\.slice\(0,300\)/, 'Finance descriptions must be bounded');
+assert.match(financePanel, /user\.id!==activeUserId/, 'Finance actions must verify the active account session');
+assert.match(financePanel, /\.eq\('status','pending'\)/, 'Ledger confirmation must only transition pending entries');
+assert.match(financePanel, /d\.period_end<d\.period_start/, 'Payroll periods must reject reversed dates');
+assert.match(financePanel, /यह Payroll अवधि पहले से मौजूद है/, 'Duplicate payroll periods must be blocked');
+assert.match(financePanel, /हाल के 200 ऑर्डर का GMV/, 'Limited order samples must be clearly labelled');
 const payrollPanel = app.slice(app.indexOf('async function loadPayrollItemsPanel(){'), app.indexOf('async function loadManagerDashboard'));
 assert.match(payrollPanel, /Number\.isFinite/, 'Payroll must reject non-finite amounts');
 assert.match(payrollPanel, /\.eq\('status','draft'\)/, 'Payroll totals may only update draft runs');
