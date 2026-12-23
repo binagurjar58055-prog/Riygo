@@ -174,4 +174,8 @@ const refundScopeMigration = fs.readFileSync('supabase/migrations/20261223225810
 assert.match(refundScopeMigration, /ticket_subject not like 'रिफंड अनुरोध%'/, 'Refund review must match a Support refund ticket');
 assert.match(refundScopeMigration, /ticket_customer_id is distinct from new\.customer_id/, 'Refund review customer must match the ticket owner');
 assert.match(refundScopeMigration, /new\.proposed_amount_paise > order_total_paise/, 'Refund review amount cannot exceed the original order total');
+const refundQueuePolicy = fs.readFileSync('supabase/migrations/20261223225931_restrict_finance_to_reviewed_refunds.sql', 'utf8');
+assert.match(refundQueuePolicy, /finance can read reviewed refund requests/i, 'Finance ticket access must be explicitly scoped');
+assert.match(refundQueuePolicy, /status in \('resolved','closed'\)/, 'Finance may only read Support-reviewed refund tickets');
+assert.match(refundQueuePolicy, /ticket_status not in \('resolved','closed'\)/, 'Refund review creation must require completed Support review');
 console.log('RiyGo release smoke checks passed: 9 role apps plus Careers recruitment, HR review, employee document privacy, role gates, checkout guards, OTP, auth UI, and no service-role secret.');
