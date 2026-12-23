@@ -35,6 +35,8 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - name: Run RiyGo release smoke tests
+        run: node tests/release-smoke.test.js
       - name: Install Capacitor
         run: npm install
       - name: Prepare app shell
