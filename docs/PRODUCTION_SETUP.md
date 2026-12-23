@@ -67,3 +67,12 @@ The only profile is the project owner Super Admin. No real merchant, rider, cust
 
 ## Migrations
 The live database was created through Supabase migrations. supabase/schema.sql is the original bootstrap snapshot and is not a safe rerun script for the already-live project. The supplemental SQL in supabase/migrations/20261223_riygo_operational_audit.sql records the additional operational hardening applied during the audit.
+
+
+## Account isolation hardening (2026-12-23)
+- The public Data API no longer grants the `anon` role table, sequence, or function privileges in the public schema. Sign-up/sign-in still uses Supabase Auth; all business data requests require an authenticated session.
+- The frontend serializes account-state writes to avoid out-of-order cart snapshots, ignores stale overlapping session/profile loads, and removes duplicate initial session hydration.
+- Admin workspace includes a private KYC review queue. KYC documents are exposed only through short-lived signed links after the Admin's authenticated storage policy check.
+- Shop approval and privileged staff-role assignment now require a verified KYC record.
+- Finance placeholder no longer displays misleading local demo totals.
+- Service-worker cache is versioned to refresh the current account-gated application code.
