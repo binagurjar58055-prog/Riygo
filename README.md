@@ -63,3 +63,9 @@ GitHub Actions deploys the site to GitHub Pages on pushes to main. Check the lat
 - A role-aware in-app help panel answers common customer, merchant, rider and admin workflow questions using local rules/FAQ content.
 - It makes no external AI/API calls and has no model subscription or token cost. It is a guided help assistant, **not a generative AI model**; unknown questions are directed to support.
 - A future hosted/free-tier AI model can be evaluated separately after checking provider limits, privacy, reliability and any upgrade charges. No paid provider is enabled.
+ 
+## Product moderation and role panel status
+- New merchant products require Admin/Super Admin publication approval before appearing in the customer catalog.
+- Merchant accounts cannot self-publish products; a database trigger enforces this server-side.
+- HR/payroll, Area/City Manager and generative AI company-management modules remain clearly marked as not operational; no demo metrics are presented as live data.
+- Signed-out users see the account-first screen.
