@@ -3,18 +3,44 @@
 **हर जरूरत, आपके पास!**  
 स्थानीय दुकानों से भी अब घर बैठे खरीदारी।
 
-This repository contains the RiyGo demo marketplace storefront.
+RiyGo is a Jaipur-first local-shop quick-commerce web app/PWA. The current deployment is a working development build connected to Supabase; it is **not yet production-ready for public orders**.
 
-## Current demo
-- Responsive Hindi-first marketplace homepage
-- Membership / nearby / favourite shop tabs (favourites are currently empty demo state)
-- Product category filters and search
-- Sample products with quantity-unit selector
-- Local demo cart
-- Clear demo labels; checkout, login, real payments, real delivery and live location are not active
+## Implemented and connected
+- Responsive Hindi-first customer storefront and installable PWA shell.
+- Supabase email/password signup and login.
+- Automatic customer profile creation with email.
+- Server-side role assignment: public signup always creates a customer; privileged roles require Admin.
+- Role-specific routing for Customer, Shopkeeper, Store Staff, Rider, Support, Accounts and Admin.
+- Admin shop approval and membership controls.
+- Merchant product creation, inventory adjustment, product visibility and shop-order status updates.
+- Store staff assignment and packing status updates.
+- Admin rider assignment; riders can view and accept assigned delivery tasks.
+- Customer order history and database-backed support tickets.
+- Support staff ticket status handling and Accounts read-only order ledger.
+- Secure COD order Edge Function with server-side price/stock validation and multi-shop order splitting.
+- RLS policies and database audit hardening.
 
-## Important
-The current site is a front-end demo only. Sample shops/products are not real merchant listings. No real orders or payments are accepted. Backend, authentication, admin approvals, merchant/rider workflows, database and live delivery integrations still need to be implemented and tested before launch.
+## Not yet live / launch blockers
+- Production shops and products: database currently has no real shops or products.
+- Delivery OTP generation/verification, SMS delivery, GPS/live tracking and rider navigation.
+- Online payments, payment webhooks, refunds, COD reconciliation and merchant settlements.
+- HR employee records/payroll, AI Company Manager automation and full HQ reporting.
+- Customer phone OTP, WhatsApp notifications and provider integrations.
+- Native Android APK: this repository currently deploys a web app/PWA, not a signed native APK.
+- Real product/brand photos: merchant product image upload/storage workflow still needs to be connected.
+- End-to-end test with real merchant, rider, customer and a test order.
 
-## GitHub Pages
-In repository Settings → Pages, choose **Deploy from a branch**, select **main** and **/(root)**, then save. The site will be served from the GitHub Pages URL shown there.
+## Safety
+- Do not accept real payments or promise delivery times until the provider integrations and operational tests pass.
+- The service-role key must remain only in Supabase Edge Function secrets. Never put it in this repository or the browser.
+- Online payment is deliberately disabled; COD is the only order method accepted by the current order function.
+- The current database has one active Super Admin profile and no real shops/products/orders yet.
+
+## Deploy
+GitHub Actions deploys the site to GitHub Pages on pushes to main. Check the latest Actions run before assuming a deployment is live.
+
+## Project files
+- index.html, styles.css, app.js: web/PWA client.
+- supabase/schema.sql: original bootstrap snapshot; do not rerun against the live database.
+- supabase/migrations/20261223_riygo_operational_audit.sql: supplemental hardening/operations migration already applied to the live project.
+- docs/PRODUCTION_SETUP.md: current status and remaining launch checklist.
