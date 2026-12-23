@@ -169,4 +169,9 @@ assert.match(dispatchPanel, /distanceKm/, 'Smart Auto must compare pickup distan
 assert.match(dispatchPanel, /riderLoad/, 'Smart Auto must account for current rider workload');
 assert.match(dispatchPanel, /\.eq\('status','unassigned'\)\.is\('rider_id',null\)/, 'Smart Auto must avoid assigning a task that changed concurrently');
 assert.match(dispatchPanel, /ग्राहक तक का ETA और वजन-आधारित batching अभी शामिल नहीं है/, 'Dispatch limitations must be disclosed in the Admin UI');
+assert.match(financePanel, /\.in\('status',\['resolved','closed'\]\)/, 'Finance must only receive Support-reviewed refund requests');
+const refundScopeMigration = fs.readFileSync('supabase/migrations/20261223225810_validate_refund_review_order_scope.sql', 'utf8');
+assert.match(refundScopeMigration, /ticket_subject not like 'रिफंड अनुरोध%'/, 'Refund review must match a Support refund ticket');
+assert.match(refundScopeMigration, /ticket_customer_id is distinct from new\.customer_id/, 'Refund review customer must match the ticket owner');
+assert.match(refundScopeMigration, /new\.proposed_amount_paise > order_total_paise/, 'Refund review amount cannot exceed the original order total');
 console.log('RiyGo release smoke checks passed: 9 role apps plus Careers recruitment, HR review, employee document privacy, role gates, checkout guards, OTP, auth UI, and no service-role secret.');
