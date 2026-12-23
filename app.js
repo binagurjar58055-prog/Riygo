@@ -97,6 +97,42 @@ function showFirstRunGuide(user){
  };
  draw();
 }
+
+function mountFreeHelper(role){
+ const old=document.getElementById('riygo-help-root');if(old)old.remove();
+ const root=document.createElement('div');root.id='riygo-help-root';
+ root.innerHTML='<button type="button" class="riygo-help-launch" aria-expanded="false" aria-controls="riygo-help-panel">💬 RiyGo सहायता</button><section id="riygo-help-panel" class="riygo-help-panel" hidden aria-label="RiyGo सहायता"><header><b>RiyGo Smart Sahayak</b><small>मुफ्त · बिना बाहरी AI API</small><button type="button" class="riygo-help-close" aria-label="बंद करें">×</button></header><div class="riygo-help-intro">नमस्ते! RiyGo इस्तेमाल करने में किस चीज़ की मदद चाहिए?</div><div class="riygo-help-chips"></div><div class="riygo-help-log" aria-live="polite"></div><form class="riygo-help-form"><input maxlength="240" placeholder="अपना सवाल लिखें…" aria-label="अपना सवाल लिखें" required><button type="submit">भेजें</button></form></section>';
+ document.body.appendChild(root);
+ const panel=root.querySelector('.riygo-help-panel'),launch=root.querySelector('.riygo-help-launch'),log=root.querySelector('.riygo-help-log'),form=root.querySelector('form'),input=form.querySelector('input');
+ const common=[['ऑर्डर कैसे करें?','सामान चुनें, कार्ट में जोड़ें, पूरा पता भरें और उपलब्ध वास्तविक प्रोडक्ट पर COD ऑर्डर करें। ऑर्डर की स्थिति “मेरे ऑर्डर” में देखें।'],['लोकेशन क्यों चाहिए?','नजदीकी दुकान और डिलीवरी क्षेत्र समझने के लिए। अनुमति देना वैकल्पिक है; आप पता खुद भी लिख सकते हैं।'],['अकाउंट और लॉगिन','लॉगआउट के बाद आपका अकाउंट और ऑर्डर सुरक्षित रहते हैं। उसी ईमेल और पासवर्ड से दोबारा लॉगिन करें।']];
+ const byRole={
+ customer:[['दुकान कैसे खोजें?','दुकान टैब या कैटेगरी चुनें। अभी केवल Admin द्वारा मंजूर और डेटाबेस में मौजूद दुकान/प्रोडक्ट दिखेंगे।'],['ऑर्डर कहाँ देखें?','“मेरे ऑर्डर” सेक्शन में अपने ऑर्डर और उनकी स्थिति देखें।'],['समस्या कैसे भेजें?','ग्राहक सहायता सेक्शन में विषय और समस्या लिखकर सहायता टिकट भेजें।']],
+ merchant:[['प्रोडक्ट कैसे जोड़ें?','“नया प्रोडक्ट जोड़ें” में नाम, कैटेगरी, कीमत, स्टॉक, इकाई और फोटो भरकर सेव करें। दुकान की मंजूरी जरूरी है।'],['ऑर्डर कैसे संभालें?','मेरी दुकान के लाइव ऑर्डर देखें और उपलब्ध स्थिति क्रम से अपडेट करें। डिलीवरी कंपनी का राइडर करता है।']],
+ store_staff:[['पैकिंग कहाँ करें?','आपको Admin द्वारा जोड़ी गई दुकान के ऑर्डर दिखेंगे। ऑर्डर की स्थिति अनुमत क्रम में अपडेट करें।']],
+ rider:[['डिलीवरी टास्क कहाँ हैं?','आपको Admin द्वारा असाइन किए गए टास्क दिखेंगे। ग्राहक OTP सत्यापन सक्रिय होने तक डिलीवरी पूरी करने का विकल्प बंद रहेगा।']],
+ admin:[['दुकान मंजूर कैसे करें?','Admin Dashboard में आवेदन और KYC जाँचें। आवश्यक KYC सत्यापन के बाद ही दुकान मंजूर करें।'],['राइडर कैसे जोड़ें?','Admin Operations में सत्यापित KYC वाले कंपनी राइडर को डिलीवरी टास्क असाइन करें।']],
+ super_admin:[['सुरक्षा और मंजूरी','उच्च-प्रभाव बदलाव, भुगतान और बाहरी सेवाएँ मालिक की मंजूरी और परीक्षण के बाद ही सक्रिय करें।'],['दुकान और KYC','Admin Dashboard में आवेदन, दुकान और KYC समीक्षा करें; KYC सत्यापन के बिना मंजूरी न दें।']],
+ support:[['टिकट कैसे संभालें?','Support Dashboard में टिकट खोलें, समस्या देखें और सही स्थिति अपडेट करें।']],
+ accounts:[['वित्तीय रिकॉर्ड','Accounts Dashboard में उपलब्ध ऑर्डर लेजर देखें। Settlement और payout अभी सक्रिय नहीं हैं।']],
+ finance:[['वित्तीय रिकॉर्ड','Finance Dashboard में उपलब्ध ऑर्डर लेजर देखें। Settlement और payout अभी सक्रिय नहीं हैं.']]
+ };
+ const faqs=[...common,...(byRole[role]||[])];
+ const answer=q=>{const t=q.toLowerCase();let hit;
+ if(/ऑर्डर|order|खरीद|कार्ट|cart/.test(t))hit=faqs.find(x=>/ऑर्डर|order|कार्ट/.test(x[0]))||common[0];
+ else if(/लोकेशन|location|पता|address/.test(t))hit=common[1];
+ else if(/लॉग|login|अकाउंट|account|पासवर्ड/.test(t))hit=common[2];
+ else if(/दुकान|shop|प्रोडक्ट|product/.test(t))hit=faqs.find(x=>/दुकान|प्रोडक्ट/.test(x[0]))||['दुकान और प्रोडक्ट','केवल Admin द्वारा मंजूर लाइव दुकान/प्रोडक्ट ही उपलब्ध होंगे।'];
+ else if(/राइडर|डिलीवरी|delivery|टास्क/.test(t))hit=faqs.find(x=>/डिलीवरी|टास्क|राइडर/.test(x[0]))||['डिलीवरी','डिलीवरी कंपनी के राइडर करते हैं। असाइनमेंट और OTP नियम लागू हैं।'];
+ else if(/सहायता|समस्या|support|ticket/.test(t))hit=faqs.find(x=>/समस्या|टिकट/.test(x[0]))||['सहायता','ग्राहक सहायता सेक्शन से टिकट भेजें।'];
+ else hit=faqs.find(x=>x[0].toLowerCase()===t)||null;
+ return hit?hit[1]:'इस सवाल का जवाब अभी मेरी मुफ्त सहायता सूची में नहीं है। कृपया Customer सहायता टिकट भेजें या Admin/Support से संपर्क करें।';
+ };
+ function say(who,msg){const el=document.createElement('p');el.className='riygo-help-msg '+who;el.textContent=msg;log.appendChild(el);log.scrollTop=log.scrollHeight}
+ faqs.slice(0,5).forEach(([q])=>{const b=document.createElement('button');b.type='button';b.className='riygo-help-chip';b.textContent=q;b.onclick=()=>{say('user',q);say('bot',answer(q))};root.querySelector('.riygo-help-chips').appendChild(b)});
+ launch.onclick=()=>{panel.hidden=!panel.hidden;launch.setAttribute('aria-expanded',String(!panel.hidden));if(!panel.hidden)input.focus()};
+ root.querySelector('.riygo-help-close').onclick=()=>{panel.hidden=true;launch.setAttribute('aria-expanded','false')};
+ form.onsubmit=e=>{e.preventDefault();const q=input.value.trim();if(!q)return;say('user',q);say('bot',answer(q));input.value=''};
+}
 async function showAuth(user){
   const view=++authView;const out=$('authStatus');if(!out)return;
   const main=document.querySelector('main.wrap');
@@ -121,6 +157,7 @@ async function showAuth(user){
   const rp=$('role');if(rp){rp.disabled=true;rp.value=authRole==='super_admin'?'admin':authRole}
   db.role=authRole;save();renderRole();$('cartCount').textContent=db.cart.reduce((n,x)=>n+x.qty,0);
   if(authRole==='customer'){loadCustomerOrders();loadCustomerTickets()}
+  mountFreeHelper(authRole);
   loadLiveCatalog();loadKycRecord();if(!localStorage.getItem('riygo_onboarding_'+user.id))showFirstRunGuide(user);
   out.textContent='लॉगिन: '+(user.email||'Account')+' · आपका डेटा सुरक्षित रूप से सेव है · भूमिका: '+authRole;
 }
