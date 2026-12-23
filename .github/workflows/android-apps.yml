@@ -18,6 +18,8 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
+      # Build APKs one at a time to avoid Maven Central HTTP 429 rate limits.
+      max-parallel: 1
       matrix:
         include:
           - { id: customer, label: Customer, app: 'RiyGo Customer', package: in.riygo.customer }
