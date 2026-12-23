@@ -4,3 +4,11 @@
 
 \n
 .prodimg img{width:100%;height:100%;object-fit:cover;border-radius:10px;display:block}
+
+/* Account-first access: no catalogue, cart, support or work panels before sign-in. */
+main.wrap.auth-locked > :not(#accountPanel):not(.hero){display:none!important}
+body:not(.is-authenticated) .head .search,body:not(.is-authenticated) #cartBtn{display:none!important}
+.authenticated-only{display:none}
+body.is-authenticated .authenticated-only{display:block}
+body.is-authenticated #authSignup,body.is-authenticated #authLogin,body.is-authenticated #authReset{display:none!important}
+body:not(.is-authenticated) #authLogout,body:not(.is-authenticated) #profileSave{display:none!important}
