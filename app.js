@@ -262,6 +262,7 @@ async function loadCustomerOrders(){
   subIds.length?sb.from('order_items').select('shop_order_id,product_name_snapshot,unit_snapshot,quantity,line_total_paise').in('shop_order_id',subIds):Promise.resolve({data:[],error:null}),
   shopIds.length?sb.from('shops').select('id,name').in('id',shopIds):Promise.resolve({data:[],error:null})
  ]);
+ if(activeUserId!==userId||!document.body.classList.contains('is-authenticated')||!host.isConnected)return;
  const shopMap=new Map((shops||[]).map(x=>[x.id,x.name]));
  const itemMap=new Map();(items||[]).forEach(x=>{if(!itemMap.has(x.shop_order_id))itemMap.set(x.shop_order_id,[]);itemMap.get(x.shop_order_id).push(x)});
  const orderStatus={placed:'ऑर्डर मिला',accepted:'दुकान ने स्वीकार किया',packing:'सामान पैक हो रहा है',ready:'पिकअप के लिए तैयार',out_for_delivery:'रास्ते में',delivered:'डिलीवर',cancelled:'रद्द'};
