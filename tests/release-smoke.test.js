@@ -72,6 +72,7 @@ assert.match(workflow, /assembleDebug/, 'Android debug APK build step missing');
 const recruitmentMigration = fs.readFileSync('supabase/migrations/20261223222847_employee_recruitment_applications.sql', 'utf8');
 const recruitmentHardening = fs.readFileSync('supabase/migrations/20261223223021_employee_recruitment_privilege_hardening.sql', 'utf8');
 assert.ok(fs.existsSync('portals/careers/index.html'), 'Separate Careers portal entry missing');
+assert.match(html, /portals\/careers\//, 'Customer site must expose public Careers entry');
 assert.match(fs.readFileSync('portals/careers/index.html', 'utf8'), /riygoApp=careers/, 'Careers portal route missing');
 assert.match(app, /careers:\['customer'\]/, 'Careers portal must allow applicants with customer-role accounts');
 assert.match(app, /async function loadEmployeeApplicationPortal\(/, 'Employee application workflow missing');
