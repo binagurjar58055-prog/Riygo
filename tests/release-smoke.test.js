@@ -16,7 +16,7 @@ assert.match(app, /async function checkout\(\)[\s\S]*?if\(!sb\)/, 'Checkout must
 assert.match(app, /if\(db\.cart\.some\(x=>!x\.live\)\)/, 'Demo/local products must never be submitted as real orders');
 assert.match(app, /create-order/, 'Secure order Edge Function call missing');
 assert.match(app, /verify-delivery-otp/, 'Delivery OTP verification integration missing');
-assert.match(html, /riygoApp/, 'Role-specific app routing missing');
+assert.match(app, /riygoApp/, 'Role-specific app routing missing');
 assert.match(html, /authSignup/, 'Signup UI missing');
 assert.match(html, /authLogin/, 'Login UI missing');
 assert.match(html, /authLogout/, 'Logout UI missing');
