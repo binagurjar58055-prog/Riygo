@@ -1,0 +1,10 @@
+{
+  "appId": "in.riygo.app",
+  "appName": "RiyGo",
+  "webDir": "www",
+  "server": {
+    "url": "https://binagurjar58055-prog.github.io/Riygo/",
+    "cleartext": false,
+    "androidScheme": "https"
+  }
+}
