@@ -189,3 +189,48 @@ $function$;
 drop trigger if exists protect_support_ticket_workflow on public.support_tickets;
 create trigger protect_support_ticket_workflow before update on public.support_tickets
 for each row execute function public.protect_support_ticket_workflow();
+
+-- Keep the customer-visible parent order status synchronized with shop suborders and delivery tasks.
+create or replace function public.sync_parent_order_from_shop_orders()
+returns trigger language plpgsql security definer
+set search_path to 'public','pg_temp'
+as $function$
+declare v_all_accepted boolean; v_all_packing boolean; v_all_ready boolean; v_all_done boolean; v_any_delivered boolean; v_any_packing boolean;
+begin
+  select bool_and(status in ('accepted','packing','ready','picked_up','delivered','cancelled')),
+         bool_and(status in ('packing','ready','picked_up','delivered','cancelled')),
+         bool_and(status in ('ready','picked_up','delivered','cancelled')),
+         bool_and(status in ('delivered','cancelled')),
+         bool_or(status='delivered'), bool_or(status='packing')
+  into v_all_accepted,v_all_packing,v_all_ready,v_all_done,v_any_delivered,v_any_packing
+  from public.shop_orders where order_id=new.order_id;
+  update public.orders set order_status=case
+    when v_all_done and v_any_delivered then 'delivered'
+    when v_all_done then 'cancelled'
+    when v_all_ready then 'ready'
+    when v_any_packing then 'packing'
+    when v_all_accepted then 'accepted'
+    else 'placed' end
+  where id=new.order_id;
+  return new;
+end;
+$function$;
+drop trigger if exists sync_parent_order_from_shop_orders on public.shop_orders;
+create trigger sync_parent_order_from_shop_orders after insert or update of status on public.shop_orders
+for each row execute function public.sync_parent_order_from_shop_orders();
+
+create or replace function public.sync_parent_order_from_delivery_task()
+returns trigger language plpgsql security definer
+set search_path to 'public','pg_temp'
+as $function$
+begin
+  if new.status='picked_up' then update public.orders set order_status='out_for_delivery' where id=new.order_id;
+  elsif new.status='delivered' then update public.orders set order_status='delivered' where id=new.order_id;
+  elsif new.status='cancelled' then update public.orders set order_status='cancelled' where id=new.order_id;
+  end if;
+  return new;
+end;
+$function$;
+drop trigger if exists sync_parent_order_from_delivery_task on public.delivery_tasks;
+create trigger sync_parent_order_from_delivery_task after update of status on public.delivery_tasks
+for each row execute function public.sync_parent_order_from_delivery_task();
