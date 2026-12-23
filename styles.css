@@ -65,3 +65,5 @@ body.is-admin-shell main.wrap>.notice{display:none!important}
 .admin-logout-source{display:none!important}
 #workspace>[hidden]{display:none!important}
 @media(max-width:480px){.admin-nav{top:64px;padding:12px}.admin-nav-tab{padding:8px 11px;font-size:12px}}
+
+body.is-admin-shell .head .search,body.is-admin-shell #cartBtn{display:none!important}
