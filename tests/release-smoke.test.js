@@ -186,4 +186,5 @@ assert.match(customerOrdersPanel, /लाइव GPS ट्रैकिंग अ
 assert.match(app, /100 ग्राम/, 'Shopkeepers must be able to list 100 gram products');
 assert.match(app, /1 किलो/, 'Shopkeepers must be able to list kilogram products');
 assert.match(app, /1 लीटर/, 'Shopkeepers must be able to list litre products');
+assert.match(customerOrdersPanel, /activeUserId!==userId\|\|!document\.body\.classList\.contains\('is-authenticated'\)/, 'Customer order details must not render after an account switch');
 console.log('RiyGo release smoke checks passed: 9 role apps plus Careers recruitment, HR review, employee document privacy, role gates, checkout guards, OTP, auth UI, and no service-role secret.');
