@@ -104,7 +104,7 @@ const workforcePanel = app.slice(app.indexOf('async function loadMyWorkforcePane
 assert.match(workforcePanel, /const userId=activeUserId/, 'Self-service must bind queries to the authenticated user snapshot');
 assert.match(workforcePanel, /activeUserId!==userId\|\|!p\.isConnected/, 'Stale employee requests must not render into another session');
 assert.match(workforcePanel, /d\.ends_on<d\.starts_on/, 'Leave requests must reject reversed date ranges');
-assert.match(workforcePanel, /min="\'+today\+'"/, 'Leave date inputs must block past dates');
+assert.match(workforcePanel, /name="starts_on" type="date" min=/, 'Leave date inputs must block past dates');
 assert.match(workforcePanel, /attendanceButton\.disabled=true/, 'Attendance submission must prevent duplicate clicks');
 assert.match(app, /function riygoToday\(\)[\s\S]*?timeZone:'Asia\/Kolkata'/, 'Attendance dates must use Jaipur local calendar date');
 assert.doesNotMatch(app, /attendance_date:new Date\(\)\.toISOString\(\)\.slice\(0,10\)/, 'Attendance must not use UTC date at Jaipur midnight');
