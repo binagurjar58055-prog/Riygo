@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#087b48"><meta name="description" content="RiyGo — आपके आस-पास की स्थानीय दुकानों से घर बैठे खरीदारी"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="RiyGo"><title>RiyGo — हर जरूरत, आपके पास!</title><link rel="stylesheet" href="styles.css?v=20261223-24"></head>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#087b48"><meta name="description" content="RiyGo — आपके आस-पास की स्थानीय दुकानों से घर बैठे खरीदारी"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="RiyGo"><title>RiyGo — हर जरूरत, आपके पास!</title><link rel="stylesheet" href="styles.css?v=20261223-25"></head>
 <body>
 <header class="top"><div class="wrap head"><a class="brand" href="#" style="text-decoration:none">Riy<span>Go</span></a><div class="loc">डिलीवरी लोकेशन<b>📍 Mansarovar, Jaipur ▾</b></div><label class="search">⌕ <input id="search" placeholder="सामान या दुकान खोजें"></label><button id="cartBtn" class="btn primary">🛒 कार्ट <span id="cartCount">0</span></button></div></header>
 <main class="wrap auth-locked">
@@ -37,7 +37,7 @@ window.RIYGO_SUPABASE_KEY="sb_publishable_fVQV_ZMya5u1f33-JSu7Rw_AftNraj-";
   const status=()=>document.getElementById('authStatus');
   function loadApp(){
     const app=document.createElement('script');
-    app.src='app.js?v=20261223-24';
+    app.src='app.js?v=20261223-25';
     app.onload=()=>setTimeout(()=>{const el=status();if(el&&el.textContent.trim()==='अकाउंट सेवा तैयार हो रही है…')el.textContent='ऐप स्क्रिप्ट खुली, लेकिन शुरू नहीं हुई। पेज फिर खोलें।';},4000);
     app.onerror=()=>{const el=status();if(el)el.textContent='ऐप की फाइल लोड नहीं हुई। इंटरनेट/वेबसाइट फिर खोलें।';};
     document.body.appendChild(app);
@@ -45,5 +45,5 @@ window.RIYGO_SUPABASE_KEY="sb_publishable_fVQV_ZMya5u1f33-JSu7Rw_AftNraj-";
   function loadFallback(){const fallback=document.createElement('script');fallback.src='https://unpkg.com/@supabase/supabase-js@2';fallback.onload=loadApp;fallback.onerror=loadApp;document.head.appendChild(fallback);}
   const primary=document.createElement('script');primary.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';primary.onload=loadApp;primary.onerror=loadFallback;document.head.appendChild(primary);
 })();
-if ("serviceWorker" in navigator && location.protocol.startsWith("http")) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=20261223-24").catch(() => {})); }
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=20261223-25").catch(() => {})); }
 </script></body></html>
