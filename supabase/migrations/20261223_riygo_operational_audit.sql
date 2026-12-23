@@ -102,3 +102,26 @@ for update to authenticated using (private.is_admin() or exists(select 1 from pu
 with check (private.is_admin() or exists(select 1 from public.shops s where s.id=shop_staff.shop_id and s.owner_id=(select auth.uid())));
 create policy "shop owner or admin removes staff" on public.shop_staff
 for delete to authenticated using (private.is_admin() or exists(select 1 from public.shops s where s.id=shop_staff.shop_id and s.owner_id=(select auth.uid())));
+
+-- Public product image bucket; uploads are restricted to the owning shop team.
+insert into storage.buckets (id,name,public,file_size_limit,allowed_mime_types)
+values ('product-images','product-images',true,5242880,array['image/jpeg','image/png','image/webp'])
+on conflict (id) do update set public=true,file_size_limit=5242880,allowed_mime_types=array['image/jpeg','image/png','image/webp'];
+
+drop policy if exists "shop teams upload product images" on storage.objects;
+create policy "shop teams upload product images" on storage.objects
+for insert to authenticated with check (
+  bucket_id='product-images' and (private.is_admin() or private.owns_shop(((storage.foldername(name))[1])::uuid))
+);
+drop policy if exists "shop teams update product images" on storage.objects;
+create policy "shop teams update product images" on storage.objects
+for update to authenticated using (
+  bucket_id='product-images' and (private.is_admin() or private.owns_shop(((storage.foldername(name))[1])::uuid))
+) with check (
+  bucket_id='product-images' and (private.is_admin() or private.owns_shop(((storage.foldername(name))[1])::uuid))
+);
+drop policy if exists "shop teams delete product images" on storage.objects;
+create policy "shop teams delete product images" on storage.objects
+for delete to authenticated using (
+  bucket_id='product-images' and (private.is_admin() or private.owns_shop(((storage.foldername(name))[1])::uuid))
+);
