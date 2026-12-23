@@ -4,7 +4,7 @@ const app = fs.readFileSync('app.js', 'utf8');
 const html = fs.readFileSync('index.html', 'utf8');
 const workflow = fs.readFileSync('.github/workflows/android-apps.yml', 'utf8');
 
-const roles = ['customer','shopkeeper','delivery','admin','accounts','support','hr','manager'];
+const roles = ['customer','shopkeeper','delivery','admin','superadmin','accounts','support','hr','manager'];
 for (const role of roles) {
   assert.match(workflow, new RegExp('id: ' + role + '\\b'), 'APK workflow missing ' + role);
   assert.ok(app.includes(role + ':'), 'Role access mapping missing ' + role);
@@ -22,4 +22,4 @@ assert.match(html, /authLogin/, 'Login UI missing');
 assert.match(html, /authLogout/, 'Logout UI missing');
 assert.match(html, /sb_publishable_/, 'Expected publishable Supabase key not found');
 assert.doesNotMatch(html, /service_role|SUPABASE_SERVICE_ROLE/i, 'Service-role secret must never be shipped to the client');
-console.log('RiyGo static release checks passed: 8 app roles, dashboard handlers, authenticated checkout guard, demo-order guard, OTP hook, auth UI, and no service-role secret.');
+console.log('RiyGo static release checks passed: 9 app portals, dashboard handlers, authenticated checkout guard, demo-order guard, OTP hook, auth UI, and no service-role secret.');
