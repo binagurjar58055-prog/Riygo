@@ -100,6 +100,12 @@ assert.match(recruitmentHardening, /revoke update on public\.employee_applicatio
 assert.match(recruitmentHardening, /grant update \(status, review_note, reviewed_by, reviewed_at, updated_at\)/i, 'HR must have only review-column updates');
 assert.match(recruitmentHardening, /storage_path like .*application_id/i, 'Uploaded documents must be bound to the applicant and application folder');
 
+const payrollPanel = app.slice(app.indexOf('async function loadPayrollItemsPanel(){'), app.indexOf('async function loadManagerDashboard'));
+assert.match(payrollPanel, /Number\.isFinite/, 'Payroll must reject non-finite amounts');
+assert.match(payrollPanel, /\.eq\('status','draft'\)/, 'Payroll totals may only update draft runs');
+assert.match(payrollPanel, /इस कर्मचारी की इस अवधि में Payroll मद पहले से मौजूद है/, 'Payroll must prevent duplicate employee period entries');
+assert.match(payrollPanel, /केवल सक्रिय कर्मचारी चुना जा सकता है/, 'Payroll must restrict entries to active employees');
+assert.match(payrollPanel, /कटौती कुल वेतन से अधिक नहीं हो सकती/, 'Payroll deductions cannot exceed gross pay');
 const hrPanel = app.slice(app.indexOf('async function loadHRDashboard(){'), app.indexOf('async function loadPayrollItemsPanel(){'));
 assert.match(hrPanel, /d\.ends_on<d\.starts_on/, 'HR leave form must reject reversed date ranges');
 assert.match(hrPanel, /\.eq\('status','pending'\)/, 'HR leave review must only transition pending requests');
