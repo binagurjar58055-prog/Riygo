@@ -194,4 +194,8 @@ assert.match(serviceWorker, /styles\.css\?v=20261224-04/, 'Offline cache must in
 assert.match(serviceWorker, /app\.js\?v=20261224-14/, 'Offline cache must include the current application script');
 assert.match(serviceWorker, /portals\/careers\//, 'Offline cache must include the Careers portal entry');
 assert.match(serviceWorker, /portals\/support\//, 'Offline cache must include the Support portal entry');
+assert.match(html, /name="latitude"/, 'Shop applications must capture optional pickup latitude');
+assert.match(html, /name="longitude"/, 'Shop applications must capture optional pickup longitude');
+assert.match(app, /shopLocationBtn/, 'Shopkeepers must have an explicit GPS capture action');
+assert.match(app, /latitude:hasLat\?Number\(d\.latitude\):null/, 'Shop GPS coordinates must be stored with the application');
 console.log('RiyGo release smoke checks passed: 9 role apps plus Careers recruitment, HR review, employee document privacy, role gates, checkout guards, OTP, auth UI, and no service-role secret.');
