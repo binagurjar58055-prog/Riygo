@@ -108,6 +108,9 @@ assert.match(financePanel, /\.eq\('status','pending'\)/, 'Ledger confirmation mu
 assert.match(financePanel, /d\.period_end<d\.period_start/, 'Payroll periods must reject reversed dates');
 assert.match(financePanel, /यह Payroll अवधि पहले से मौजूद है/, 'Duplicate payroll periods must be blocked');
 assert.match(financePanel, /हाल के 200 ऑर्डर का GMV/, 'Limited order samples must be clearly labelled');
+assert.match(financePanel, /codDeliveredUncollected/, 'Finance must flag delivered COD orders not marked paid');
+assert.match(financePanel, /payment_method==='cod'&&o\.payment_status==='paid'/, 'COD collection totals must include only database-paid COD orders');
+assert.match(financePanel, /डिलीवर COD · भुगतान अभी Paid नहीं/, 'COD outstanding amount must be clearly labelled as not yet paid');
 const payrollPanel = app.slice(app.indexOf('async function loadPayrollItemsPanel(){'), app.indexOf('async function loadManagerDashboard'));
 assert.match(payrollPanel, /Number\.isFinite/, 'Payroll must reject non-finite amounts');
 assert.match(payrollPanel, /\.eq\('status','draft'\)/, 'Payroll totals may only update draft runs');
