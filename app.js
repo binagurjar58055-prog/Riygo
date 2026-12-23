@@ -237,7 +237,7 @@ if(sb){
       const check=await window.riygoPasswordPrecheck(password);
       if(!check.ok)return toast(check.message);
       if(!check.checked)toast('लीक पासवर्ड की मुफ्त ऑनलाइन जाँच अभी उपलब्ध नहीं है; मजबूत पासवर्ड रखें।');
-    }else if(password.length<12||!/[a-z]/.test(password)||!/[A-Z]/.test(password)||!/[0-9]/.test(password)||!/[!@#$%^&*()_+\\-=\\[\\]{};':"\\\\|<>?,./`~]/.test(password)){
+    }else if(password.length<12||!/[a-z]/.test(password)||!/[A-Z]/.test(password)||!/[0-9]/.test(password)||!/[^A-Za-z0-9\\s]/.test(password)){
       return toast('पासवर्ड 12+ अक्षर, छोटा-बड़ा अक्षर, नंबर और विशेष चिन्ह वाला रखें।');
     }
     $('authStatus').textContent='अकाउंट बनाया जा रहा है…';
