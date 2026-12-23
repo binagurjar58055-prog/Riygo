@@ -201,4 +201,7 @@ assert.match(app, /latitude:hasLat\?Number\(d\.latitude\):null/, 'Shop GPS coord
 assert.match(app, /shopApplicationLocationBtn/, 'Shopkeeper portal applicants must be able to capture pickup GPS');
 assert.match(app, /latitude:hasLat\?Number\(d\.latitude\):null/, 'Shopkeeper application must save shop coordinates');
 assert.match(serviceWorker, /assets\/catalog-grid\.webp/, 'Offline cache must include the category image grid');
+const financeRoleMigration = fs.readFileSync('supabase/migrations/20261223230536_include_finance_role_in_finance_access.sql', 'utf8');
+assert.match(financeRoleMigration, /'accounts','finance','admin','super_admin'/, 'Finance access helper must include the Finance role alias');
+assert.match(financeRoleMigration, /private\.can_manage_finance\(\)/, 'Finance role must read orders and shop orders through scoped policies');
 console.log('RiyGo release smoke checks passed: 9 role apps plus Careers recruitment, HR review, employee document privacy, role gates, checkout guards, OTP, auth UI, and no service-role secret.');
