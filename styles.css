@@ -6,9 +6,20 @@
 .prodimg img{width:100%;height:100%;object-fit:cover;border-radius:10px;display:block}
 
 /* Account-first access: no catalogue, cart, support or work panels before sign-in. */
-main.wrap.auth-locked > :not(#accountPanel):not(.hero){display:none!important}
+main.wrap.auth-locked > :not(#accountPanel){display:none!important}
 body:not(.is-authenticated) .head .search,body:not(.is-authenticated) #cartBtn{display:none!important}
 .authenticated-only{display:none}
 body.is-authenticated .authenticated-only{display:block}
 body.is-authenticated #authSignup,body.is-authenticated #authLogin,body.is-authenticated #authReset{display:none!important}
 body:not(.is-authenticated) #authLogout,body:not(.is-authenticated) #profileSave{display:none!important}
+
+/* Guided first-login tour and strict signed-out screen */
+.riygo-guide{position:fixed;inset:0;background:#10251bd9;z-index:1000;display:grid;place-items:center;padding:18px}
+.riygo-guide-card{width:min(520px,100%);background:#fff;border-radius:20px;padding:24px;box-shadow:0 20px 70px #0004}
+.riygo-guide-brand{font-weight:900;color:var(--g);font-size:18px}.riygo-guide-brand span{color:var(--orange)}
+.riygo-guide-count{color:var(--muted);font-size:12px;margin-top:18px}
+.riygo-guide-card h2{font-size:25px;margin:8px 0}.riygo-guide-card p{color:var(--muted);line-height:1.7}
+.riygo-guide-actions{display:flex;justify-content:space-between;gap:8px;margin-top:22px}
+.riygo-guide-permissions{display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px;margin-top:16px}
+.riygo-guide-status{font-size:12px;min-height:18px}
+@media(max-width:480px){.riygo-guide-card{padding:19px}.riygo-guide-card h2{font-size:21px}}
