@@ -25,8 +25,40 @@ $('products').addEventListener('click',e=>{let b=e.target.closest('[data-add]');
 $('search').addEventListener('input',e=>{let q=e.target.value.toLowerCase();renderProducts(db.products.filter(p=>(p.name+' '+p.category).toLowerCase().includes(q)))});
 $('cartBtn').onclick=cartOpen;$('closeCart').onclick=()=>$('drawer').classList.remove('show');$('checkout').onclick=checkout;
 if($('role'))$('role').onchange=e=>{if(authRole){e.target.value=authRole==='super_admin'?'admin':authRole;return toast('लॉगिन अकाउंट की भूमिका Admin तय करता है।')}db.role=e.target.value;save();renderRole()};
+function setupAdminNavigation(){
+ const host=$('workspace');if(!host||host.querySelector('#adminNav'))return;
+ const groups=[
+  ['overview','मुख्य डैशबोर्ड','companyOverview'],
+  ['shops','दुकानें','liveShopAdmin'],
+  ['products','प्रोडक्ट','adminProductReview'],
+  ['delivery','डिलीवरी','adminOps'],
+  ['kyc','KYC समीक्षा','adminKyc'],
+  ['accounts','अकाउंट व भूमिका','liveUserAdmin'],
+  ['zones','डिलीवरी क्षेत्र','adminZones'],
+  ['managers','Manager क्षेत्र','adminManagers'],
+  ['notifications','सूचनाएँ','adminNotifications']
+ ];
+ const nav=document.createElement('section');nav.id='adminNav';nav.className='panel admin-nav';
+ nav.innerHTML='<div class="admin-nav-head"><div><h2>Admin विभाग</h2><p class="muted">एक समय में एक विभाग खोलें।</p></div><span class="admin-role-tag">कंपनी नियंत्रण</span></div><div class="admin-nav-tabs">'+groups.map(([id,label])=>'<button type="button" class="admin-nav-tab" data-admin-tab="'+id+'">'+label+'</button>').join('')+'</div><div class="admin-nav-foot"><span>लॉगिन: Super Admin / Admin</span><button type="button" class="btn small" id="adminLogoutButton">लॉगआउट</button></div>';
+ host.prepend(nav);
+ const logout=$('authLogout');if(logout){logout.hidden=false;logout.classList.add('admin-logout-source');$('adminLogoutButton').onclick=()=>logout.click();}
+ let active='overview';
+ const apply=()=>{
+  const map={adminIntro:'overview',companyOverview:'overview',liveShopAdmin:'shops',adminProductReview:'products',adminOps:'delivery',adminKyc:'kyc',liveUserAdmin:'accounts',adminZones:'zones',adminManagers:'managers',adminNotifications:'notifications'};
+  [...host.children].forEach(el=>{
+   if(el.id==='adminNav')return;
+   const group=map[el.id]||'overview';
+   el.dataset.adminGroup=group;
+   el.hidden=group!==active;
+  });
+  nav.querySelectorAll('[data-admin-tab]').forEach(b=>{b.classList.toggle('active',b.dataset.adminTab===active);b.setAttribute('aria-pressed',String(b.dataset.adminTab===active))});
+ };
+ nav.querySelectorAll('[data-admin-tab]').forEach(b=>b.onclick=()=>{active=b.dataset.adminTab;apply();});
+ const observer=new MutationObserver(apply);observer.observe(host,{childList:true});
+ apply();
+}
 function renderRole(){let r=authRole||'customer';if($('role'))$('role').value=r;$('workspace').classList.toggle('hide',r==='customer');$('customerArea').classList.toggle('hide',r!=='customer');if(r==='customer')return;
-let html='';if(r==='admin'||r==='super_admin'){html='<div class="panel"><h2>'+(r==='super_admin'?'Super Admin / Company HQ Dashboard':'Admin Dashboard')+'</h2><p class="muted">लाइव दुकान आवेदन, सभी अकाउंट, भूमिका नियंत्रण, डिलीवरी असाइनमेंट और कंपनी संचालन।</p></div>'}
+let html='';if(r==='admin'||r==='super_admin'){html='<div class="panel" id="adminIntro"><h2>'+(r==='super_admin'?'Super Admin / Company HQ':'Admin Dashboard')+'</h2><p class="muted">कंपनी का काम अब अलग-अलग विभागों में व्यवस्थित है। नीचे जिस विभाग पर दबाएँ, उसी का काम खुलेगा।</p></div>'}
 if(r==='store_staff'){html='<div class="panel"><h2>Store Staff Dashboard</h2><p>Admin द्वारा जोड़ी गई दुकान के ऑर्डर और पैकिंग।</p><div id="staffOrders" class="empty">ड्यूटी लोड हो रही है…</div></div>';}
 if(r==='merchant'){html='<div class="panel"><h2>मेरी दुकान</h2><div id="merchantLive" class="empty">दुकान और लाइव प्रोडक्ट लोड हो रहे हैं…</div></div><div class="panel"><h2>नया प्रोडक्ट जोड़ें</h2><form id="productForm" class="formgrid"><div class="field"><label>प्रोडक्ट नाम</label><input name="name" required maxlength="120"></div><div class="field"><label>कैटेगरी</label><select name="category"><option>किराना</option><option>फल-सब्जियां</option><option>डेयरी</option><option>ब्रेड-बेकरी</option><option>स्नैक्स</option><option>पर्सनल केयर</option><option>पूजा सामग्री</option><option>घर-किचन</option><option>मसाले</option><option>ड्राई फ्रूट</option><option>कोल्ड ड्रिंक्स</option></select></div><div class="field"><label>कीमत ₹</label><input name="price" type="number" min="1" step="0.01" required></div><div class="field"><label>स्टॉक</label><input name="stock" type="number" min="0" step="0.01" required></div><div class="field"><label>इकाई</label><input name="unit" value="1 पीस" required maxlength="30"></div><div class="field"><label>प्रोडक्ट फोटो (JPG/PNG/WebP, अधिकतम 5 MB)</label><input name="image" type="file" accept="image/jpeg,image/png,image/webp"></div><button class="btn primary" type="submit">Admin मंजूरी के लिए भेजें</button></form></div>'}
 if(r==='rider'){html='<div class="panel"><h2>कंपनी डिलीवरी राइडर</h2><p class="muted">आपको Admin द्वारा दिए गए वास्तविक डिलीवरी टास्क यहाँ दिखेंगे। Pickup और Delivery OTP ग्राहक के ऐप के अंदर सुरक्षित रूप से सत्यापित होंगे।</p><div id="riderLive" class="empty">आपके टास्क लोड हो रहे हैं…</div></div>'}
@@ -35,6 +67,7 @@ if(r==='accounts'||r==='finance'){html='<div class="panel"><h2>Accounts & Financ
 if(r==='hr'){html='<div class="panel"><h2>HR & Workforce</h2><p class="muted">कर्मचारी, उपस्थिति, छुट्टी और payroll रिकॉर्ड। नया डेटा आने तक सभी गिनती 0 रहेगी।</p><div id="hrLive" class="empty">HR रिकॉर्ड लोड हो रहे हैं…</div></div>'}
 if(r==='hq'||r==='ai'||r==='area_manager'||r==='city_manager'){const heading=r==='hq'?'Company HQ':r==='area_manager'?'Area Manager Dashboard':r==='city_manager'?'City Manager Dashboard':'AI Operations Assistant';html='<div class="panel"><h2>'+heading+'</h2><p class="muted">सभी आँकड़े लाइव डेटाबेस से आएँगे और शुरुआत 0 से होगी।</p><div id="managerLive" class="empty">लाइव संचालन आँकड़े लोड हो रहे हैं…</div>'+(r==='ai'?'<p class="notice">AI की मुफ्त सुविधा अभी नियम-आधारित Smart Sahayak है; यह generative AI नहीं है और खुद से वित्तीय/कंपनी निर्णय नहीं लेता।</p>':'')+'</div>'}
 $('workspace').innerHTML=html;
+if(r==='admin'||r==='super_admin')setupAdminNavigation();
 if(r==='admin'||r==='super_admin'){loadCompanyOverview(r);loadAdminShops();loadAdminProducts();loadAdminOperations();loadAdminKyc();loadAdminServiceZones();loadAdminManagerAssignments();loadAdminNotifications();}if(r==='store_staff'&&sb)loadStaffOrders();if(r==='merchant'&&sb)loadMerchantDashboard();if(r==='rider'&&sb)loadRiderDashboard();if(r==='support'&&sb)loadSupportDashboard();if((r==='accounts'||r==='finance')&&sb){loadFinanceDashboard();loadPayrollItemsPanel();}if(r==='hr'&&sb)loadHRDashboard();if(['hq','ai','area_manager','city_manager'].includes(r)&&sb)loadManagerDashboard(r);
 if($('productForm'))$('productForm').onsubmit=async e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));if(!sb)return toast('Backend उपलब्ध नहीं है');const {data:{user}}=await sb.auth.getUser();if(!user)return toast('प्रोडक्ट जोड़ने के लिए दुकानदार अकाउंट से लॉगिन करें');const {data:owned,error:shopError}=await sb.from('shops').select('id').eq('owner_id',user.id).limit(1);if(shopError||!owned?.length)return toast('आपकी दुकान अभी अकाउंट से जुड़ी नहीं है या आवेदन pending है');const {data:cat}=await sb.from('categories').select('id').eq('name',d.category).maybeSingle();let image_url=null;const file=d.image;if(file&&file.size){if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>5242880)return toast('फोटो JPG/PNG/WebP और 5 MB से कम होनी चाहिए');const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';const path=owned[0].id+'/'+crypto.randomUUID()+'.'+ext;const {error:uploadError}=await sb.storage.from('product-images').upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type});if(uploadError)return toast('फोटो अपलोड नहीं हुई: '+uploadError.message);image_url=sb.storage.from('product-images').getPublicUrl(path).data.publicUrl}const {error}=await sb.from('products').insert({shop_id:owned[0].id,category_id:cat?.id||null,name:d.name,price_paise:Math.round(Number(d.price)*100),stock_qty:Number(d.stock),unit_label:d.unit,quantity_value:1,image_url,active:false});if(error)return toast('सेव नहीं हुआ: '+error.message);toast('प्रोडक्ट सेव हुआ। Admin की मंजूरी के बाद ग्राहक इसे देख पाएँगे।');e.target.reset();loadMerchantDashboard()};
 
@@ -206,13 +239,13 @@ async function showAuth(user){
   const view=++authView;const out=$('authStatus');if(!out)return;
   const main=document.querySelector('main.wrap');
   if(!sb){out.textContent='Backend library लोड नहीं हुई।';return}
-  if(!user){document.getElementById('riygo-help-root')?.remove();activeUserId=null;authRole=null;db=structuredClone(seed);if(main)main.classList.add('auth-locked');document.body.classList.remove('is-authenticated');$('customerArea').classList.add('hide');$('workspace').classList.add('hide');$('authName').value='';$('authPhone').value='';$('authEmail').value='';$('deliveryAddress').value='';$('authName').disabled=false;$('authEmail').disabled=false;$('authPassword').value='';$('cartCount').textContent='0';$('authSignup').hidden=false;$('authLogin').hidden=false;$('authLogout').hidden=true;if($('authReset'))$('authReset').hidden=false;const rp=$('role');if(rp)rp.disabled=false;if($('customerOrders'))$('customerOrders').textContent='ऑर्डर देखने के लिए लॉगिन करें।';if($('customerTickets'))$('customerTickets').textContent='';out.textContent=appRoleNames[requestedAppRole]?'RiyGo '+appRoleNames[requestedAppRole]+' ऐप · पहले अपना अकाउंट बनाएँ या इसी ऐप के लिए अधिकृत अकाउंट से लॉगिन करें।':'पहले अपना अकाउंट बनाएँ या पुराने अकाउंट से लॉगिन करें।';return}
+  if(!user){document.getElementById('riygo-help-root')?.remove();activeUserId=null;authRole=null;db=structuredClone(seed);if(main)main.classList.add('auth-locked');document.body.classList.remove('is-authenticated','is-admin-shell');$('customerArea').classList.add('hide');$('workspace').classList.add('hide');$('authName').value='';$('authPhone').value='';$('authEmail').value='';$('deliveryAddress').value='';$('authName').disabled=false;$('authEmail').disabled=false;$('authPassword').value='';$('cartCount').textContent='0';$('authSignup').hidden=false;$('authLogin').hidden=false;$('authLogout').hidden=true;if($('authReset'))$('authReset').hidden=false;const rp=$('role');if(rp)rp.disabled=false;if($('customerOrders'))$('customerOrders').textContent='ऑर्डर देखने के लिए लॉगिन करें।';if($('customerTickets'))$('customerTickets').textContent='';out.textContent=appRoleNames[requestedAppRole]?'RiyGo '+appRoleNames[requestedAppRole]+' ऐप · पहले अपना अकाउंट बनाएँ या इसी ऐप के लिए अधिकृत अकाउंट से लॉगिन करें।':'पहले अपना अकाउंट बनाएँ या पुराने अकाउंट से लॉगिन करें।';return}
   const {data:profile,error:profileError}=await sb.from('profiles').select('full_name,phone,role,active,email').eq('id',user.id).maybeSingle();
   if(view!==authView)return;
   if(profileError){out.textContent='प्रोफाइल लोड नहीं हुई: '+profileError.message;return}
   if(!profile){out.textContent='अकाउंट प्रोफाइल तैयार नहीं हुई। कृपया सहायता से संपर्क करें।';return}
-  if(!appRoleAllowed(profile.role||'customer')){activeUserId=null;authRole=null;if(main)main.classList.add('auth-locked');document.body.classList.remove('is-authenticated');$('customerArea').classList.add('hide');$('workspace').classList.add('hide');$('authSignup').hidden=true;$('authLogin').hidden=true;$('authLogout').hidden=false;if($('authReset'))$('authReset').hidden=true;out.textContent='यह अकाउंट RiyGo '+(appRoleNames[requestedAppRole]||'इस')+' ऐप के लिए अधिकृत नहीं है। सही भूमिका वाले अकाउंट से लॉगिन करें या लॉगआउट करके दूसरा अकाउंट चुनें।';return}
-  if(profile.active===false){authRole='disabled';if(main)main.classList.add('auth-locked');document.body.classList.remove('is-authenticated');$('customerArea').classList.add('hide');$('workspace').classList.add('hide');out.textContent='यह अकाउंट निष्क्रिय है। Admin से संपर्क करें।';return}
+  if(!appRoleAllowed(profile.role||'customer')){activeUserId=null;authRole=null;if(main)main.classList.add('auth-locked');document.body.classList.remove('is-authenticated','is-admin-shell');$('customerArea').classList.add('hide');$('workspace').classList.add('hide');$('authSignup').hidden=true;$('authLogin').hidden=true;$('authLogout').hidden=false;if($('authReset'))$('authReset').hidden=true;out.textContent='यह अकाउंट RiyGo '+(appRoleNames[requestedAppRole]||'इस')+' ऐप के लिए अधिकृत नहीं है। सही भूमिका वाले अकाउंट से लॉगिन करें या लॉगआउट करके दूसरा अकाउंट चुनें।';return}
+  if(profile.active===false){authRole='disabled';if(main)main.classList.add('auth-locked');document.body.classList.remove('is-authenticated','is-admin-shell');$('customerArea').classList.add('hide');$('workspace').classList.add('hide');out.textContent='यह अकाउंट निष्क्रिय है। Admin से संपर्क करें।';return}
   activeUserId=user.id;authRole=profile.role||'customer';store='riygo_user_'+user.id;
   db=structuredClone(seed);
   const {data:accountState,error:stateError}=await sb.from('account_state').select('cart,delivery_address').eq('user_id',user.id).maybeSingle();
@@ -222,13 +255,13 @@ async function showAuth(user){
   if($('deliveryAddress'))$('deliveryAddress').value=accountState?.delivery_address||'';
   if($('authName'))$('authName').value=profile.full_name||'';
   if($('authPhone'))$('authPhone').value=profile.phone||'';
-  if(main)main.classList.remove('auth-locked');document.body.classList.add('is-authenticated');
+  if(main)main.classList.remove('auth-locked');document.body.classList.add('is-authenticated');document.body.classList.toggle('is-admin-shell',['admin','super_admin'].includes(authRole));
   $('authSignup').hidden=true;$('authLogin').hidden=true;$('authLogout').hidden=false;if($('authReset'))$('authReset').hidden=true;if($('authPassword'))$('authPassword').value='';if($('authEmail'))$('authEmail').disabled=true;
   const rp=$('role');if(rp){rp.disabled=true;rp.value=authRole==='super_admin'?'admin':authRole}
   db.role=authRole;save();renderRole();loadMyNotifications();if(['merchant','store_staff','rider','support','accounts','area_manager','city_manager'].includes(authRole))loadMyWorkforcePanel();$('cartCount').textContent=db.cart.reduce((n,x)=>n+x.qty,0);
   if(authRole==='customer'){loadCustomerOrders();loadCustomerTickets()}
   mountFreeHelper(authRole);
-  loadLiveCatalog();loadKycRecord();if(!localStorage.getItem('riygo_onboarding_'+user.id))showFirstRunGuide(user);
+  loadLiveCatalog();if(!['admin','super_admin'].includes(authRole))loadKycRecord();if(!localStorage.getItem('riygo_onboarding_'+user.id))showFirstRunGuide(user);
   out.textContent='लॉगिन: '+(user.email||'Account')+' · आपका डेटा सुरक्षित रूप से सेव है · भूमिका: '+authRole;
 }
 if(sb){
