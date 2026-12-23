@@ -64,6 +64,39 @@ async function loadKycRecord(){if(!sb||!activeUserId)return;if($('kycName'))$('k
 if($('kycForm'))$('kycForm').onsubmit=async e=>{e.preventDefault();if(!activeUserId)return toast('KYC के लिए पहले लॉगिन करें');const f=e.target,file=f.querySelector('[name=document]').files[0],legal_name=f.querySelector('[name=legal_name]').value.trim(),phone=f.querySelector('[name=phone]').value.trim(),address=f.querySelector('[name=address]').value.trim(),document_type=f.querySelector('[name=document_type]').value;if(!legal_name||!phone||!address||!file)return toast('नाम, मोबाइल, पता और KYC दस्तावेज़ सभी जरूरी हैं');let document_path=null;if(file){if(!['image/jpeg','image/png','image/webp','application/pdf'].includes(file.type)||file.size>5242880)return toast('दस्तावेज़ PDF/JPG/PNG/WebP और 5 MB से कम होना चाहिए');const ext=file.type==='application/pdf'?'pdf':file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';document_path=activeUserId+'/'+crypto.randomUUID()+'.'+ext;const {error:up}=await sb.storage.from('kyc-documents').upload(document_path,file,{upsert:false,contentType:file.type});if(up)return toast('दस्तावेज़ अपलोड नहीं हुआ: '+up.message)}const payload={user_id:activeUserId,legal_name,phone,address,document_type,status:'pending',review_note:null,reviewed_at:null};if(document_path)payload.document_path=document_path;const {error}=await sb.from('kyc_records').upsert(payload,{onConflict:'user_id'});if(error)return toast('KYC सेव नहीं हुई: '+error.message);const {error:pe}=await sb.from('profiles').update({full_name:legal_name,phone}).eq('id',activeUserId);if(pe)return toast('KYC सेव हुई, प्रोफाइल अपडेट नहीं हुई: '+pe.message);$('kycStatus').textContent='KYC सुरक्षित रूप से जमा हो गई है। Admin समीक्षा करेगा।';toast('KYC सेव हो गई');loadKycRecord()};
 $('profileSave')?.addEventListener('click',async()=>{if(!activeUserId)return toast('पहले लॉगिन करें');const full_name=$('authName').value.trim(),phone=$('authPhone').value.trim();if(!full_name)return toast('नाम भरें');const {error}=await sb.from('profiles').update({full_name,phone}).eq('id',activeUserId);if(error)return toast('प्रोफाइल सेव नहीं हुई: '+error.message);toast('प्रोफाइल अपडेट सेव हो गई')});
 
+function showFirstRunGuide(user){
+ const key='riygo_onboarding_'+user.id;
+ if(localStorage.getItem(key)==='done')return;
+ const role=authRole||'customer';
+ const steps=[
+  ['RiyGo में आपका स्वागत है','यह आपका निजी अकाउंट है। आपकी प्रोफाइल, कार्ट और ऑर्डर इसी अकाउंट में सुरक्षित रहेंगे।'],
+  ['अपना डिलीवरी लोकेशन चुनें','नजदीकी दुकानें और सही डिलीवरी पता दिखाने के लिए लोकेशन की अनुमति दें। आप चाहें तो पता खुद भी लिख सकते हैं।'],
+  ['सामान और दुकान खोजें','कैटेगरी या सर्च से आसपास की दुकान का सामान चुनें। उपलब्ध प्रोडक्ट कार्ट में जोड़ें।'],
+  ['कार्ट और ऑर्डर','कार्ट में सामान जाँचें, पूरा पता भरें और उपलब्ध होने पर COD ऑर्डर करें। ऑर्डर की स्थिति “मेरे ऑर्डर” में देखें।'],
+  ['आपका डैशबोर्ड','आपकी भूमिका ('+role+') के अनुसार काम और सुविधाएँ यहाँ दिखेंगी। नोटिफिकेशन चाहें तो अनुमति दें; कैमरा/फोटो केवल जरूरत पड़ने पर माँगा जाएगा।']
+ ];
+ let i=0;
+ const overlay=document.createElement('div');overlay.className='riygo-guide';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');
+ overlay.innerHTML='<div class="riygo-guide-card"><div class="riygo-guide-brand">Riy<span>Go</span> · शुरुआत करें</div><div class="riygo-guide-count"></div><h2></h2><p></p><div class="riygo-guide-actions"><button class="btn" data-guide-skip>अभी छोड़ें</button><button class="btn primary" data-guide-next>आगे बढ़ें</button></div><div class="riygo-guide-permissions"><button class="btn small" data-guide-location>📍 लोकेशन अनुमति दें</button><button class="btn small" data-guide-notify>🔔 नोटिफिकेशन चालू करें</button></div><p class="riygo-guide-status" aria-live="polite"></p></div>';
+ document.body.appendChild(overlay);
+ const title=overlay.querySelector('h2'),body=overlay.querySelector('.riygo-guide-card>p'),count=overlay.querySelector('.riygo-guide-count'),next=overlay.querySelector('[data-guide-next]');
+ function finish(){localStorage.setItem(key,'done');overlay.remove()}
+ function draw(){count.textContent='स्टेप '+(i+1)+' / '+steps.length;title.textContent=steps[i][0];body.textContent=steps[i][1];next.textContent=i===steps.length-1?'शुरू करें':'आगे बढ़ें'}
+ next.onclick=()=>{if(i<steps.length-1){i++;draw()}else finish()};
+ overlay.querySelector('[data-guide-skip]').onclick=finish;
+ overlay.querySelector('[data-guide-location]').onclick=()=>{
+  const status=overlay.querySelector('.riygo-guide-status');
+  if(!navigator.geolocation){status.textContent='इस डिवाइस पर लोकेशन उपलब्ध नहीं; पता खुद लिख सकते हैं।';return}
+  status.textContent='लोकेशन अनुमति माँगी जा रही है…';
+  navigator.geolocation.getCurrentPosition(pos=>{status.textContent='लोकेशन अनुमति मिल गई।';const loc=$('.loc');if(loc)loc.querySelector('b').textContent='📍 आपकी लोकेशन मिली';},err=>{status.textContent=err.code===1?'लोकेशन अनुमति नहीं मिली। आप पता खुद लिख सकते हैं।':'लोकेशन नहीं मिली। आप पता खुद लिख सकते हैं।';},{enableHighAccuracy:true,timeout:10000,maximumAge:60000});
+ };
+ overlay.querySelector('[data-guide-notify]').onclick=async()=>{
+  const status=overlay.querySelector('.riygo-guide-status');
+  if(!('Notification' in window)){status.textContent='इस ब्राउज़र में नोटिफिकेशन उपलब्ध नहीं हैं।';return}
+  try{const permission=await Notification.requestPermission();status.textContent=permission==='granted'?'नोटिफिकेशन अनुमति मिल गई।':permission==='denied'?'नोटिफिकेशन अनुमति बंद है; ब्राउज़र सेटिंग से बदल सकते हैं।':'अभी अनुमति नहीं दी गई।'}catch(e){status.textContent='नोटिफिकेशन अनुमति नहीं मिल सकी।'}
+ };
+ draw();
+}
 async function showAuth(user){
   const view=++authView;const out=$('authStatus');if(!out)return;
   const main=document.querySelector('main.wrap');
@@ -88,7 +121,7 @@ async function showAuth(user){
   const rp=$('role');if(rp){rp.disabled=true;rp.value=authRole==='super_admin'?'admin':authRole}
   db.role=authRole;save();renderRole();$('cartCount').textContent=db.cart.reduce((n,x)=>n+x.qty,0);
   if(authRole==='customer'){loadCustomerOrders();loadCustomerTickets()}
-  loadLiveCatalog();loadKycRecord();
+  loadLiveCatalog();loadKycRecord();if(!localStorage.getItem('riygo_onboarding_'+user.id))showFirstRunGuide(user);
   out.textContent='लॉगिन: '+(user.email||'Account')+' · आपका डेटा सुरक्षित रूप से सेव है · भूमिका: '+authRole;
 }
 if(sb){
