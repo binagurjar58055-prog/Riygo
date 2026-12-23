@@ -76,3 +76,17 @@ RiyGo starts with empty operational records. Customer, merchant, store staff, ri
 
  
 Delivery operations now include separate pickup and delivery OTPs delivered through the customer's in-app notification inbox. OTP hashes are stored in a private schema; verification runs through a JWT-protected Edge Function. Rider geolocation updates only while availability is enabled and the app remains open.
+
+
+## Free Android APK build
+
+- GitHub Actions workflow `.github/workflows/android-apk.yml` builds an installable Android **debug APK** using pinned Capacitor packages and the free GitHub-hosted runner.
+- Run it from GitHub Actions → Build RiyGo Android APK → Run workflow. Download `RiyGo-Android-debug-APK` from the completed run's Artifacts.
+- The APK is a lightweight Android wrapper that opens the live RiyGo PWA at the GitHub Pages URL. Internet is required; it is not an offline-native rewrite.
+- A debug APK can be installed for testing. A Play Store release still needs a properly protected signing key, Digital Asset Links / TWA decision, store listing and Google Play developer registration (which is paid by Google). Do not publish the debug APK as a production release.
+
+## Free leaked-password screening
+
+- Signup now checks password strength locally (12+ characters with lowercase, uppercase, digit and symbol) and checks the password against the free Have I Been Pwned Pwned Passwords range API using k-anonymity: only the first five SHA-1 hash characters are sent, never the password itself.
+- This is a best-effort browser-side screening step. If that free service is unreachable, signup continues with a warning; users must still choose a unique password. This does **not** replace Supabase server-side leaked-password protection or prevent a modified client from bypassing the check.
+- Supabase documents leaked-password protection as Pro+ only. No paid upgrade was made.
