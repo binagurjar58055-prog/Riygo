@@ -315,7 +315,7 @@ async function showAuth(user){
   if(main)main.classList.remove('auth-locked');document.body.classList.add('is-authenticated');document.body.classList.toggle('is-admin-shell',['admin','super_admin'].includes(authRole));
   $('authSignup').hidden=true;$('authLogin').hidden=true;$('authLogout').hidden=false;if($('authReset'))$('authReset').hidden=true;if($('authPassword'))$('authPassword').value='';if($('authEmail'))$('authEmail').disabled=true;
   const rp=$('role');if(rp){rp.disabled=true;rp.value=authRole==='super_admin'?'admin':authRole}
-  db.role=authRole;save();renderRole();if(authRole==='customer')loadMyNotifications();if(['merchant','store_staff','rider','support','accounts','area_manager','city_manager'].includes(authRole))loadMyWorkforcePanel();$('cartCount').textContent=db.cart.reduce((n,x)=>n+x.qty,0);
+  db.role=authRole;save();renderRole();loadMyNotifications();if(authRole!=='customer')loadMyWorkforcePanel();$('cartCount').textContent=db.cart.reduce((n,x)=>n+x.qty,0);
   if(authRole==='customer'){loadCustomerOrders();loadCustomerTickets()}
   mountFreeHelper(authRole);
   if(authRole==='customer')loadLiveCatalog();if(!['admin','super_admin'].includes(authRole))loadKycRecord();if(!localStorage.getItem('riygo_onboarding_'+user.id))showFirstRunGuide(user);
