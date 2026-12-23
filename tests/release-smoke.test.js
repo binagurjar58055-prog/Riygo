@@ -33,7 +33,7 @@ for (const role of roles) {
 assert.match(app, /function appRoleAllowed\(role\)/, 'Authenticated role gate missing');
 assert.match(app, /const portalStaffLogin=!!requestedAppRole&&requestedAppRole!=='customer'/, 'Staff portals must require an existing authorized staff login');
 assert.match(app, /riygo-role-portal-style/, 'Staff portal must hide customer shopping UI');
-assert.match(app, /#customerArea,body\[data-portal-role\]:not\(\[data-portal-role=customer\]\) #kycArea/, 'Staff portals must hide customer-only shopping and KYC sections');
+assert.match(app, /#customerArea,body\[data-portal-role\]:not\(\[data-portal-role=shopkeeper\]\) #kycArea/, 'Staff portals must hide customer shopping while Shopkeeper applicants retain KYC access');
 assert.match(app, /पोर्टल लॉगिन/, 'Staff portals must display a role-specific login title');
 assert.match(app, /shopkeeperApplicantPortal/, 'Shopkeeper portal must allow controlled applicant onboarding');
 assert.match(schema, /create policy "shop owner create application" on public\.shops for insert with check \(owner_id=auth\.uid\(\) and approved=false and membership_active=false\)/, 'Shopkeeper application must rely on pending-only owner RLS policy');
