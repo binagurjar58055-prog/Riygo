@@ -1,4 +1,4 @@
-(()=>{'use strict';
+(()=>{'use strict';try{
 const $=id=>document.getElementById(id), store='riygo_demo_v2';
 const seed={shops:[{id:1,name:'श्री गणेश जनरल स्टोर',category:'किराना',area:'Mansarovar',membership:true,approved:true,icon:'🏪'},{id:2,name:'फ्रेश वेजिटेबल कॉर्नर',category:'फल-सब्जियां',area:'Mansarovar',membership:true,approved:true,icon:'🥬'},{id:3,name:'जयपुर डेयरी पॉइंट',category:'डेयरी',area:'Mansarovar',membership:false,approved:true,icon:'🥛'}],products:[{id:1,name:'आटा',emoji:'🌾',price:48,unit:'1 kg',shop:1,stock:20,category:'किराना'},{id:2,name:'टमाटर',emoji:'🍅',price:30,unit:'500 g',shop:2,stock:25,category:'फल-सब्जियां'},{id:3,name:'टोंड दूध',emoji:'🥛',price:28,unit:'500 ml',shop:3,stock:30,category:'डेयरी'},{id:4,name:'ब्रेड',emoji:'🍞',price:35,unit:'1 पैक',shop:1,stock:15,category:'ब्रेड-बेकरी'},{id:5,name:'बिस्कुट',emoji:'🍪',price:20,unit:'1 पैक',shop:1,stock:40,category:'स्नैक्स'},{id:6,name:'सरसों तेल',emoji:'🫙',price:145,unit:'1 litre',shop:1,stock:12,category:'किराना'},{id:7,name:'सेब',emoji:'🍎',price:90,unit:'500 g',shop:2,stock:10,category:'फल-सब्जियां'},{id:8,name:'साबुन',emoji:'🧼',price:35,unit:'1 पीस',shop:1,stock:18,category:'पर्सनल केयर'}],applications:[],orders:[],cart:[],favorites:[],role:'customer'};
 let db;try{db=JSON.parse(localStorage.getItem(store))||structuredClone(seed)}catch(e){db=structuredClone(seed)}
@@ -79,4 +79,4 @@ if(sb){
 }else if($('authStatus'))$('authStatus').textContent='Supabase client लोड नहीं हुआ। इंटरनेट कनेक्शन जाँचें।';
 
 $('cartCount').textContent=db.cart.reduce((n,x)=>n+x.qty,0);renderCustomer();renderRole();loadLiveCatalog();
-})();
+}catch(error){console.error('RiyGo startup error',error);const status=document.getElementById('authStatus');if(status)status.textContent='ऐप शुरू नहीं हो पाया: '+(error?.message||'कृपया पेज फिर से खोलें।');}})();
