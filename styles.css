@@ -67,3 +67,14 @@ body.is-admin-shell main.wrap>.notice{display:none!important}
 @media(max-width:480px){.admin-nav{top:64px;padding:12px}.admin-nav-tab{padding:8px 11px;font-size:12px}}
 
 body.is-admin-shell .head .search,body.is-admin-shell #cartBtn{display:none!important}
+
+/* Customer quick-commerce navigation for small screens */
+@media(max-width:800px){
+  body.is-customer-shell .bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:25;display:flex;justify-content:space-around;gap:3px;padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 22px #173c2818}
+  body.is-customer-shell .bottomnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:transparent;color:var(--muted);font-size:10px;font-weight:750;padding:4px 2px;border-radius:9px}
+  body.is-customer-shell .bottomnav button span{font-size:20px;line-height:1.2;color:var(--g)}
+  body.is-customer-shell main.wrap{padding-bottom:84px}
+  body.is-customer-shell .hero{margin-top:12px}
+  body.is-customer-shell .section{scroll-margin-top:82px}
+  body.is-customer-shell .panel{scroll-margin-top:82px}
+}
