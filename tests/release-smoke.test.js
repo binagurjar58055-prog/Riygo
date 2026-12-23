@@ -32,7 +32,7 @@ assert.match(app, /function appRoleAllowed\(role\)/, 'Authenticated role gate mi
 assert.match(app, /admin:\['admin'\]/, 'Admin app must not admit Super Admin');
 assert.match(app, /superadmin:\['super_admin'\]/, 'Super Admin app must require super_admin');
 assert.match(app, /if\(!appRoleAllowed\(profile\.role\|\|'customer'\)\)/, 'Profile-role authorization check missing');
-assert.match(app, /async function checkout\(\)[\\s\\S]*?if\(!sb\)/, 'Checkout must require backend');
+assert.match(app, /async function checkout\(\)[\s\S]*?if\(!sb\)/, 'Checkout must require backend');
 assert.match(app, /if\(db\.cart\.some\(x=>!x\.live\)\)/, 'Demo/local products must never be submitted as real orders');
 assert.match(app, /create-order/, 'Secure order Edge Function call missing');
 assert.match(app, /verify-delivery-otp/, 'Delivery OTP verification integration missing');
