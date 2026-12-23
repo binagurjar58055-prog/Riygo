@@ -100,4 +100,7 @@ assert.match(recruitmentHardening, /revoke update on public\.employee_applicatio
 assert.match(recruitmentHardening, /grant update \(status, review_note, reviewed_by, reviewed_at, updated_at\)/i, 'HR must have only review-column updates');
 assert.match(recruitmentHardening, /storage_path like .*application_id/i, 'Uploaded documents must be bound to the applicant and application folder');
 
+assert.match(app, /function riygoToday\(\)[\s\S]*?timeZone:'Asia\/Kolkata'/, 'Attendance dates must use Jaipur local calendar date');
+assert.doesNotMatch(app, /attendance_date:new Date\(\)\.toISOString\(\)\.slice\(0,10\)/, 'Attendance must not use UTC date at Jaipur midnight');
+
 console.log('RiyGo release smoke checks passed: 9 role apps plus Careers recruitment, HR review, employee document privacy, role gates, checkout guards, OTP, auth UI, and no service-role secret.');
