@@ -92,7 +92,7 @@ function showFirstRunGuide(user){
 
  let i=0;
  const overlay=document.createElement('div');overlay.className='riygo-guide';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');
- overlay.innerHTML='<div class="riygo-guide-card"><div class="riygo-guide-brand">Riy<span>Go</span> · शुरुआत करें</div><div class="riygo-guide-count"></div><h2></h2><p></p><div class="riygo-guide-actions"><button class="btn" data-guide-skip>अभी छोड़ें</button><button class="btn primary" data-guide-next>आगे बढ़ें</button></div><div class="riygo-guide-permissions"><button class="btn small" data-guide-location>📍 लोकेशन अनुमति दें</button><button class="btn small" data-guide-notify>🔔 नोटिफिकेशन चालू करें</button></div><p class="riygo-guide-status" aria-live="polite"></p></div>';
+ overlay.innerHTML='<div class="riygo-guide-card"><div class="riygo-guide-brand">Riy<span>Go</span> · शुरुआत करें</div><div class="riygo-guide-count"></div><h2></h2><p></p><div class="riygo-guide-actions"><button class="btn" data-guide-skip>अभी छोड़ें</button><button class="btn primary" data-guide-next>आगे बढ़ें</button></div><div class="riygo-guide-permissions"><button class="btn small" data-guide-location>📍 लोकेशन अनुमति दें</button><button class="btn small" data-guide-notify>🔔 सूचना केंद्र देखें</button></div><p class="riygo-guide-status" aria-live="polite"></p></div>';
  document.body.appendChild(overlay);
  const title=overlay.querySelector('h2'),body=overlay.querySelector('.riygo-guide-card>p'),count=overlay.querySelector('.riygo-guide-count'),next=overlay.querySelector('[data-guide-next]');
  function finish(){localStorage.setItem(key,'done');overlay.remove()}
