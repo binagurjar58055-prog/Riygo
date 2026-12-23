@@ -44,3 +44,15 @@ GitHub Actions deploys the site to GitHub Pages on pushes to main. Check the lat
 - supabase/schema.sql: original bootstrap snapshot; do not rerun against the live database.
 - supabase/migrations/20261223_riygo_operational_audit.sql: supplemental hardening/operations migration already applied to the live project.
 - docs/PRODUCTION_SETUP.md: current status and remaining launch checklist.
+
+
+## Account security and persistence
+
+- RiyGo is account-first: customer, shop, staff, rider, support and admin work areas remain locked until a permanent Supabase account is signed in.
+- New accounts use a required name, email and password. Email confirmation is required before first sign-in; the same email/password is used for later logins. Duplicate email identities are handled by Supabase Auth.
+- Signing out does not delete the account, profile, orders, support tickets, favorites, KYC record or uploaded KYC document.
+- Each signed-in user has a private `account_state` row for cart and delivery address. RLS restricts it to that account.
+- KYC records are stored in `kyc_records`; document files are in the private `kyc-documents` Storage bucket (5 MB max). The account owner and authorized administrators can access the records/documents.
+- Password reset is available from the login screen.
+- Phone number is saved as profile/KYC information. SMS/phone OTP verification is not active until an SMS provider is configured.
+- Never put a Supabase service-role key in the browser. The site uses only the publishable key.
