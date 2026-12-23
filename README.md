@@ -10,7 +10,8 @@ RiyGo is a Jaipur-first local-shop quick-commerce web app/PWA. The current deplo
 - Supabase email/password signup and login.
 - Automatic customer profile creation with email.
 - Server-side role assignment: public signup always creates a customer; privileged roles require Admin.
-- Role-specific routing for Customer, Shopkeeper, Store Staff, Rider, Support, Accounts and Admin.
+- Role-specific routing for Customer, Shopkeeper, Store Staff, Rider, Support, Accounts, HR, Manager, Admin and Super Admin.
+- Public Careers portal with employee applications, private document uploads, HR review and separate Admin role activation.
 - Admin shop approval and membership controls.
 - Merchant product creation, inventory adjustment, product visibility, shop-order status updates and restricted product-image uploads.
 - Store staff assignment and packing status updates.
@@ -24,9 +25,10 @@ RiyGo is a Jaipur-first local-shop quick-commerce web app/PWA. The current deplo
 - Production shops and products: database currently has no real shops or products.
 - Delivery OTP generation/verification, SMS delivery, GPS/live tracking and rider navigation.
 - Online payments, payment webhooks, refunds, COD reconciliation and merchant settlements.
-- HR employee records/payroll, AI Company Manager automation and full HQ reporting.
+- Full HR employee self-service, welfare/insurance claims, recognition and payroll processing are still incomplete; the current HR portal has basic employee records, attendance, leave and recruitment review.
+- AI Company Manager automation and full HQ reporting are not yet operational.
 - Customer phone OTP, WhatsApp notifications and provider integrations.
-- Native Android APK: this repository currently deploys a web app/PWA, not a signed native APK.
+- Android apps: GitHub Actions builds nine role-specific **debug APKs** as Capacitor WebView wrappers. They are for testing only, not signed production releases; role portals still share the same web app/backend.
 - Product image upload/storage is connected for merchant uploads; real product photos still need to be added by shops.
 - End-to-end test with real merchant, rider, customer and a test order.
 
@@ -80,7 +82,7 @@ Delivery operations now include separate pickup and delivery OTPs delivered thro
 
 ## Free Android APK build
 
-- GitHub Actions workflow `.github/workflows/android-apk.yml` builds an installable Android **debug APK** using pinned Capacitor packages and the free GitHub-hosted runner.
+- GitHub Actions workflow `.github/workflows/android-apps.yml` builds nine installable Android **debug APKs** (Customer, Shopkeeper, Delivery, Support, Accounts, HR, Manager, Admin and Super Admin) using pinned Capacitor packages and the free GitHub-hosted runner.
 - Run it from GitHub Actions → Build RiyGo Android APK → Run workflow. Download `RiyGo-Android-debug-APK` from the completed run's Artifacts.
 - The APK is a lightweight Android wrapper that opens the live RiyGo PWA at the GitHub Pages URL. Internet is required; it is not an offline-native rewrite.
 - A debug APK can be installed for testing. A Play Store release still needs a properly protected signing key, Digital Asset Links / TWA decision, store listing and Google Play developer registration (which is paid by Google). Do not publish the debug APK as a production release.
