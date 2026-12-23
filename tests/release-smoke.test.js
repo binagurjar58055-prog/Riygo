@@ -163,7 +163,7 @@ assert.match(app, /is-customer-shell/, 'Customer navigation styling must only ac
 const dispatchPanel = app.slice(app.indexOf('async function loadAdminOperations(){'), app.indexOf('async function loadCustomerOrders(){'));
 assert.match(dispatchPanel, /recommendRider/, 'Admin dispatch must calculate a rider recommendation');
 assert.match(dispatchPanel, /verifiedRiderIds\.has/, 'Smart Auto must require verified rider KYC');
-assert.match(dispatchPanel, /available===true/, 'Smart Auto must require rider availability');
+assert.match(dispatchPanel, /available!==true/, 'Smart Auto must reject riders who are not available');
 assert.match(dispatchPanel, /15\*60\*1000/, 'Smart Auto must reject stale rider GPS');
 assert.match(dispatchPanel, /distanceKm/, 'Smart Auto must compare pickup distance');
 assert.match(dispatchPanel, /riderLoad/, 'Smart Auto must account for current rider workload');
