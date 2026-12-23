@@ -53,7 +53,17 @@ async function showAuth(user){
   if(!user){out.textContent='अभी लॉगिन नहीं है। डेमो ब्राउज़िंग जारी है।';return}
   let profile=null;
   try{const q=await sb.from('profiles').select('full_name,role,active').eq('id',user.id).maybeSingle();profile=q.data}catch(e){}
-  out.textContent='लॉगिन: '+(user.email||'Customer')+' · भूमिका: '+(profile?.role||'customer')+(profile?.active===false?' · खाता निष्क्रिय':'');
+  const actualRole=profile?.role||'customer';
+  if(profile?.active!==false && ['admin','super_admin'].includes(actualRole)){
+    db.role='admin';save();
+    const rolePicker=$('role');if(rolePicker)rolePicker.value='admin';
+    renderRole();
+  }else if(actualRole==='customer'){
+    db.role='customer';save();
+    const rolePicker=$('role');if(rolePicker)rolePicker.value='customer';
+    renderRole();
+  }
+  out.textContent='लॉगिन: '+(user.email||'Customer')+' · भूमिका: '+actualRole+(profile?.active===false?' · खाता निष्क्रिय':'');
 }
 if(sb){
   $('authSignup').onclick=async()=>{
