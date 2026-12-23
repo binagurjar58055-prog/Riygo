@@ -161,4 +161,13 @@ assert.match(html, /id="customerBottomNav"/, 'Customer app must include its own 
 assert.match(html, /id="categorySection"/, 'Customer navigation must have a category destination');
 assert.match(app, /data-customer-nav/, 'Customer bottom navigation actions must be wired');
 assert.match(app, /is-customer-shell/, 'Customer navigation styling must only activate for customer accounts');
+const dispatchPanel = app.slice(app.indexOf('async function loadAdminOperations(){'), app.indexOf('async function loadCustomerOrders(){'));
+assert.match(dispatchPanel, /recommendRider/, 'Admin dispatch must calculate a rider recommendation');
+assert.match(dispatchPanel, /verifiedRiderIds\.has/, 'Smart Auto must require verified rider KYC');
+assert.match(dispatchPanel, /available===true/, 'Smart Auto must require rider availability');
+assert.match(dispatchPanel, /15\*60\*1000/, 'Smart Auto must reject stale rider GPS');
+assert.match(dispatchPanel, /distanceKm/, 'Smart Auto must compare pickup distance');
+assert.match(dispatchPanel, /riderLoad/, 'Smart Auto must account for current rider workload');
+assert.match(dispatchPanel, /\.eq\('status','unassigned'\)\.is\('rider_id',null\)/, 'Smart Auto must avoid assigning a task that changed concurrently');
+assert.match(dispatchPanel, /ग्राहक तक का ETA और वजन-आधारित batching अभी शामिल नहीं है/, 'Dispatch limitations must be disclosed in the Admin UI');
 console.log('RiyGo release smoke checks passed: 9 role apps plus Careers recruitment, HR review, employee document privacy, role gates, checkout guards, OTP, auth UI, and no service-role secret.');
