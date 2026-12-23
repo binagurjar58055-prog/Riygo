@@ -85,3 +85,16 @@ The live database was created through Supabase migrations. supabase/schema.sql i
 - Merchant product inventory updates remain separate from publication approval.
 - HR/payroll, Area/City Manager and generative AI company-management panels are not yet operational; the UI now identifies these as unavailable rather than displaying demo figures.
 - Signed-out page now hides storefront search, location and cart controls and keeps the account panel as the primary screen.
+
+ 
+## Zero-start role operations (2026-12-23)
+- All business and operations tables are created empty; no demo orders, shops, products, employees, attendance, payroll, ledger entries, service zones, or manager assignments are seeded.
+- The existing Super Admin login remains intact. Master categories are reference data, not business activity counts.
+- Added role-scoped tables and RLS for employee directory, attendance, leave requests, payroll drafts/items, finance ledger, service zones, manager area assignments, support ticket messages, notification inbox, and rider availability.
+- Added Admin controls for manager area assignments and inactive-by-default service zones.
+- HR can create employee records, activate/deactivate them, record attendance, review leave, and see payroll drafts. Finance can create pending ledger entries, manually reconcile them, and create payroll drafts/line items. No bank payout or salary transfer is represented as completed.
+- Support can reply to tickets; customers can reply in their own ticket threads.
+- Riders can toggle availability; location is requested only when they choose to become available. OTP-gated pickup/delivery completion remains disabled until a secure OTP provider/workflow is configured.
+- Customer checkout reads active Jaipur service zones from the database. Checkout is blocked until a zone is explicitly activated and real approved shops/products are available. COD only; online payments remain disabled.
+- Company and manager summaries use live database counts. Unavailable integrations are not simulated.
+- Generative AI, SMS OTP, online payment gateway, live delivery tracking, bank payouts, biometric attendance, and Play Store packaging are not connected. Free local FAQ helper remains non-generative.
