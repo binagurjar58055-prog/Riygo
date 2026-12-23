@@ -28,4 +28,20 @@
 </main>
 <footer class="footer"><div class="wrap"><b>RiyGo</b> — स्थानीय दुकानों से भी अब घर बैठे खरीदारी!<br>© 2026 RiyGo. वास्तविक सेवा शुरू होने से पहले backend, सुरक्षा और payment/delivery integrations की जाँच आवश्यक है।</div></footer>
 <aside class="drawer" id="drawer"><button class="btn close" id="closeCart">बंद करें ✕</button><h2>आपका कार्ट</h2><div id="cartItems"></div><h3 id="cartTotal">कुल: ₹0</h3><div class="field" style="margin:12px 0"><label>डिलीवरी का पूरा पता (Mansarovar, Jaipur)</label><textarea id="deliveryAddress" rows="3" placeholder="मकान नंबर, गली, लैंडमार्क और इलाका"></textarea></div><div class="notice">असली ऑर्डर केवल उपलब्ध live products और लॉगिन के साथ COD पर बनेगा। डेमो सामान से बनाया ऑर्डर केवल इसी ब्राउज़र में सेव होगा।</div><button class="btn primary" style="width:100%" id="checkout">COD ऑर्डर बनाएँ</button></aside>
-<div id="toast" class="toast" role="status"></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>window.RIYGO_SUPABASE_URL="https://ncfrevltmgeovizkmopn.supabase.co";window.RIYGO_SUPABASE_KEY="sb_publishable_fVQV_ZMya5u1f33-JSu7Rw_AftNraj-";</script><script src="app.js?v=20261223-2"></script><script>if ("serviceWorker" in navigator && location.protocol.startsWith("http")) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {})); }</script></body></html>
+<div id="toast" class="toast" role="status"></div><script>
+window.RIYGO_SUPABASE_URL="https://ncfrevltmgeovizkmopn.supabase.co";
+window.RIYGO_SUPABASE_KEY="sb_publishable_fVQV_ZMya5u1f33-JSu7Rw_AftNraj-";
+(function(){
+  const status=()=>document.getElementById('authStatus');
+  function loadApp(){
+    const app=document.createElement('script');
+    app.src='app.js?v=20261223-3';
+    app.onload=()=>setTimeout(()=>{const el=status();if(el&&el.textContent.trim()==='अकाउंट सेवा तैयार हो रही है…')el.textContent='ऐप स्क्रिप्ट खुली, लेकिन शुरू नहीं हुई। पेज फिर खोलें।';},4000);
+    app.onerror=()=>{const el=status();if(el)el.textContent='ऐप की फाइल लोड नहीं हुई। इंटरनेट/वेबसाइट फिर खोलें।';};
+    document.body.appendChild(app);
+  }
+  function loadFallback(){const fallback=document.createElement('script');fallback.src='https://unpkg.com/@supabase/supabase-js@2';fallback.onload=loadApp;fallback.onerror=loadApp;document.head.appendChild(fallback);}
+  const primary=document.createElement('script');primary.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';primary.onload=loadApp;primary.onerror=loadFallback;document.head.appendChild(primary);
+})();
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=20261223-3").catch(() => {})); }
+</script></body></html>
