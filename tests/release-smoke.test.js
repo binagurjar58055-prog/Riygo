@@ -69,4 +69,17 @@ assert.doesNotMatch(html, /service_role|SUPABASE_SERVICE_ROLE/i, 'Service-role s
 assert.match(workflow, /APP_ROLE:\s*\$\{\{ matrix\.id \}\}/, 'APK build must set its role marker');
 assert.match(workflow, /assembleDebug/, 'Android debug APK build step missing');
 
+const recruitmentMigration = fs.readFileSync('supabase/migrations/20261224_employee_recruitment_applications.sql', 'utf8');
+assert.ok(fs.existsSync('portals/careers/index.html'), 'Separate Careers portal entry missing');
+assert.match(fs.readFileSync('portals/careers/index.html', 'utf8'), /riygoApp=careers/, 'Careers portal route missing');
+assert.match(app, /careers:\['customer'\]/, 'Careers portal must allow applicants with customer-role accounts');
+assert.match(app, /async function loadEmployeeApplicationPortal\(/, 'Employee application workflow missing');
+assert.match(app, /async function loadHRApplications\(/, 'HR application review workflow missing');
+assert.match(app, /async function loadAdminApprovedApplications\(/, 'Admin employee activation workflow missing');
+assert.match(app, /employee_application_documents/, 'Employee document upload and review workflow missing');
+assert.match(recruitmentMigration, /alter table public\.employee_applications enable row level security/i, 'Employee applications must have RLS enabled');
+assert.match(recruitmentMigration, /alter table public\.employee_application_documents enable row level security/i, 'Employee documents must have RLS enabled');
+assert.match(recruitmentMigration, /public\.employee_documents_applicant_or_hr_read|employee_documents_applicant_or_hr_read/, 'Employee documents need private applicant/HR access policy');
+assert.match(recruitmentMigration, /values \('employee-documents','employee-documents',false,5242880/, 'Employee documents bucket must be private and size-limited');
+
 console.log('RiyGo release smoke checks passed: 9 portal entry points, 9 APK roles, strict Admin/Super Admin role gates, dashboard handlers, authenticated COD checkout guard, demo-order guard, OTP hook, auth UI, and no service-role secret.');
