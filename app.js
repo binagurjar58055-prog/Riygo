@@ -334,7 +334,7 @@ if(sb){
       return toast('पासवर्ड 12+ अक्षर, छोटा-बड़ा अक्षर, नंबर और विशेष चिन्ह वाला रखें।');
     }
     $('authStatus').textContent='अकाउंट बनाया जा रहा है…';
-    const {data,error}=await sb.auth.signUp({email,password,options:{data:{full_name:name,phone},emailRedirectTo:location.origin+location.pathname+location.search}});
+    const {data,error}=await sb.auth.signUp({email,password,options:{data:{full_name:name,phone},emailRedirectTo:location.origin+location.pathname}});
     if(error){$('authStatus').textContent='Signup error: '+error.message;return}
     if(data.session&&data.user){await showAuth(data.user);$('authStatus').textContent='अकाउंट बन गया और लॉगिन हो गया।'}
     else{$('authStatus').textContent='अकाउंट बन गया। अपने ईमेल में verification लिंक खोलें। पुष्टि होने के बाद इसी ईमेल और पासवर्ड से लॉगिन करें।';}
