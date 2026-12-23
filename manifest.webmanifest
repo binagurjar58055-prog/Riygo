@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "RiyGo — हर जरूरत, आपके पास!",
+  "short_name": "RiyGo",
+  "description": "आपके आस-पास की स्थानीय दुकानों से घर बैठे खरीदारी",
+  "lang": "hi-IN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7faf8",
+  "theme_color": "#087b48",
+  "icons": [
+    {"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}
+  ]
+}
