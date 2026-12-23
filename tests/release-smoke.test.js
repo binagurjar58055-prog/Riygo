@@ -145,4 +145,15 @@ assert.match(financePanel, /support_ticket:/, 'Finance review records must link 
 assert.match(financePanel, /status:'pending'/, 'Refund review records must remain pending');
 assert.match(financePanel, /actual payout not performed/, 'Finance review must not claim that a refund was paid');
 assert.match(financePanel, /Number\.isFinite\(amount\)/, 'Finance refund amount must be validated');
+const refundMigration = fs.readFileSync('supabase/migrations/20261223225237_refund_review_decision_workflow.sql', 'utf8');
+assert.match(refundMigration, /enable row level security/i, 'Refund review records must have RLS enabled');
+assert.match(refundMigration, /finance creates refund reviews/i, 'Only Finance may create refund review records');
+assert.match(refundMigration, /finance decides pending refund reviews/i, 'Only Finance may decide pending refund reviews');
+assert.match(refundMigration, /old\.decision <> 'pending'/, 'Refund decisions must be one-way from pending');
+assert.match(refundMigration, /new\.proposed_amount_paise is distinct from old\.proposed_amount_paise/, 'Approved refund amount cannot be changed after review creation');
+assert.match(refundMigration, /drop index if exists public\.finance_ledger_support_ticket_refund_unique/i, 'Legacy duplicate guard must be removed after moving to dedicated review table');
+assert.match(financePanel, /refund_reviews/, 'Finance UI must use the dedicated refund review workflow');
+assert.match(financePanel, /data-refund-decision/, 'Finance must be able to record approve or reject decisions');
+assert.match(financePanel, /reviewed_by:user\.id/, 'Finance decisions must record the reviewing user');
+assert.match(financePanel, /आंतरिक Finance स्वीकृति दर्ज हुई; भुगतान नहीं हुआ/, 'Finance approval must clearly not imply payout');
 console.log('RiyGo release smoke checks passed: 9 role apps plus Careers recruitment, HR review, employee document privacy, role gates, checkout guards, OTP, auth UI, and no service-role secret.');
