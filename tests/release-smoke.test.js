@@ -63,6 +63,10 @@ assert.match(app, /async function checkout\(\)[\s\S]*?if\(!sb\)/, 'Checkout must
 assert.match(app, /if\(db\.cart\.some\(x=>!x\.live\)\)/, 'Demo/local products must never be submitted as real orders');
 assert.match(app, /create-order/, 'Secure order Edge Function call missing');
 assert.match(app, /verify-delivery-otp/, 'Delivery OTP verification integration missing');
+assert.match(app, /data-refund-order/, 'Delivered customer orders must expose a refund/return request action');
+assert.match(app, /रिफंड अनुरोध · ऑर्डर /, 'Refund request must be routed into the support ticket workflow');
+assert.match(app, /पहले से दर्ज है/, 'Duplicate refund requests for the same order must be blocked');
+assert.match(app, /यह केवल अनुरोध है; जाँच और अधिकृत स्वीकृति के बिना कोई रिफंड या भुगतान नहीं होगा।/, 'Refund request must not imply an automatic refund or payout');
 assert.match(app, /class="stockAdjustForm"/, 'Merchant exact stock adjustment form missing');
 assert.match(app, /Number.isFinite\(stock\).*stock<0/, 'Merchant stock must reject invalid or negative quantities');
 assert.match(app, /function productCard\(p\)[\s\S]*?मात्रा: '\+esc\(p\.unit\)/, 'Customer product cards must show the database sale unit');
