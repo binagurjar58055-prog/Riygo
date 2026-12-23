@@ -125,3 +125,67 @@ create policy "shop teams delete product images" on storage.objects
 for delete to authenticated using (
   bucket_id='product-images' and (private.is_admin() or private.owns_shop(((storage.foldername(name))[1])::uuid))
 );
+
+-- Protect workflow state fields from client-side tampering.
+create or replace function public.protect_shop_order_workflow()
+returns trigger language plpgsql security definer
+set search_path to 'public','private','pg_temp'
+as $function$
+begin
+  if auth.uid() is not null and not private.is_admin() then
+    if not private.owns_shop(old.shop_id) then raise exception 'Not allowed to update this shop order'; end if;
+    new.id:=old.id; new.order_id:=old.order_id; new.shop_id:=old.shop_id; new.subtotal_paise:=old.subtotal_paise;
+    if new.status is distinct from old.status then
+      if old.status='placed' and new.status<>'accepted' then raise exception 'Shop order must be accepted first';
+      elsif old.status='accepted' and new.status<>'packing' then raise exception 'Shop order must enter packing next';
+      elsif old.status='packing' and new.status<>'ready' then raise exception 'Shop order must be marked ready next';
+      elsif old.status not in ('placed','accepted','packing') then raise exception 'This shop order status is controlled by delivery operations';
+      end if;
+    end if;
+  end if;
+  return new;
+end;
+$function$;
+drop trigger if exists protect_shop_order_workflow on public.shop_orders;
+create trigger protect_shop_order_workflow before update on public.shop_orders
+for each row execute function public.protect_shop_order_workflow();
+
+create or replace function public.protect_delivery_task_workflow()
+returns trigger language plpgsql security definer
+set search_path to 'public','private','pg_temp'
+as $function$
+begin
+  if auth.uid() is not null and not private.is_admin() then
+    if old.rider_id is distinct from auth.uid() then raise exception 'Only the assigned rider can update this delivery task'; end if;
+    new.id:=old.id; new.order_id:=old.order_id; new.rider_id:=old.rider_id;
+    new.pickup_otp_hash:=old.pickup_otp_hash; new.delivery_otp_hash:=old.delivery_otp_hash;
+    new.assigned_at:=old.assigned_at; new.delivered_at:=old.delivered_at;
+    if new.status is distinct from old.status and not (old.status='assigned' and new.status='accepted') then
+      raise exception 'Rider can only accept an assigned task until OTP verification is configured';
+    end if;
+  end if;
+  return new;
+end;
+$function$;
+drop trigger if exists protect_delivery_task_workflow on public.delivery_tasks;
+create trigger protect_delivery_task_workflow before update on public.delivery_tasks
+for each row execute function public.protect_delivery_task_workflow();
+
+create or replace function public.protect_support_ticket_workflow()
+returns trigger language plpgsql security definer
+set search_path to 'public','private','pg_temp'
+as $function$
+begin
+  if auth.uid() is not null and not private.is_admin() then
+    if private.current_role()<>'support' then raise exception 'Only support staff can update support tickets'; end if;
+    new.id:=old.id; new.customer_id:=old.customer_id; new.order_id:=old.order_id;
+    new.subject:=old.subject; new.message:=old.message; new.created_at:=old.created_at;
+    new.assigned_to:=auth.uid();
+    if new.status not in ('in_progress','resolved','closed') then raise exception 'Invalid support ticket status'; end if;
+  end if;
+  return new;
+end;
+$function$;
+drop trigger if exists protect_support_ticket_workflow on public.support_tickets;
+create trigger protect_support_ticket_workflow before update on public.support_tickets
+for each row execute function public.protect_support_ticket_workflow();
