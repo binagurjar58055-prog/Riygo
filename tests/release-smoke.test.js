@@ -200,4 +200,5 @@ assert.match(app, /shopLocationBtn/, 'Shopkeepers must have an explicit GPS capt
 assert.match(app, /latitude:hasLat\?Number\(d\.latitude\):null/, 'Shop GPS coordinates must be stored with the application');
 assert.match(app, /shopApplicationLocationBtn/, 'Shopkeeper portal applicants must be able to capture pickup GPS');
 assert.match(app, /latitude:hasLat\?Number\(d\.latitude\):null/, 'Shopkeeper application must save shop coordinates');
+assert.match(serviceWorker, /assets\/catalog-grid\.webp/, 'Offline cache must include the category image grid');
 console.log('RiyGo release smoke checks passed: 9 role apps plus Careers recruitment, HR review, employee document privacy, role gates, checkout guards, OTP, auth UI, and no service-role secret.');
