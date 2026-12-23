@@ -48,3 +48,20 @@ body:not(.is-authenticated) #authLogout,body:not(.is-authenticated) #profileSave
 body:not(.is-authenticated) .top .head > :not(.brand) { display: none !important; }
 body:not(.is-authenticated) main.wrap.auth-locked > :not(#accountPanel) { display: none !important; }
 body:not(.is-authenticated) #accountPanel { display: block !important; }
+
+/* RiyGo Admin: compact company workspace with one department visible at a time. */
+body.is-admin-shell #accountPanel{display:none!important}
+body.is-admin-shell main.wrap>.hero,
+body.is-admin-shell main.wrap>.notice{display:none!important}
+.admin-nav{position:sticky;top:74px;z-index:4;padding:14px}
+.admin-nav-head,.admin-nav-foot{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.admin-nav-head h2{margin:0 0 2px}
+.admin-nav-head p{margin:0}
+.admin-role-tag{font-size:11px;font-weight:800;color:var(--g);background:var(--mint);border-radius:20px;padding:6px 10px}
+.admin-nav-tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 0 5px;scrollbar-width:thin}
+.admin-nav-tab{flex:0 0 auto;border:1px solid var(--line);background:#f8fbf9;color:var(--ink);border-radius:9px;padding:9px 13px;font-size:13px;font-weight:750}
+.admin-nav-tab.active{background:var(--g);border-color:var(--g);color:#fff}
+.admin-nav-foot{border-top:1px solid var(--line);padding-top:10px;color:var(--muted);font-size:12px}
+.admin-logout-source{display:none!important}
+#workspace>[hidden]{display:none!important}
+@media(max-width:480px){.admin-nav{top:64px;padding:12px}.admin-nav-tab{padding:8px 11px;font-size:12px}}
