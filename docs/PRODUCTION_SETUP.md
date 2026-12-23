@@ -24,7 +24,7 @@
 - Customer account routes to customer storefront.
 - Admin/Super Admin routes to Admin workspace.
 - Admin shop review and role management are connected to Supabase.
-- Merchant product creation and inventory controls are connected.
+- Merchant product creation, inventory controls and shop-restricted product image uploads to public product-images storage are connected.
 - Merchant/store staff shop-order status updates are connected.
 - Admin can assign a rider to a delivery task.
 - Rider can view and accept assigned tasks.
@@ -54,7 +54,7 @@ The only profile is the project owner Super Admin. No real merchant, rider, cust
 6. Select and configure a payment provider before enabling prepaid; implement signature-verified webhooks, idempotency, refunds and reconciliation.
 7. Define and approve commission, membership fee, delivery fee, tax, cancellation, refund and settlement rules.
 8. Build HR employee/attendance/payroll data workflows and full HQ/AI management. Current placeholders must not be treated as operational systems.
-9. Connect product image upload/storage and use correct product/brand imagery. Do not invent branded packshots.
+9. Ask each merchant to upload accurate product photos; the secure product-images bucket is ready. Do not invent branded packshots.
 10. Build/sign/test the native Android package if a Play Store APK/AAB is required.
 11. Test customer → multi-shop COD order → merchant acceptance/packing → admin rider assignment → rider pickup → OTP-verified delivery → support/refund/accounting on a controlled test dataset.
 12. Enable monitoring, backups, rate limits, abuse controls, privacy/terms/refund policies and operational incident response.
