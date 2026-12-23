@@ -40,7 +40,7 @@ window.RIYGO_SUPABASE_KEY="sb_publishable_fVQV_ZMya5u1f33-JSu7Rw_AftNraj-";
   const status=()=>document.getElementById('authStatus');
   function loadApp(){
     const app=document.createElement('script');
-    app.src='app.js?v=20261224-15';
+    app.src='app.js?v=20261224-16';
     app.onload=()=>setTimeout(()=>{const el=status();if(el&&el.textContent.trim()==='अकाउंट सेवा तैयार हो रही है…')el.textContent='ऐप स्क्रिप्ट खुली, लेकिन शुरू नहीं हुई। पेज फिर खोलें।';},4000);
     app.onerror=()=>{const el=status();if(el)el.textContent='ऐप की फाइल लोड नहीं हुई। इंटरनेट/वेबसाइट फिर खोलें।';};
     document.body.appendChild(app);
