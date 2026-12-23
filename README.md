@@ -73,3 +73,6 @@ GitHub Actions deploys the site to GitHub Pages on pushes to main. Check the lat
  
 ## Operations modules
 RiyGo starts with empty operational records. Customer, merchant, store staff, rider, support, finance, HR, manager and admin dashboards use role-scoped database records. No demo business data is seeded. COD checkout is guarded by an explicitly active service zone and real approved products/shops. Online payments, SMS OTP, bank payouts and generative AI are not enabled.
+
+ 
+Delivery operations now include separate pickup and delivery OTPs delivered through the customer's in-app notification inbox. OTP hashes are stored in a private schema; verification runs through a JWT-protected Edge Function. Rider geolocation updates only while availability is enabled and the app remains open.
