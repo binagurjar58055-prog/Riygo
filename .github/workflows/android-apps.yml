@@ -9,6 +9,7 @@ on:
       - 'app.js'
       - 'tests/**'
       - 'index.html'
+      - 'portals/**'
 permissions:
   contents: read
 jobs:
@@ -23,6 +24,7 @@ jobs:
           - { id: shopkeeper, label: Shopkeeper, app: 'RiyGo Shopkeeper', package: in.riygo.shopkeeper }
           - { id: delivery, label: Delivery, app: 'RiyGo Delivery', package: in.riygo.delivery }
           - { id: admin, label: Admin, app: 'RiyGo Admin', package: in.riygo.admin }
+          - { id: superadmin, label: Super-Admin, app: 'RiyGo Super Admin', package: in.riygo.superadmin }
           - { id: accounts, label: Accounts, app: 'RiyGo Accounts', package: in.riygo.accounts }
           - { id: support, label: Support, app: 'RiyGo Support', package: in.riygo.support }
           - { id: hr, label: HR, app: 'RiyGo HR', package: in.riygo.hr }
