@@ -29,6 +29,8 @@ for (const role of roles) {
 
 // The app marker is only a routing hint; the authenticated profile role is the authority.
 assert.match(app, /function appRoleAllowed\(role\)/, 'Authenticated role gate missing');
+assert.match(app, /const portalStaffLogin=!!requestedAppRole&&requestedAppRole!=='customer'/, 'Staff portals must require an existing authorized staff login');
+assert.match(app, /if\(\$\('authSignup'\)\)\$\('authSignup'\)\.hidden=true/, 'Staff portals must not offer customer self-signup');
 assert.match(app, /admin:\['admin'\]/, 'Admin app must not admit Super Admin');
 assert.match(app, /superadmin:\['super_admin'\]/, 'Super Admin app must require super_admin');
 assert.match(app, /if\(!appRoleAllowed\(profile\.role\|\|'customer'\)\)/, 'Profile-role authorization check missing');
