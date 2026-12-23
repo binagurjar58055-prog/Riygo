@@ -46,6 +46,7 @@ assert.match(app, /admin:\['admin'\]/, 'Admin app must not admit Super Admin');
 assert.match(app, /superadmin:\['super_admin'\]/, 'Super Admin app must require super_admin');
 assert.match(app, /if\(role==='area_manager'\|\|role==='city_manager'\)\{host\.innerHTML=[\s\S]*?return\}const results=/, 'Area/City managers must not receive unfiltered company-wide counts or service zones');
 assert.match(app, /if\(!appRoleAllowed\(profile\.role\|\|'customer'\)\)/, 'Profile-role authorization check missing');
+assert.match(app, /renderRole\(\);loadMyNotifications\(\);if\(authRole!=='customer'\)loadMyWorkforcePanel\(\)/, 'Every signed-in role must receive its own inbox, and staff roles must receive employee self-service');
 const authStart = app.indexOf('async function showAuth(user){');
 const roleCheckStart = app.indexOf("const {data:profile,error:profileError}=await sb.from('profiles')", authStart);
 const dashboardUnlock = app.indexOf("if(main)main.classList.remove('auth-locked')", authStart);
