@@ -82,7 +82,7 @@ RiyGo must publish its legal entity name, principal address, customer-care conta
 
 Official Gazette: https://consumeraffairs.gov.in/public/upload/files/E%20Commerce%20Amendment%20Rules%202026_1789128659.pdf
 
-## 7. Privacy, security and data governance
+**Draft policy pack:** [Customer Terms, Privacy Notice, Seller Partner Agreement, Rider Engagement Terms, Return/Refund Policy, Seller Disclosure Checklist and Grievance Procedure](legal/RIYGO_LEGAL_POLICY_DRAFTS.md). These are unpublished templates and require verified company details and professional review.\n\n## 7. Privacy, security and data governance
 
 - Publish a plain-language privacy notice and define purposes, lawful basis/consent where required, retention periods, correction/deletion and grievance contact.
 - Collect only necessary customer, seller, employee, location and identity data. Restrict KYC and employee documents to authorised roles; never expose them through public buckets or public GitHub.
