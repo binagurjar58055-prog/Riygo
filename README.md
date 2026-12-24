@@ -36,7 +36,7 @@ RiyGo is a Jaipur-first local-shop quick-commerce web app/PWA. The current deplo
 - Do not accept real payments or promise delivery times until the provider integrations and operational tests pass.
 - The service-role key must remain only in Supabase Edge Function secrets. Never put it in this repository or the browser.
 - Online payment is deliberately disabled; COD is the only order method accepted by the current order function.
-- The current database has one active Super Admin profile and no real shops/products/orders yet.
+- The database has no real shops, products, orders, delivery tasks, employees or active service zones yet; operational data must be added and verified before accepting orders.
 
 ## Deploy
 GitHub Actions deploys the site to GitHub Pages on pushes to main. Check the latest Actions run before assuming a deployment is live.
