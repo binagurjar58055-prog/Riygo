@@ -44,6 +44,7 @@ GitHub Actions deploys the site to GitHub Pages on pushes to main. Check the lat
 ## Company setup and launch plan
 
 - Full company structure, Jaipur pilot operations, legal/tax/FSSAI/consumer/privacy compliance and go-live checklist: [docs/RIYGO_COMPANY_SETUP_MASTER.md](docs/RIYGO_COMPANY_SETUP_MASTER.md).
+- Jaipur pilot shop onboarding, rider safety, order lifecycle, COD cash controls, support/refund SOP and management rhythm: [docs/RIYGO_JAIPUR_PILOT_OPERATIONS_MANUAL.md](docs/RIYGO_JAIPUR_PILOT_OPERATIONS_MANUAL.md).
 - Current technical and production-readiness status: [docs/PRODUCTION_SETUP.md](docs/PRODUCTION_SETUP.md).
 - Unpublished customer, seller, rider, privacy and refund policy templates: [docs/legal/RIYGO_LEGAL_POLICY_DRAFTS.md](docs/legal/RIYGO_LEGAL_POLICY_DRAFTS.md).
 
