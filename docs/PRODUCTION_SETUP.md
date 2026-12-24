@@ -76,3 +76,7 @@ Important date: the Consumer Protection (E-Commerce) Amendment Rules, 2026 are n
 - [ ] Android artifacts, signing, privacy policy and Play Store requirements completed if distribution is approved.
 - [ ] Security review, backups, monitoring, rate limits, privacy review and incident plan passed.
 - [ ] Founder approves go-live after reviewing risks and costs.
+
+
+## Deployment retry note — 24 Dec 2026
+The retry of Pages run `51556695834` passed JavaScript validation and release smoke tests and uploaded the site artifact, but GitHub Pages deployment then failed because retrying the same workflow run left two artifacts named `github-pages` in that run. This is a GitHub Actions artifact-selection issue, not an application syntax or smoke-test failure. A fresh workflow run from a new commit is required; do not keep rerunning the same run. Confirm the fresh run reaches `success` before describing the latest site deployment as complete.
