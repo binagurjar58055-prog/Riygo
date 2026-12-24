@@ -13,6 +13,7 @@
 - Separate role entry URLs for Customer, Shopkeeper, Delivery, Admin, Super Admin, Accounts, Support, HR, Manager and Careers.
 - Server-side role checks, RLS and private document storage.
 - Admin shop approval, product publication controls and merchant inventory.
+- Seller compliance application fields, private supporting-document uploads, owner status view and Admin evidence review (not yet field-tested with a real seller).
 - Secure COD order creation, multi-shop order split, stock reservation and service-zone checks.
 - Customer order timeline, support tickets, refund/return request submission.
 - Support review queue and Finance access only to reviewed refund requests.
@@ -23,7 +24,7 @@
 ## Company compliance data foundation
 - `company_public_profile` is a public-read, Super-Admin-write singleton table for legal identity, office addresses, customer-care/Grievance Officer details, CIN/GSTIN/FSSAI identifiers, policy URLs, ranking disclosure and annual dark-pattern audit evidence.
 - Only the RiyGo brand and current website URL are prefilled. Legal name, registered address, phone/email, grievance officer and registrations remain blank until owner-supplied details are verified.
-- Shop records now include seller legal name/contact/website, seller-declared business-registration type, Admin-verified compliance status, GSTIN, Udyam and FSSAI licence/expiry fields. A database trigger prevents a shop owner from setting their own compliance status to verified; Admin/Super Admin must verify evidence. No seller compliance records are verified yet; the seller compliance fields are present in the database, but seller document submission and Admin review UI still need to be completed.
+- Shop records include seller legal name/contact/website, seller-declared business-registration type, Admin-verified compliance status, GSTIN, Udyam and FSSAI licence/expiry fields. The seller application forms now collect these details and allow one supporting PDF/JPG/PNG/WebP document up to 5 MB. Documents are stored in a private `seller-compliance-documents` bucket; `seller_compliance_documents` has owner/admin RLS, Admin-only review updates, short-lived signed links, and indexed shop/owner/reviewer references. The Shopkeeper application view shows review status. Admin/Super Admin have a seller compliance review panel to view documents, mark evidence verified/rejected, and explicitly verify the shop compliance status after at least one document is verified. Self-declaration does not automatically verify a seller. This workflow is implemented but has not yet been exercised with a real seller account/document.
 
 ## Actual data state
 At the last operational data check, the database had one Super Admin profile, 11 reference categories, and no real shops, products, customer orders, delivery tasks, employees, attendance, payroll or finance ledger records. The project therefore has no real operating marketplace data yet. A successful code deployment does not prove the end-to-end business process.
