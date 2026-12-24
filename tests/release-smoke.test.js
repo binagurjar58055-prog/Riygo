@@ -18,14 +18,17 @@ const portalPaths = {
   manager: 'manager'
 };
 
-// Every published portal must exist and route to its own app marker.
+// Every role portal is a standalone page with its own role marker and shared secured app shell.
 for (const role of roles) {
   const portalPath = 'portals/' + portalPaths[role] + '/index.html';
   assert.ok(fs.existsSync(portalPath), 'Missing portal entry: ' + portalPath);
   const portal = fs.readFileSync(portalPath, 'utf8');
   assert.ok(portal.includes('riygoApp=' + role), 'Portal routes to the wrong role: ' + role);
-  assert.ok(portal.includes('../../?riygoApp=' + role), 'Portal must embed the RiyGo role app with the correct role: ' + role);
-  assert.match(portal, /<iframe/, 'Each role must have its own standalone portal entry page: ' + role);
+  assert.match(portal, /<base href="\.\.\/\.\.\/">/, 'Portal must resolve shared app assets from the site root: ' + role);
+  assert.ok(portal.includes('p.set("riygoApp","' + role + '")'), 'Portal must activate only its intended role: ' + role);
+  assert.match(portal, /id="accountPanel"/, 'Portal must contain its own login shell: ' + role);
+  assert.match(portal, /id="workspace"/, 'Portal must contain its own role workspace mount: ' + role);
+  assert.doesNotMatch(portal, /<iframe/, 'Role portal must not be an iframe wrapper: ' + role);
   assert.match(workflow, new RegExp('id: ' + role + '\\b'), 'APK workflow missing ' + role);
   assert.ok(app.includes(role + ':'), 'Role access mapping missing ' + role);
 }
