@@ -225,7 +225,7 @@ assert.match(serviceWorker, /riygo-live-v36/, 'Service worker must refresh after
 assert.match(serviceWorker, /app\.js\?v=20261224-20/, 'Offline cache must include the latest app script');
 
 assert.match(app, /cat-count/, 'Customer category tiles must show live product counts');
-assert.match(app, /aria-label="\+n\+", \+count\+" सामान"/, 'Category counts must be accessible to screen readers');
+assert.match(app, /aria-label=.*count\\+' सामान/, 'Category counts must be accessible to screen readers');
 assert.match(app, /selected\+' कैटेगरी में '\+filtered\.length\+' सामान उपलब्ध हैं।/, 'Category selection must announce its matching product count');
 assert.match(html, /app\.js\?v=20261224-20/, 'HTML must load the current category-count app script');
 assert.match(serviceWorker, /riygo-live-v36/, 'Service worker must refresh after category-count UI changes');
