@@ -88,7 +88,82 @@ if($('productForm'))$('productForm').onsubmit=async e=>{e.preventDefault();let d
 }
 
 async function countRows(table,query){let q=sb.from(table).select('*',{count:'exact',head:true});if(query)q=query(q);const {count,error}=await q;return error?null:(count||0)}
-async function loadCompanyOverview(role){if(!sb)return;const host=$('workspace');if(!host)return;const p=document.createElement('section');p.id='companyOverview';p.className='panel';const old=host.querySelector('#companyOverview');if(old)old.remove();host.prepend(p);p.innerHTML='<h2>कंपनी की लाइव स्थिति</h2><p class="muted">रिकॉर्ड नहीं होने पर गिनती 0 · कोई डेमो डेटा नहीं</p><div class="stats" id="companyStats"></div>';const tables=['shops','products','profiles','orders','delivery_tasks','support_tickets','employee_directory','attendance_records','leave_requests','finance_ledger'];const counts=await Promise.all(tables.map(t=>countRows(t)));const labels=['दुकानें','प्रोडक्ट','अकाउंट','ऑर्डर','डिलीवरी टास्क','सपोर्ट टिकट','कर्मचारी','आज के उपस्थिति रिकॉर्ड','छुट्टी आवेदन','Finance entries'];const box=p.querySelector('#companyStats');box.innerHTML=tables.map((t,i)=>'<div class="card stat"><strong>'+((counts[i]===null)?'—':counts[i])+'</strong><small>'+labels[i]+'</small></div>').join('')}
+async function loadCompanyOverview(role){
+ if(!sb)return;
+ const host=$('workspace');if(!host)return;
+ const p=document.createElement('section');p.id='companyOverview';p.className='panel';
+ const old=host.querySelector('#companyOverview');if(old)old.remove();host.prepend(p);
+ p.innerHTML='<h2>कंपनी की लाइव स्थिति</h2><p class="muted">रिकॉर्ड नहीं होने पर गिनती 0 · कोई डेमो डेटा नहीं</p><div class="stats" id="companyStats"></div><hr><h3>RiyGo कंपनी की आधिकारिक जानकारी</h3><p class="muted">कानूनी नाम, पंजीकृत पता और संपर्क केवल सत्यापित विवरण भरने के बाद सार्वजनिक होंगे। कोई कानूनी पहचान अनुमान से नहीं भरी जाएगी।</p><div id="companyProfileView" class="notice" aria-live="polite">कंपनी प्रोफाइल लोड हो रही है…</div><div id="companyProfileEditor"></div>';
+ const tables=['shops','products','profiles','orders','delivery_tasks','support_tickets','employee_directory','attendance_records','leave_requests','finance_ledger'];
+ const counts=await Promise.all(tables.map(t=>countRows(t)));
+ const labels=['दुकानें','प्रोडक्ट','अकाउंट','ऑर्डर','डिलीवरी टास्क','सपोर्ट टिकट','कर्मचारी','आज के उपस्थिति रिकॉर्ड','छुट्टी आवेदन','Finance entries'];
+ const box=p.querySelector('#companyStats');
+ box.innerHTML=tables.map((t,i)=>'<div class="card stat"><strong>'+((counts[i]===null)?'—':counts[i])+'</strong><small>'+labels[i]+'</small></div>').join('');
+ const {data:profile,error}=await sb.from('company_public_profile').select('*').eq('id',1).maybeSingle();
+ const view=p.querySelector('#companyProfileView');
+ if(error){view.textContent='कंपनी प्रोफाइल लोड नहीं हुई: '+error.message;return}
+ const fields=[['legal_name','कानूनी कंपनी नाम'],['registered_office_address','Registered Office पता'],['headquarters_address','मुख्य कार्यालय पता'],['customer_care_email','Customer Care ईमेल'],['customer_care_phone','Customer Care फोन'],['customer_care_hours','Customer Care समय'],['grievance_officer_name','Grievance Officer नाम'],['grievance_officer_email','Grievance Officer ईमेल'],['grievance_officer_phone','Grievance Officer फोन'],['cin','CIN'],['gstin','GSTIN'],['fssai_central_license_number','FSSAI Central Licence']];
+ const visible=fields.filter(([key])=>profile?.[key]);
+ view.innerHTML=visible.length?visible.map(([key,label])=>'<p><b>'+esc(label)+':</b> '+esc(profile[key])+'</p>').join(''):'अभी कोई कानूनी नाम, पता या संपर्क सत्यापित करके नहीं भरा गया है।';
+ if(role!=='super_admin')return;
+ const editor=p.querySelector('#companyProfileEditor');
+ const input=(name,label,type='text',wide=false)=>'<div class="field"'+(wide?' style="grid-column:1/-1"':'')+'><label for="company_'+name+'">'+label+'</label><input id="company_'+name+'" name="'+name+'" type="'+type+'" value="'+esc(profile?.[name]||'')+'" maxlength="1000"></div>';
+ editor.innerHTML='<h3>Super Admin · कंपनी प्रोफाइल संपादन</h3><p class="muted">सिर्फ सत्यापित और लागू जानकारी भरें। खाली रखें यदि अभी उपलब्ध नहीं है। सेव करने से सार्वजनिक कंपनी परिचय में भरी हुई जानकारी दिखेगी।</p><form id="companyProfileForm" class="formgrid">'+
+ input('legal_name','कानूनी कंपनी नाम')+
+ input('registered_office_address','Registered Office पूरा पता','text',true)+
+ input('headquarters_address','मुख्य कार्यालय पता','text',true)+
+ input('customer_care_email','Customer Care ईमेल','email')+
+ input('customer_care_phone','Customer Care फोन','tel')+
+ input('customer_care_hours','Customer Care समय')+
+ input('grievance_officer_name','Grievance Officer नाम')+
+ input('grievance_officer_email','Grievance Officer ईमेल','email')+
+ input('grievance_officer_phone','Grievance Officer फोन','tel')+
+ input('cin','CIN')+input('gstin','GSTIN')+input('fssai_central_license_number','FSSAI Central Licence')+
+ input('terms_url','Terms URL','url')+input('privacy_url','Privacy URL','url')+
+ input('returns_refunds_url','Return / Refund Policy URL','url')+input('delivery_policy_url','Delivery Policy URL','url')+
+ input('seller_policy_url','Seller Policy URL','url')+
+ '<div class="field" style="grid-column:1/-1"><label for="company_ranking_disclosure">Product ranking / sponsored listing disclosure</label><textarea id="company_ranking_disclosure" name="ranking_disclosure" rows="3" maxlength="2000">'+esc(profile?.ranking_disclosure||'')+'</textarea></div>'+
+ '<div class="field"><label for="company_dark_pattern_audit_completed_on">Dark-pattern audit date</label><input id="company_dark_pattern_audit_completed_on" name="dark_pattern_audit_completed_on" type="date" value="'+esc(profile?.dark_pattern_audit_completed_on||'')+'"></div>'+
+ input('dark_pattern_audit_certificate_url','Dark-pattern audit certificate URL','url')+
+ '<div class="field" style="grid-column:1/-1"><label for="company_branch_addresses">Branch addresses (JSON array)</label><textarea id="company_branch_addresses" name="branch_addresses" rows="3">'+esc(JSON.stringify(profile?.branch_addresses||[]))+'</textarea><small class="muted">उदाहरण: [{"address":"पूरा सत्यापित पता","city":"Jaipur"}]</small></div>'+
+ '<button class="btn primary" type="submit">कंपनी की जानकारी सुरक्षित करें</button><span id="companyProfileSaveStatus" class="muted" role="status"></span></form>';
+ const form=editor.querySelector('#companyProfileForm');
+ form.onsubmit=async e=>{
+  e.preventDefault();
+  const {data:{user}}=await sb.auth.getUser();
+  if(!user||user.id!==activeUserId)return toast('सत्र बदल गया है। दोबारा Super Admin लॉगिन करें।');
+  const d=Object.fromEntries(new FormData(form));
+  let branches;try{branches=JSON.parse(d.branch_addresses||'[]');if(!Array.isArray(branches))throw new Error()}catch{return toast('Branch addresses सही JSON array में लिखें।')}
+  const payload={id:1,brand_name:'RiyGo',website_url:'https://binagurjar58055-prog.github.io/Riygo/',branch_addresses:branches,updated_by:user.id,updated_at:new Date().toISOString()};
+  for(const [key] of fields)payload[key]=String(d[key]||'').trim()||null;
+  for(const key of ['terms_url','privacy_url','returns_refunds_url','delivery_policy_url','seller_policy_url','ranking_disclosure','dark_pattern_audit_completed_on','dark_pattern_audit_certificate_url'])payload[key]=String(d[key]||'').trim()||null;
+  const button=form.querySelector('button[type="submit"]'),status=form.querySelector('#companyProfileSaveStatus');
+  button.disabled=true;status.textContent='सेव हो रहा है…';
+  const {error:saveError}=await sb.from('company_public_profile').update(payload).eq('id',1);
+  button.disabled=false;
+  if(saveError){status.textContent='सेव नहीं हुआ: '+saveError.message;return}
+  status.textContent='कंपनी प्रोफाइल सेव हो गई।';toast('कंपनी की जानकारी अपडेट हुई।');loadCompanyOverview(role);loadPublicCompanyDisclosure();
+ };
+}
+async function loadPublicCompanyDisclosure(){
+ if(!sb)return;
+ const host=document.getElementById('companyPublicDisclosure');if(!host)return;
+ const {data:p,error}=await sb.from('company_public_profile').select('brand_name,legal_name,registered_office_address,customer_care_email,customer_care_phone,customer_care_hours,grievance_officer_name,grievance_officer_email,grievance_officer_phone,terms_url,privacy_url,returns_refunds_url,delivery_policy_url,seller_policy_url').eq('id',1).maybeSingle();
+ if(error){host.textContent='कंपनी संपर्क जानकारी अभी लोड नहीं हो सकी।';return}
+ const parts=[];
+ if(p?.legal_name)parts.push('<p><b>कानूनी नाम:</b> '+esc(p.legal_name)+'</p>');
+ if(p?.registered_office_address)parts.push('<p><b>Registered Office:</b> '+esc(p.registered_office_address)+'</p>');
+ if(p?.customer_care_email)parts.push('<p><b>Customer Care:</b> '+esc(p.customer_care_email)+'</p>');
+ if(p?.customer_care_phone)parts.push('<p><b>फोन:</b> '+esc(p.customer_care_phone)+'</p>');
+ if(p?.customer_care_hours)parts.push('<p><b>समय:</b> '+esc(p.customer_care_hours)+'</p>');
+ if(p?.grievance_officer_name)parts.push('<p><b>Grievance Officer:</b> '+esc(p.grievance_officer_name)+'</p>');
+ if(p?.grievance_officer_email)parts.push('<p><b>Grievance ईमेल:</b> '+esc(p.grievance_officer_email)+'</p>');
+ if(p?.grievance_officer_phone)parts.push('<p><b>Grievance फोन:</b> '+esc(p.grievance_officer_phone)+'</p>');
+ const links=[['Terms',p?.terms_url],['Privacy',p?.privacy_url],['Return / Refund',p?.returns_refunds_url],['Delivery Policy',p?.delivery_policy_url],['Seller Policy',p?.seller_policy_url]].filter(x=>x[1]&&/^https:\/\//i.test(x[1]));
+ if(links.length)parts.push('<p>'+links.map(([label,url])=>'<a href="'+esc(url)+'" rel="noopener noreferrer">'+label+'</a>').join(' · ')+'</p>');
+ host.innerHTML=parts.length?parts.join(''):'<p class="muted">कंपनी की कानूनी जानकारी और सहायता संपर्क सत्यापन के बाद यहाँ प्रकाशित होंगे।</p>';
+}
+
 
 async function loadEmployeeApplicationPortal(){
  const host=$('workspace');if(!host||!sb||!activeUserId)return;
@@ -181,7 +256,7 @@ async function loadAdminProducts(){if(!sb)return;const host=$('workspace');if(!h
 $('shopLocationBtn')?.addEventListener('click',()=>{if(!navigator.geolocation)return toast('इस डिवाइस में GPS उपलब्ध नहीं है');const b=$('shopLocationBtn');b.disabled=true;navigator.geolocation.getCurrentPosition(pos=>{$('applyForm').elements.latitude.value=pos.coords.latitude.toFixed(7);$('applyForm').elements.longitude.value=pos.coords.longitude.toFixed(7);b.disabled=false;toast('दुकान की GPS लोकेशन भर दी गई')},()=>{b.disabled=false;toast('लोकेशन अनुमति नहीं मिली; Latitude/Longitude मैन्युअल भरें')},{enableHighAccuracy:true,timeout:15000,maximumAge:30000})});$('applyForm').onsubmit=async e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));if(!sb)return toast('Backend उपलब्ध नहीं है');const hasLat=String(d.latitude||'').trim()!=='',hasLng=String(d.longitude||'').trim()!=='';if(hasLat!==hasLng)return toast('Latitude और Longitude दोनों भरें');const {data:{user}}=await sb.auth.getUser();if(!user)return toast('दुकान रजिस्टर करने के लिए पहले अकाउंट बनाएँ और लॉगिन करें');const {error}=await sb.from('shops').insert({owner_id:user.id,name:d.name,description:d.category,phone:d.phone,address:d.address||d.area,city:'Jaipur',area:d.area,latitude:hasLat?Number(d.latitude):null,longitude:hasLng?Number(d.longitude):null,approved:false,membership_active:false,is_open:false});if(error){toast('आवेदन सेव नहीं हुआ: '+error.message);return}e.target.reset();toast('दुकान का आवेदन Admin approval के लिए भेज दिया गया')};
 
 
-const sb = window.supabase?.createClient(window.RIYGO_SUPABASE_URL,window.RIYGO_SUPABASE_KEY);
+const sb = window.supabase?.createClient(window.RIYGO_SUPABASE_URL,window.RIYGO_SUPABASE_KEY);\nif(sb)loadPublicCompanyDisclosure();
 async function loadLiveCatalog(){if(!sb||!activeUserId)return;try{const [{data:shops,error:se},{data:products,error:pe},{data:zones,error:ze}]=await Promise.all([sb.from('shops').select('id,name,description,area,membership_active').eq('approved',true).eq('is_open',true),sb.from('products').select('id,name,description,image_url,unit_label,price_paise,stock_qty,shop_id,category_id,categories(name)').eq('active',true).gt('stock_qty',0),sb.from('service_zones').select('city,area').eq('active',true).eq('city','Jaipur')]);if(ze)console.warn('Service zones unavailable',ze.message);const areaSelect=$('deliveryArea');if(areaSelect){const current=areaSelect.value;areaSelect.innerHTML='<option value="">सक्रिय डिलीवरी क्षेत्र चुनें</option>'+(zones||[]).map(z=>'<option value="'+esc(z.area)+'">'+esc(z.area)+', '+esc(z.city)+'</option>').join('');if((zones||[]).some(z=>z.area===current))areaSelect.value=current;areaSelect.disabled=!(zones||[]).length;}if(se||pe){console.warn('Live catalog query failed',se||pe);return}const ids=new Set((shops||[]).map(s=>s.id));db.shops=(shops||[]).map(s=>({id:s.id,name:s.name,category:s.description||'स्थानीय दुकान',area:s.area||'Mansarovar',membership:!!s.membership_active,approved:true,icon:'🏪'}));db.products=(products||[]).filter(p=>ids.has(p.shop_id)).map(p=>({id:p.id,name:p.name,price:Number(p.price_paise)/100,unit:p.unit_label,shop:p.shop_id,stock:Number(p.stock_qty),category:p.categories?.name||'किराना',emoji:'📦',image_url:p.image_url,live:true}));const {data:{user}}=await sb.auth.getUser();if(user){const {data:favs}=await sb.from('favorites').select('shop_id').eq('customer_id',user.id);db.favorites=(favs||[]).map(x=>x.shop_id)}renderCustomer()}catch(e){console.warn('Live catalog unavailable',e)}}
 
 async function loadMerchantDashboard(){if(!sb)return;const host=$('merchantLive');if(!host)return;const {data:{user}}=await sb.auth.getUser();if(!user)return;const {data:shops,error}=await sb.from('shops').select('id,name,approved,is_open').eq('owner_id',user.id);if(error){host.textContent='दुकान लोड नहीं हुई: '+esc(error.message);return}if(!shops?.length){host.textContent='आपकी दुकान का आवेदन नहीं मिला। नीचे दिए फॉर्म से आवेदन भेजें।';return}const ids=shops.map(s=>s.id);const [{data:products,error:pe},{data:orders,error:oe}]=await Promise.all([sb.from('products').select('id,name,price_paise,stock_qty,unit_label,active,shop_id').in('shop_id',ids).order('created_at',{ascending:false}),sb.from('shop_orders').select('id,order_id,shop_id,status,subtotal_paise').in('shop_id',ids).order('id',{ascending:false}).limit(30)]);host.innerHTML='<div class="stats"><div class="card stat"><strong>'+shops.length+'</strong><small>मेरी दुकानें</small></div><div class="card stat"><strong>'+(pe?'—':(products||[]).length)+'</strong><small>मेरे प्रोडक्ट</small></div><div class="card stat"><strong>'+(oe?'—':(orders||[]).length)+'</strong><small>दुकान ऑर्डर</small></div></div>'+shops.map(s=>'<div class="notice"><b>'+esc(s.name)+'</b> · '+(s.approved?'Approved':'Approval pending')+' · '+(s.is_open?'Open':'Closed')+' <button class="btn small" data-shop-open="'+s.id+'" data-open="'+s.is_open+'">'+(s.is_open?'दुकान बंद करें':'दुकान खोलें')+'</button></div>').join('')+(pe?'प्रोडक्ट लोड नहीं हुए: '+esc(pe.message):'<h3>मेरे प्रोडक्ट ('+(products||[]).length+')</h3>'+(products?.length?'<div class="tablewrap"><table><tr><th>नाम</th><th>कीमत</th><th>स्टॉक</th><th>स्थिति</th><th></th></tr>'+products.map(p=>'<tr><td>'+esc(p.name)+'</td><td>'+money(Number(p.price_paise)/100)+'</td><td><form class="stockAdjustForm" data-stock-form="'+p.id+'" style="display:flex;gap:5px;align-items:center"><input aria-label="'+esc(p.name)+' का नया स्टॉक" name="stock" type="number" min="0" step="0.01" value="'+esc(p.stock_qty)+'" style="width:88px;padding:6px;border:1px solid var(--line);border-radius:7px"><button class="btn small">सेव</button></form></td><td>'+(p.active?'Live':'Admin approval pending')+'</td></tr>').join('')+'</table></div>':'<div class="empty">अभी कोई प्रोडक्ट नहीं है।</div>'))+(oe?'ऑर्डर लोड नहीं हुए: '+esc(oe.message):'<h3>दुकान के ऑर्डर</h3>'+(orders?.length?orders.map(o=>'<div class="card" style="margin:8px 0;padding:12px">ऑर्डर '+esc(o.order_id)+' · '+money(Number(o.subtotal_paise)/100)+' · '+esc(o.status)+' <span class="actions">'+(o.status==='placed'?'<button class="btn small" data-order-status="'+o.id+'" data-status="accepted">Accept</button>':o.status==='accepted'?'<button class="btn small" data-order-status="'+o.id+'" data-status="packing">Packing</button>':o.status==='packing'?'<button class="btn small" data-order-status="'+o.id+'" data-status="ready">Ready</button>':'')+'</span></div>').join(''):'<div class="empty">अभी कोई ऑर्डर नहीं है।</div>'));host.querySelectorAll('[data-shop-open]').forEach(b=>b.onclick=async()=>{const {error}=await sb.from('shops').update({is_open:b.dataset.open!=='true'}).eq('id',b.dataset.shopOpen);if(error)return toast('दुकान की स्थिति नहीं बदली: '+error.message);toast('दुकान की स्थिति अपडेट हुई');loadMerchantDashboard()});host.querySelectorAll('.stockAdjustForm').forEach(form=>form.onsubmit=async e=>{e.preventDefault();const raw=new FormData(form).get('stock');const stock=Number(raw);if(!Number.isFinite(stock)||stock<0||raw==='')return toast('स्टॉक 0 या उससे अधिक सही संख्या में लिखें');const button=form.querySelector('button');button.disabled=true;const {error}=await sb.from('products').update({stock_qty:stock}).eq('id',form.dataset.stockForm);button.disabled=false;if(error)return toast('स्टॉक नहीं बदला: '+error.message);toast('स्टॉक अपडेट हो गया');loadMerchantDashboard()});host.querySelectorAll('[data-order-status]').forEach(b=>b.onclick=async()=>{const {error}=await sb.from('shop_orders').update({status:b.dataset.status}).eq('id',b.dataset.orderStatus);if(error)return toast('ऑर्डर स्थिति नहीं बदली: '+error.message);toast('ऑर्डर स्थिति अपडेट हुई');loadMerchantDashboard()})}
