@@ -195,10 +195,10 @@ assert.match(customerOrdersPanel, /data-order-refresh/, 'Customer must be able t
 assert.match(customerOrdersPanel, /लाइव GPS ट्रैकिंग अभी उपलब्ध नहीं/, 'Order tracking must not claim unavailable live GPS');
 assert.match(fs.readFileSync('styles.css', 'utf8'), /\.order-progress/, 'Customer order timeline styling missing');
 const serviceWorker = fs.readFileSync('sw.js', 'utf8');
-assert.match(serviceWorker, /riygo-live-v38/, 'Service worker must invalidate the previous offline cache');
-assert.match(html, /sw\.js\?v=20261224-04/, 'Portal shell must register the refreshed service worker');
+assert.match(serviceWorker, /riygo-live-v39/, 'Service worker must invalidate the previous offline cache');
+assert.match(html, /sw\.js\?v=20261224-05/, 'Portal shell must register the refreshed service worker');
 assert.match(serviceWorker, /styles\.css\?v=20261224-05/, 'Offline cache must include the current stylesheet');
-assert.match(serviceWorker, /app\.js\?v=20261224-21/, 'Offline cache must include the current application script');
+assert.match(serviceWorker, /app\.js\?v=20261224-22/, 'Offline cache must include the current application script');
 assert.match(serviceWorker, /portals\/careers\//, 'Offline cache must include the Careers portal entry');
 assert.match(serviceWorker, /portals\/support\//, 'Offline cache must include the Support portal entry');
 assert.match(html, /name="latitude"/, 'Shop applications must capture optional pickup latitude');
@@ -224,16 +224,30 @@ assert.match(app, /p\.name,p\.category,p\.unit,db\.shops\.find/, 'Search must in
 assert.match(app, /productSearchStatus/, 'Search results must announce the visible result count or empty state');
 assert.match(html, /id="productSearchStatus"[^>]*aria-live="polite"/, 'Search result updates must be announced accessibly');
 assert.match(html, /कैटेगरी या दुकान खोजें/, 'Search hint must describe all supported search fields');
-assert.match(serviceWorker, /riygo-live-v38/, 'Service worker must refresh after customer search changes');
-assert.match(serviceWorker, /app\.js\?v=20261224-21/, 'Offline cache must include the latest app script');
+assert.match(serviceWorker, /riygo-live-v39/, 'Service worker must refresh after customer search changes');
+assert.match(serviceWorker, /app\.js\?v=20261224-22/, 'Offline cache must include the latest app script');
 
 assert.match(app, /cat-count/, 'Customer category tiles must show live product counts');
 assert.match(app, /aria-label=.*सामान/, 'Category counts must be accessible to screen readers');
 assert.match(app, /selected\+' कैटेगरी में '\+filtered\.length\+' सामान उपलब्ध हैं।/, 'Category selection must announce its matching product count');
-assert.match(html, /app\.js\?v=20261224-21/, 'HTML must load the current category-count app script');
-assert.match(serviceWorker, /riygo-live-v38/, 'Service worker must refresh after category-count UI changes');
-assert.match(serviceWorker, /app\.js\?v=20261224-21/, 'Offline cache must include the category-count app script');
+assert.match(html, /app\.js\?v=20261224-22/, 'HTML must load the current category-count app script');
+assert.match(serviceWorker, /riygo-live-v39/, 'Service worker must refresh after category-count UI changes');
+assert.match(serviceWorker, /app\.js\?v=20261224-22/, 'Offline cache must include the category-count app script');
 
 assert.match(app, /company_public_profile/, 'Super Admin company profile must read and update the public disclosure record');
 assert.match(app, /role!=='super_admin'/, 'Only Super Admin should see company profile editing');
 assert.match(html, /id="companyPublicDisclosure"/, 'Customer-facing footer must expose verified company disclosures');
+const sellerComplianceMigration = fs.readFileSync('supabase/migrations/20261224094844_seller_compliance_documents_private_review.sql', 'utf8');
+const sellerComplianceIndexes = fs.readFileSync('supabase/migrations/20261224094947_index_seller_compliance_document_lookups.sql', 'utf8');
+const sellerCompliancePolicyFix = fs.readFileSync('supabase/migrations/20261224095005_fix_seller_compliance_storage_folder_policies.sql', 'utf8');
+assert.match(html, /name="seller_legal_name"/, 'Shop application must collect the seller legal name');
+assert.match(html, /name="seller_doc"/, 'Shop application must support a seller compliance evidence file');
+assert.match(app, /async function loadAdminSellerCompliance\(/, 'Admin seller compliance review panel missing');
+assert.match(app, /seller-compliance-documents/, 'Seller evidence must use the private document bucket');
+assert.match(sellerComplianceMigration, /enable row level security/i, 'Seller compliance document records must have RLS enabled');
+assert.match(sellerComplianceMigration, /values \('seller-compliance-documents','seller-compliance-documents',false,5242880/, 'Seller compliance documents bucket must be private and limited to 5 MB');
+assert.match(sellerComplianceMigration, /seller_compliance_docs_owner_insert_pending/, 'Seller may only submit pending evidence for an owned shop');
+assert.match(sellerComplianceMigration, /seller_compliance_docs_admin_update/, 'Only Admin may update seller evidence review state');
+assert.match(sellerComplianceIndexes, /seller_compliance_documents_shop_created_idx/, 'Seller compliance review query must be indexed by shop');
+assert.match(sellerCompliancePolicyFix, /storage\.foldername\(objects\.name\)/, 'Storage policies must scope objects by the actual object path');
+
