@@ -111,7 +111,7 @@ Official Gazette: https://consumeraffairs.gov.in/public/upload/files/E%20Commerc
 
 **Company disclosure data foundation added**
 - A public-read, Super-Admin-write singleton table `company_public_profile` now holds the legal name, registered/headquarters/branch addresses, customer-care and Grievance Officer contacts, CIN/GSTIN/FSSAI details, policy URLs, ranking disclosure and annual dark-pattern audit evidence.
-- The only prefilled values are the RiyGo brand and current website. Legal identity, address, contact and registration fields remain blank until verified owner information is supplied. The Super Admin editing form and public disclosure rendering still need to be connected.
+- The only prefilled values are the RiyGo brand and current website. Legal identity, address, contact and registration fields remain blank until verified owner information is supplied. The Super Admin dashboard now has a profile editor, and the customer-facing footer displays only the verified fields that have been entered. Empty legal identity/contact fields remain undisclosed.
 - Shop records now have fields for seller legal name/contact/website, business-registration status, GSTIN, Udyam and FSSAI licence/expiry. Seller self-declaration is separate from the Admin-only verification status; a database trigger prevents shop owners from marking their own compliance as verified. These fields remain empty/pending until evidence is submitted and Admin verifies it.
 
 **Still incomplete / not production-ready**
