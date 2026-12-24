@@ -1,19 +1,53 @@
 <!doctype html>
-<html lang="hi">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#087b48">
-<title>RiyGo Customer Portal</title>
-<style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#f4f7f5;font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif}
-.portal-frame{display:block;width:100%;height:100dvh;min-height:100vh;border:0;background:#fff}
-.portal-fallback{padding:16px;text-align:center;color:#315344}
-</style>
-</head>
+<html lang="hi"><head>
+<base href="../../"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#087b48"><meta name="description" content="RiyGo — आपके आस-पास की स्थानीय दुकानों से घर बैठे खरीदारी"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="RiyGo"><title>RiyGo Customer Portal</title><link rel="stylesheet" href="styles.css?v=20261224-05"><script>(function(){const p=new URLSearchParams(location.search);p.set("riygoApp","customer");history.replaceState(null,"",location.pathname+"?"+p.toString()+location.hash);})();</script></head>
 <body>
-<iframe class="portal-frame" title="RiyGo Customer Portal" src="../../?riygoApp=customer" allow="geolocation" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-<noscript><p class="portal-fallback">ग्राहक शॉपिंग ऐप खोलने के लिए JavaScript चालू करें। <a href="../../?riygoApp=customer">पोर्टल खोलें</a></p></noscript>
-</body>
-</html>
+<header class="top"><div class="wrap head"><a class="brand" href="#" style="text-decoration:none">Riy<span>Go</span></a><div class="loc">डिलीवरी लोकेशन<b>📍 Mansarovar, Jaipur ▾</b></div><label class="search">⌕ <input id="search" type="search" aria-label="सामान, कैटेगरी या दुकान खोजें" placeholder="सामान, कैटेगरी या दुकान खोजें"></label><button id="cartBtn" class="btn primary">🛒 कार्ट <span id="cartCount">0</span></button></div></header>
+<main class="wrap auth-locked">
+<section class="hero" id="homeTop"><div><span class="pill">आपके शहर की अपनी शॉपिंग ऐप</span><h1>हर जरूरत,<br>आपके पास!</h1><p>आपके आस-पास की स्थानीय दुकानों का सामान भी — अब घर बैठे।</p><button class="btn orange" onclick="document.getElementById('shops').scrollIntoView({behavior:'smooth'})">दुकानें देखें →</button></div><div class="heroart">🛍️🏪</div></section>
+<div class="notice"><b>लॉन्च से पहले जाँच:</b> अकाउंट और कुछ डेटाबेस वर्कफ़्लो जुड़े हैं। वास्तविक दुकानें, OTP/SMS, ऑनलाइन भुगतान, GPS/लाइव ट्रैकिंग और कंपनी संचालन की सेवाएँ कॉन्फ़िगर व परीक्षण होने तक लाइव ऑर्डर/डिलीवरी उपलब्ध नहीं मानी जाएँ।</div>
+<section class="panel" id="accountPanel">
+<h2>RiyGo अकाउंट</h2>
+<p class="muted">एक बार अकाउंट बनाएँ। ईमेल verify करें और आगे हमेशा इसी अकाउंट से लॉगिन करें। आपकी प्रोफाइल, KYC, कार्ट और ऑर्डर सेव रहेंगे।</p>
+<div class="formgrid">
+<div class="field"><label>नाम (नए अकाउंट के लिए)</label><input id="authName" autocomplete="name" placeholder="आपका नाम"></div>
+<div class="field"><label>ईमेल</label><input id="authEmail" type="email" autocomplete="email" placeholder="name@example.com" required></div>
+<div class="field"><label>मोबाइल नंबर</label><input id="authPhone" type="tel" autocomplete="tel" inputmode="numeric" placeholder="10 अंकों का मोबाइल नंबर"></div>
+<div class="field"><label>पासवर्ड (12+ अक्षर, अक्षर+नंबर+चिन्ह)</label><input id="authPassword" type="password" autocomplete="current-password" minlength="12"></div>
+</div>
+<div class="actions"><button class="btn primary" id="authSignup" type="button">अकाउंट बनाएँ</button><button class="btn" id="authLogin" type="button">लॉगिन</button><button class="btn" id="authLogout" type="button" hidden>लॉगआउट</button><button class="btn" id="authReset" type="button" hidden>पासवर्ड भूल गए?</button><button class="btn" id="profileSave" type="button">प्रोफाइल सेव करें</button></div>
+<p id="authStatus" class="notice" aria-live="polite">अकाउंट सेवा तैयार हो रही है…</p>
+<div class="authenticated-only" id="kycArea"><h3>आपकी KYC जानकारी</h3><p class="muted">दस्तावेज़ निजी स्टोरेज में सेव होगा। केवल आप और अधिकृत Admin इसे देख सकेंगे।</p><form id="kycForm" class="formgrid"><div class="field"><label>दस्तावेज़ पर पूरा नाम</label><input id="kycName" name="legal_name" required maxlength="120"></div><div class="field"><label>मोबाइल नंबर</label><input id="kycPhone" name="phone" required inputmode="numeric" maxlength="15"></div><div class="field"><label>पता</label><textarea id="kycAddress" name="address" required rows="2" maxlength="500"></textarea></div><div class="field"><label>दस्तावेज़ का प्रकार</label><select id="kycType" name="document_type"><option value="aadhaar">Aadhaar</option><option value="voter_id">Voter ID</option><option value="driving_license">Driving Licence</option><option value="passport">Passport</option><option value="shop_license">Shop Licence</option><option value="other">अन्य</option></select></div><div class="field"><label>दस्तावेज़ फोटो/PDF (अधिकतम 5 MB)</label><input name="document" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" required></div><button class="btn primary" type="submit">KYC सुरक्षित सेव करें</button></form><p id="kycStatus" class="notice">KYC स्थिति लोड हो रही है…</p></div>
+</section>
+<section id="customerArea">
+<section class="section"><div class="sectionhead"><h2>दुकानें खोजें</h2><span class="muted">स्थानीय दुकानों से खरीदारी</span></div><div class="tabs"><button class="tab active" data-tab="member">⭐ सदस्यता वाली दुकानें</button><button class="tab" data-tab="near">📍 नजदीकी दुकानें</button><button class="tab" data-tab="fav">♡ पसंदीदा दुकानें</button></div></section>
+<section class="section" id="shops"><div class="sectionhead"><h2 id="shopTitle">सदस्यता वाली दुकानें</h2><span class="muted">Admin द्वारा मंजूर वास्तविक दुकानें</span></div><div class="grid" id="shopList"></div></section>
+<section class="section" id="categorySection"><div class="sectionhead"><h2>कैटेगरी</h2><span class="muted">अपनी जरूरत चुनें</span></div><div class="cats" id="cats"></div></section>
+<section class="section"><div class="sectionhead"><h2>लोकप्रिय सामान</h2><span class="muted">उपलब्ध दुकान के वास्तविक प्रोडक्ट</span></div><p id="productSearchStatus" class="muted" aria-live="polite">उपलब्ध सामान खोजें।</p><div class="products" id="products"></div></section>
+
+<section class="panel"><h2>दुकानदार बनें / अपनी दुकान रजिस्टर करें</h2><p class="muted">आवेदन Admin पैनल में समीक्षा के लिए जाएगा। दुकान आवेदन और Admin approval backend से जुड़े हैं; दुकान मंजूरी से पहले मालिक की KYC सत्यापित होना जरूरी है।</p><form id="applyForm" class="formgrid"><div class="field"><label>दुकान का नाम</label><input name="name" required></div><div class="field"><label>कैटेगरी</label><select name="category"><option>किराना</option><option>फल-सब्जियां</option><option>डेयरी</option><option>बेकरी</option><option>अन्य</option></select></div><div class="field"><label>मोबाइल नंबर</label><input name="phone" inputmode="numeric" pattern="[0-9]{10}" placeholder="10 अंक" required></div><div class="field"><label>इलाका</label><input name="area" value="Mansarovar, Jaipur" required></div><div class="field"><label>दुकान का पूरा पता</label><input name="address" placeholder="दुकान नंबर, सड़क, लैंडमार्क" required></div><div class="field"><label>Latitude (वैकल्पिक · Auto Dispatch के लिए)</label><input name="latitude" type="number" min="-90" max="90" step="any" placeholder="GPS से भरें"></div><div class="field"><label>Longitude (वैकल्पिक · Auto Dispatch के लिए)</label><input name="longitude" type="number" min="-180" max="180" step="any" placeholder="GPS से भरें"></div><button class="btn" type="button" id="shopLocationBtn">दुकान की GPS लोकेशन भरें</button><button class="btn primary" type="submit">दुकान आवेदन भेजें</button></form></section>
+<section class="panel" id="ordersPanel"><h2>मेरे ऑर्डर</h2><div id="customerOrders" class="empty">ऑर्डर देखने के लिए लॉगिन करें।</div></section><section class="panel" id="supportPanel"><h2>ग्राहक सहायता</h2><p class="muted">अपनी समस्या RiyGo सहायता टीम को भेजें।</p><div class="field"><label>विषय</label><input id="customerTicketSubject" maxlength="120" placeholder="जैसे ऑर्डर या दुकान से जुड़ी समस्या"></div><div class="field"><label>समस्या</label><textarea id="customerTicketMessage" rows="3" maxlength="2000" placeholder="अपनी समस्या लिखें"></textarea></div><button class="btn primary" id="customerTicketSend">सहायता टिकट भेजें</button><div id="customerTickets"></div></section>
+<nav class="bottomnav" id="customerBottomNav" aria-label="ग्राहक नेविगेशन"><button type="button" data-customer-nav="home"><span>⌂</span>होम</button><button type="button" data-customer-nav="categories"><span>▦</span>कैटेगरी</button><button type="button" data-customer-nav="orders"><span>▤</span>ऑर्डर</button><button type="button" data-customer-nav="support"><span>♡</span>सहायता</button><button type="button" data-customer-nav="cart"><span>🛒</span>कार्ट</button></nav>
+</section>
+<section id="workspace" class="hide"></section>
+<div class="section row"><span class="muted">RiyGo · स्थानीय दुकानें · COD उपलब्धता लाइव दुकान/ऑर्डर सेवा पर निर्भर</span></div>
+</main>
+<footer class="footer"><div class="wrap"><b>RiyGo</b> — स्थानीय दुकानों से भी अब घर बैठे खरीदारी!<br><a href="portals/careers/">RiyGo में नौकरी करें · Careers</a><br>© 2026 RiyGo. वास्तविक सेवा शुरू होने से पहले backend, सुरक्षा और payment/delivery integrations की जाँच आवश्यक है।</div></footer>
+<aside class="drawer" id="drawer"><button class="btn close" id="closeCart">बंद करें ✕</button><h2>आपका कार्ट</h2><div id="cartItems"></div><h3 id="cartTotal">कुल: ₹0</h3><div class="field" style="margin:12px 0"><label>डिलीवरी क्षेत्र</label><select id="deliveryArea" disabled><option value="">अभी कोई सक्रिय क्षेत्र नहीं है</option></select></div><div class="field" style="margin:12px 0"><label>डिलीवरी का पूरा पता</label><textarea id="deliveryAddress" rows="3" placeholder="मकान नंबर, गली, लैंडमार्क"></textarea></div><div class="notice">केवल वास्तविक, मंजूर दुकान के प्रोडक्ट और लॉगिन के साथ COD ऑर्डर बन सकता है।</div><button class="btn primary" style="width:100%" id="checkout">COD ऑर्डर बनाएँ</button></aside>
+<div id="toast" class="toast" role="status"></div><script src="password-check.js?v=20261223-33"></script><script>
+window.RIYGO_SUPABASE_URL="https://ncfrevltmgeovizkmopn.supabase.co";
+window.RIYGO_SUPABASE_KEY="sb_publishable_fVQV_ZMya5u1f33-JSu7Rw_AftNraj-";
+(function(){
+  const status=()=>document.getElementById('authStatus');
+  function loadApp(){
+    const app=document.createElement('script');
+    app.src='app.js?v=20261224-20';
+    app.onload=()=>setTimeout(()=>{const el=status();if(el&&el.textContent.trim()==='अकाउंट सेवा तैयार हो रही है…')el.textContent='ऐप स्क्रिप्ट खुली, लेकिन शुरू नहीं हुई। पेज फिर खोलें।';},4000);
+    app.onerror=()=>{const el=status();if(el)el.textContent='ऐप की फाइल लोड नहीं हुई। इंटरनेट/वेबसाइट फिर खोलें।';};
+    document.body.appendChild(app);
+  }
+  function loadFallback(){const fallback=document.createElement('script');fallback.src='https://unpkg.com/@supabase/supabase-js@2';fallback.onload=loadApp;fallback.onerror=loadApp;document.head.appendChild(fallback);}
+  const primary=document.createElement('script');primary.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';primary.onload=loadApp;primary.onerror=loadFallback;document.head.appendChild(primary);
+})();
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=20261224-03").catch(() => {})); }
+</script></body></html>
