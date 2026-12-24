@@ -209,3 +209,9 @@ const financeRoleMigration = fs.readFileSync('supabase/migrations/20261223230536
 assert.match(financeRoleMigration, /'accounts','finance','admin','super_admin'/, 'Finance access helper must include the Finance role alias');
 assert.match(financeRoleMigration, /private\.can_manage_finance\(\)/, 'Finance role must read orders and shop orders through scoped policies');
 console.log('RiyGo release smoke checks passed: 9 role apps plus Careers recruitment, HR review, employee document privacy, role gates, checkout guards, OTP, auth UI, and no service-role secret.');
+
+const cartBlock = app.slice(app.indexOf('function cartOpen(){'), app.indexOf('async function checkout(){'));
+assert.match(cartBlock, /x\.qty>=Number\(x\.stock\)/, 'Cart increment must stop at available stock');
+assert.match(cartBlock, /उपलब्ध स्टॉक से अधिक मात्रा नहीं जोड़ सकते/, 'Customer must be told when cart quantity reaches stock');
+assert.match(cartBlock, /stock:p\.stock/, 'Cart items must retain the latest known stock count');
+assert.match(app.slice(app.indexOf('async function checkout(){'), app.indexOf('const cats=')), /current\.stock<x\.qty/, 'Checkout must recheck stock before sending an order');
