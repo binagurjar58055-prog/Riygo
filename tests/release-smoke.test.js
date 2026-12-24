@@ -188,10 +188,14 @@ assert.match(app, /1 किलो/, 'Shopkeepers must be able to list kilogram p
 assert.match(app, /1 लीटर/, 'Shopkeepers must be able to list litre products');
 assert.match(customerOrdersPanel, /activeUserId!==userId\|\|!document\.body\.classList\.contains\('is-authenticated'\)/, 'Customer order details must not render after an account switch');
 assert.match(customerOrdersPanel, /!host\.isConnected/, 'Customer order requests must not render into a removed panel');
+assert.match(customerOrdersPanel, /orderStages=\[\['placed','ऑर्डर मिला'\]/, 'Customer orders must show a clear order progress timeline');
+assert.match(customerOrdersPanel, /data-order-refresh/, 'Customer must be able to refresh the latest order status');
+assert.match(customerOrdersPanel, /लाइव GPS ट्रैकिंग अभी उपलब्ध नहीं/, 'Order tracking must not claim unavailable live GPS');
+assert.match(fs.readFileSync('styles.css', 'utf8'), /\.order-progress/, 'Customer order timeline styling missing');
 const serviceWorker = fs.readFileSync('sw.js', 'utf8');
-assert.match(serviceWorker, /riygo-live-v32/, 'Service worker must invalidate the previous offline cache');
-assert.match(serviceWorker, /styles\.css\?v=20261224-04/, 'Offline cache must include the current stylesheet');
-assert.match(serviceWorker, /app\.js\?v=20261224-16/, 'Offline cache must include the current application script');
+assert.match(serviceWorker, /riygo-live-v33/, 'Service worker must invalidate the previous offline cache');
+assert.match(serviceWorker, /styles\.css\?v=20261224-05/, 'Offline cache must include the current stylesheet');
+assert.match(serviceWorker, /app\.js\?v=20261224-17/, 'Offline cache must include the current application script');
 assert.match(serviceWorker, /portals\/careers\//, 'Offline cache must include the Careers portal entry');
 assert.match(serviceWorker, /portals\/support\//, 'Offline cache must include the Support portal entry');
 assert.match(html, /name="latitude"/, 'Shop applications must capture optional pickup latitude');
