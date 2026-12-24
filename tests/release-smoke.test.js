@@ -198,7 +198,7 @@ const serviceWorker = fs.readFileSync('sw.js', 'utf8');
 assert.match(serviceWorker, /riygo-live-v38/, 'Service worker must invalidate the previous offline cache');
 assert.match(html, /sw\.js\?v=20261224-04/, 'Portal shell must register the refreshed service worker');
 assert.match(serviceWorker, /styles\.css\?v=20261224-05/, 'Offline cache must include the current stylesheet');
-assert.match(serviceWorker, /app\.js\?v=20261224-20/, 'Offline cache must include the current application script');
+assert.match(serviceWorker, /app\.js\?v=20261224-21/, 'Offline cache must include the current application script');
 assert.match(serviceWorker, /portals\/careers\//, 'Offline cache must include the Careers portal entry');
 assert.match(serviceWorker, /portals\/support\//, 'Offline cache must include the Support portal entry');
 assert.match(html, /name="latitude"/, 'Shop applications must capture optional pickup latitude');
@@ -225,14 +225,14 @@ assert.match(app, /productSearchStatus/, 'Search results must announce the visib
 assert.match(html, /id="productSearchStatus"[^>]*aria-live="polite"/, 'Search result updates must be announced accessibly');
 assert.match(html, /कैटेगरी या दुकान खोजें/, 'Search hint must describe all supported search fields');
 assert.match(serviceWorker, /riygo-live-v38/, 'Service worker must refresh after customer search changes');
-assert.match(serviceWorker, /app\.js\?v=20261224-20/, 'Offline cache must include the latest app script');
+assert.match(serviceWorker, /app\.js\?v=20261224-21/, 'Offline cache must include the latest app script');
 
 assert.match(app, /cat-count/, 'Customer category tiles must show live product counts');
 assert.match(app, /aria-label=.*सामान/, 'Category counts must be accessible to screen readers');
 assert.match(app, /selected\+' कैटेगरी में '\+filtered\.length\+' सामान उपलब्ध हैं।/, 'Category selection must announce its matching product count');
-assert.match(html, /app\.js\?v=20261224-20/, 'HTML must load the current category-count app script');
+assert.match(html, /app\.js\?v=20261224-21/, 'HTML must load the current category-count app script');
 assert.match(serviceWorker, /riygo-live-v38/, 'Service worker must refresh after category-count UI changes');
-assert.match(serviceWorker, /app\.js\?v=20261224-20/, 'Offline cache must include the category-count app script');
+assert.match(serviceWorker, /app\.js\?v=20261224-21/, 'Offline cache must include the category-count app script');
 
 assert.match(app, /company_public_profile/, 'Super Admin company profile must read and update the public disclosure record');
 assert.match(app, /role!=='super_admin'/, 'Only Super Admin should see company profile editing');
