@@ -193,7 +193,7 @@ assert.match(customerOrdersPanel, /data-order-refresh/, 'Customer must be able t
 assert.match(customerOrdersPanel, /लाइव GPS ट्रैकिंग अभी उपलब्ध नहीं/, 'Order tracking must not claim unavailable live GPS');
 assert.match(fs.readFileSync('styles.css', 'utf8'), /\.order-progress/, 'Customer order timeline styling missing');
 const serviceWorker = fs.readFileSync('sw.js', 'utf8');
-assert.match(serviceWorker, /riygo-live-v33/, 'Service worker must invalidate the previous offline cache');
+assert.match(serviceWorker, /riygo-live-v34/, 'Service worker must invalidate the previous offline cache');
 assert.match(serviceWorker, /styles\.css\?v=20261224-05/, 'Offline cache must include the current stylesheet');
 assert.match(serviceWorker, /app\.js\?v=20261224-17/, 'Offline cache must include the current application script');
 assert.match(serviceWorker, /portals\/careers\//, 'Offline cache must include the Careers portal entry');
