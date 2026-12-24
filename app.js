@@ -48,7 +48,7 @@ function setupAdminNavigation(){
  const logout=$('authLogout');if(logout){logout.hidden=false;logout.classList.add('admin-logout-source');$('adminLogoutButton').onclick=()=>logout.click();}
  let active='overview';
  const apply=()=>{
-  const map={adminIntro:'overview',companyOverview:'overview',liveShopAdmin:'shops',adminProductReview:'products',adminOps:'delivery',adminKyc:'kyc',liveUserAdmin:'accounts',adminZones:'zones',adminManagers:'managers',adminNotifications:'notifications'};
+  const map={adminIntro:'overview',companyOverview:'overview',liveShopAdmin:'shops',adminSellerCompliance:'shops',adminProductReview:'products',adminOps:'delivery',adminKyc:'kyc',liveUserAdmin:'accounts',adminZones:'zones',adminManagers:'managers',adminNotifications:'notifications'};
   [...host.children].forEach(el=>{
    if(el.id==='adminNav')return;
    const group=map[el.id]||'overview';
