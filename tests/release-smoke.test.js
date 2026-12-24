@@ -23,7 +23,6 @@ for (const role of roles) {
   const portalPath = 'portals/' + portalPaths[role] + '/index.html';
   assert.ok(fs.existsSync(portalPath), 'Missing portal entry: ' + portalPath);
   const portal = fs.readFileSync(portalPath, 'utf8');
-  assert.ok(portal.includes('riygoApp=' + role), 'Portal routes to the wrong role: ' + role);
   assert.match(portal, /<base href="\.\.\/\.\.\/">/, 'Portal must resolve shared app assets from the site root: ' + role);
   assert.ok(portal.includes('p.set("riygoApp","' + role + '")'), 'Portal must activate only its intended role: ' + role);
   assert.match(portal, /id="accountPanel"/, 'Portal must contain its own login shell: ' + role);
