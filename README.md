@@ -41,6 +41,11 @@ RiyGo is a Jaipur-first local-shop quick-commerce web app/PWA. The current deplo
 ## Deploy
 GitHub Actions deploys the site to GitHub Pages on pushes to main. Check the latest Actions run before assuming a deployment is live.
 
+## Company setup and launch plan
+
+- Full company structure, Jaipur pilot operations, legal/tax/FSSAI/consumer/privacy compliance and go-live checklist: [docs/RIYGO_COMPANY_SETUP_MASTER.md](docs/RIYGO_COMPANY_SETUP_MASTER.md).
+- Current technical and production-readiness status: [docs/PRODUCTION_SETUP.md](docs/PRODUCTION_SETUP.md).
+
 ## Project files
 - index.html, styles.css, app.js: web/PWA client.
 - supabase/schema.sql: original bootstrap snapshot; do not rerun against the live database.
