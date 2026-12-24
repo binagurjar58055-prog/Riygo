@@ -195,7 +195,7 @@ assert.match(fs.readFileSync('styles.css', 'utf8'), /\.order-progress/, 'Custome
 const serviceWorker = fs.readFileSync('sw.js', 'utf8');
 assert.match(serviceWorker, /riygo-live-v34/, 'Service worker must invalidate the previous offline cache');
 assert.match(serviceWorker, /styles\.css\?v=20261224-05/, 'Offline cache must include the current stylesheet');
-assert.match(serviceWorker, /app\.js\?v=20261224-17/, 'Offline cache must include the current application script');
+assert.match(serviceWorker, /app\.js\?v=20261224-18/, 'Offline cache must include the current application script');
 assert.match(serviceWorker, /portals\/careers\//, 'Offline cache must include the Careers portal entry');
 assert.match(serviceWorker, /portals\/support\//, 'Offline cache must include the Support portal entry');
 assert.match(html, /name="latitude"/, 'Shop applications must capture optional pickup latitude');
