@@ -215,3 +215,11 @@ assert.match(cartBlock, /x\.qty>=Number\(x\.stock\)/, 'Cart increment must stop 
 assert.match(cartBlock, /उपलब्ध स्टॉक से अधिक मात्रा नहीं जोड़ सकते/, 'Customer must be told when cart quantity reaches stock');
 assert.match(cartBlock, /stock:p\.stock/, 'Cart items must retain the latest known stock count');
 assert.match(app.slice(app.indexOf('async function checkout(){'), app.indexOf('const cats=')), /current\.stock<x\.qty/, 'Checkout must recheck stock before sending an order');
+
+assert.match(app, /function searchCustomerProducts\(query\)/, 'Customer search must have a dedicated product search function');
+assert.match(app, /p\.name,p\.category,p\.unit,db\.shops\.find/, 'Search must include product, category, unit, and shop names');
+assert.match(app, /productSearchStatus/, 'Search results must announce the visible result count or empty state');
+assert.match(html, /id="productSearchStatus" aria-live="polite"/, 'Search result updates must be announced accessibly');
+assert.match(html, /कैटेगरी या दुकान खोजें/, 'Search hint must describe all supported search fields');
+assert.match(serviceWorker, /riygo-live-v35/, 'Service worker must refresh after customer search changes');
+assert.match(serviceWorker, /app\.js\?v=20261224-19/, 'Offline cache must include the latest app script');
