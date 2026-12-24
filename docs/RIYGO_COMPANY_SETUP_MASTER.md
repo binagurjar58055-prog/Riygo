@@ -46,7 +46,11 @@ Do not choose or file a legal entity using guessed founder details. Broad compar
 | Private Limited Company | Marketplace intended to scale, add shareholders or seek institutional investment | Separate legal entity and familiar shareholding structure, with more governance and annual compliance. |
 | One Person Company | Single founder wanting a company form | Separate company form for one member, subject to OPC rules and conversion requirements. |
 
-A CA/CS should compare founder count, ownership, liability, expected investment and annual compliance before the owner chooses.\n\nFirst decide:
+A CA/CS should compare founder count, ownership, liability, expected investment and annual compliance before the owner chooses.
+
+**Current founder direction (24 Dec 2026):** The founder has confirmed that she will own RiyGo alone and there is no business partner at present. Therefore, use **One Person Company (OPC)** as the primary incorporation route to evaluate with a CA/CS, rather than assuming a multi-founder Private Limited Company. This is a working recommendation, not a filed or irrevocable election. An OPC still requires a separate eligible nominee who gives prior written consent to become the member only if the sole member dies or becomes incapable; that nominee is not automatically a co-owner or day-to-day partner. If the founder does not want/cannot appoint an eligible nominee, or expects outside equity soon, obtain a CA/CS comparison of proprietorship and Private Limited before filing. MCA's current OPC guidance and nominee-consent rules must be followed; do not submit an OPC application without the nominee's informed consent.
+
+For the OPC route, prepare the proposed name check and SPICe+ Part A/Part B with e-MOA/e-AOA, nominee consent, founder/director KYC, registered-office proof/NOC, DSC and linked filings. MCA describes SPICe+ as the incorporation route and requires nominee consent for an OPC. No name reservation, incorporation, PAN/TAN allotment or government filing has yet been submitted for RiyGo.\n\nFirst decide:
 - Entity type: Private Limited Company, LLP, OPC or proprietorship, after reviewing ownership, liability, investment plans and compliance cost.
 - Exact legal name and brand/trademark clearance for “RiyGo”.
 - Founders, directors/partners, shareholding/contribution, authorised capital and registered office.
