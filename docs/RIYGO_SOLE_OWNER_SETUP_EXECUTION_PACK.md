@@ -90,6 +90,20 @@ Before accepting real customer orders:
 
 Draft policy pack: [RIYGO_LEGAL_POLICY_DRAFTS.md](legal/RIYGO_LEGAL_POLICY_DRAFTS.md)
 
+## 2A. Jaipur / Rajasthan official registration route (checked 24 Dec 2026)
+
+Use only the official portals below. Create accounts with the proprietor's own email/mobile and complete identity verification privately. This pack does not store PAN, Aadhaar, OTP, bank details or document scans.
+
+1. **Sanstha Aadhaar (SAN / Rajasthan Business Register):** https://san.rajasthan.gov.in/Registration.aspx — Rajasthan's official portal offers registration for private firms operating in Rajasthan. Confirm whether RiyGo's actual proprietorship and premises need SAN and retain the issued number/certificate if applicable.
+2. **RAJ NIVESH single-window:** https://rajnivesh.rajasthan.gov.in/ — register the individual SSOID and use the portal to identify departmental clearances for the actual activity/premises. The portal says it does not charge a platform fee; individual departments may charge statutory fees.
+3. **Rajasthan Shops & Commercial Establishments:** https://labour.rajasthan.gov.in/ — official procedure uses the Labour Department LDMS portal; application and prescribed fee depend on actual establishment/staff facts.
+4. **GST:** https://www.gst.gov.in/ — CBIC's sectoral FAQ says e-commerce operators are liable for registration under Section 24(x); because RiyGo operates a marketplace, do not accept commercial marketplace orders until a GST practitioner has confirmed the correct operator registration, TCS, seller enrolment and invoice configuration. Official FAQ: https://cbic-gst.gov.in/sectoral-faq.html
+5. **FSSAI / FoSCoS:** https://foscos.fssai.gov.in/ — FoSCoS currently lists the E-Commerce kind of business as requiring a Central Licence with no turnover threshold (listed fee ₹7,500). FSSAI's 18 March 2026 order also states that e-commerce entities listing food businesses/products and facilitating orders/transactions require an FSSAI licence. Confirm the correct applicant premises/activity and current fee in FoSCoS before filing. Do not list or sell food until RiyGo's required licence and each seller's valid licence/registration are verified.
+6. **Udyam/MSME (optional):** https://udyamregistration.gov.in/ — free, paperless, self-declaration registration. For a proprietorship, the proprietor's Aadhaar is used; GST/PAN information is required as applicable. Apply only after the business identity/activity is accurate. It does not replace GST, SAN, Shops Act or FSSAI approvals.
+7. **Trademark search/application:** https://ipindia.gov.in/ — search “RiyGo” and confusingly similar marks in relevant classes before spending on branding or filing. A search is not legal clearance; obtain a trademark professional's opinion before application.
+
+**Important fee guardrail:** do not pay any intermediary or submit a paid application until the official portal displays the fee, the CA/legal adviser confirms the correct filing, and the proprietor approves the exact amount. Never share OTP or identity credentials in ChatGPT.
+
 ## 3. RiyGo operating controls to finish before pilot
 - [ ] Approve only real, verified sellers and record evidence privately.
 - [ ] Verify product price, unit, stock, MRP, photo, batch/expiry and category.
@@ -119,7 +133,7 @@ Keep these details in official portals or with a trusted CA/bank. Do not paste i
 
 **Prepared in software/documents:** role portals, Supabase-backed role access, COD order foundation, order/delivery OTP workflow, customer refund request and Support review, recruitment/HR basics, finance/payroll draft workflows, company disclosure data editor and this sole-owner checklist.
 
-**Not completed:** proprietorship proof/registration with authorities (where applicable), GST registration/opinion, Udyam, bank current account, Rajasthan local approvals, FSSAI approvals, seller licences, trademark filing/clearance, legal contact appointments, real seller/product/staff onboarding, prepaid gateway, production Android signing and live end-to-end pilot.
+**Not completed:** SAN/RAJ NIVESH and any applicable Rajasthan premises registrations; GST operator registration/TCS setup; RiyGo's applicable FSSAI e-commerce Central Licence and seller licences; Udyam (optional); bank current account; trademark clearance/filing; seller compliance evidence and review UI; legal contact appointments; real seller/product/staff onboarding; prepaid gateway; production Android signing and live end-to-end pilot.
 
 The current project has no real shops, products, customer orders or employee roster. It is not yet authorised or ready for live commercial operations.
 
