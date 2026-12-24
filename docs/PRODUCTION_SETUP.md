@@ -23,7 +23,7 @@
 ## Company compliance data foundation
 - `company_public_profile` is a public-read, Super-Admin-write singleton table for legal identity, office addresses, customer-care/Grievance Officer details, CIN/GSTIN/FSSAI identifiers, policy URLs, ranking disclosure and annual dark-pattern audit evidence.
 - Only the RiyGo brand and current website URL are prefilled. Legal name, registered address, phone/email, grievance officer and registrations remain blank until owner-supplied details are verified.
-- Shop records now include seller legal name/contact/website, business registration status, GSTIN, Udyam and FSSAI licence/expiry fields. No seller compliance records are verified yet; the Super Admin and Shopkeeper forms still need to be connected to these fields.
+- Shop records now include seller legal name/contact/website, seller-declared business-registration type, Admin-verified compliance status, GSTIN, Udyam and FSSAI licence/expiry fields. A database trigger prevents a shop owner from setting their own compliance status to verified; Admin/Super Admin must verify evidence. No seller compliance records are verified yet; the Super Admin and Shopkeeper forms still need to be connected to these fields.
 
 ## Actual data state
 At the last operational data check, the database had one Super Admin profile, 11 reference categories, and no real shops, products, customer orders, delivery tasks, employees, attendance, payroll or finance ledger records. The project therefore has no real operating marketplace data yet. A successful code deployment does not prove the end-to-end business process.
