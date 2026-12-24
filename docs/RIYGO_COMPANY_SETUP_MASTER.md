@@ -37,7 +37,16 @@
 
 ## 3. Legal entity and registrations — decision gate
 
-Do not choose or file a legal entity using guessed founder details. First decide:
+Do not choose or file a legal entity using guessed founder details. Broad comparison (not a legal recommendation):
+
+| Structure | When it may fit | Trade-off |
+|---|---|---|
+| Sole proprietorship | One owner testing a small local business | Simple start, but owner and business are not separate legal persons and personal liability can be unlimited. |
+| LLP | Partner-owned business wanting limited liability | Separate legal entity and partner flexibility; equity fundraising is not the same as a company issuing shares. |
+| Private Limited Company | Marketplace intended to scale, add shareholders or seek institutional investment | Separate legal entity and familiar shareholding structure, with more governance and annual compliance. |
+| One Person Company | Single founder wanting a company form | Separate company form for one member, subject to OPC rules and conversion requirements. |
+
+A CA/CS should compare founder count, ownership, liability, expected investment and annual compliance before the owner chooses.\n\nFirst decide:
 - Entity type: Private Limited Company, LLP, OPC or proprietorship, after reviewing ownership, liability, investment plans and compliance cost.
 - Exact legal name and brand/trademark clearance for “RiyGo”.
 - Founders, directors/partners, shareholding/contribution, authorised capital and registered office.
