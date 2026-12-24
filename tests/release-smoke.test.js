@@ -193,7 +193,7 @@ assert.match(customerOrdersPanel, /data-order-refresh/, 'Customer must be able t
 assert.match(customerOrdersPanel, /लाइव GPS ट्रैकिंग अभी उपलब्ध नहीं/, 'Order tracking must not claim unavailable live GPS');
 assert.match(fs.readFileSync('styles.css', 'utf8'), /\.order-progress/, 'Customer order timeline styling missing');
 const serviceWorker = fs.readFileSync('sw.js', 'utf8');
-assert.match(serviceWorker, /riygo-live-v35/, 'Service worker must invalidate the previous offline cache');
+assert.match(serviceWorker, /riygo-live-v36/, 'Service worker must invalidate the previous offline cache');
 assert.match(serviceWorker, /styles\.css\?v=20261224-05/, 'Offline cache must include the current stylesheet');
 assert.match(serviceWorker, /app\.js\?v=20261224-19/, 'Offline cache must include the current application script');
 assert.match(serviceWorker, /portals\/careers\//, 'Offline cache must include the Careers portal entry');
@@ -221,7 +221,7 @@ assert.match(app, /p\.name,p\.category,p\.unit,db\.shops\.find/, 'Search must in
 assert.match(app, /productSearchStatus/, 'Search results must announce the visible result count or empty state');
 assert.match(html, /id="productSearchStatus"[^>]*aria-live="polite"/, 'Search result updates must be announced accessibly');
 assert.match(html, /कैटेगरी या दुकान खोजें/, 'Search hint must describe all supported search fields');
-assert.match(serviceWorker, /riygo-live-v35/, 'Service worker must refresh after customer search changes');
+assert.match(serviceWorker, /riygo-live-v36/, 'Service worker must refresh after customer search changes');
 assert.match(serviceWorker, /app\.js\?v=20261224-19/, 'Offline cache must include the latest app script');
 
 assert.match(app, /cat-count/, 'Customer category tiles must show live product counts');
