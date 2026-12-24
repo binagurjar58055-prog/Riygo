@@ -233,6 +233,13 @@ assert.match(app, /selected\+' कैटेगरी में '\+filtered\.leng
 assert.match(html, /app\.js\?v=20261224-23/, 'HTML must load the current category-count app script');
 assert.match(serviceWorker, /riygo-live-v40/, 'Service worker must refresh after category-count UI changes');
 assert.match(serviceWorker, /app\.js\?v=20261224-23/, 'Offline cache must include the category-count app script');
+assert.match(serviceWorker, /riygo-live-v40/, 'Service worker cache version must match the current release');
+for (const role of roles) {
+  const portal = fs.readFileSync('portals/' + portalPaths[role] + '/index.html', 'utf8');
+  assert.match(portal, /app\.js\?v=20261224-23/, 'Role portal must load the current application bundle: ' + role);
+  assert.match(portal, /sw\.js\?v=20261224-05/, 'Role portal must register the current service worker: ' + role);
+}
+
 
 assert.match(app, /company_public_profile/, 'Super Admin company profile must read and update the public disclosure record');
 assert.match(app, /role!=='super_admin'/, 'Only Super Admin should see company profile editing');
