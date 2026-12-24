@@ -23,12 +23,12 @@ RiyGo is a Jaipur-first local-shop quick-commerce web app/PWA. The current deplo
 
 ## Not yet live / launch blockers
 - Production shops and products: database currently has no real shops or products.
-- Delivery OTP generation/verification, SMS delivery, GPS/live tracking and rider navigation.
-- Online payments, payment webhooks, refunds, COD reconciliation and merchant settlements.
+- Pickup/delivery OTP generation and verification work through the authenticated in-app inbox; SMS/WhatsApp OTP delivery, customer live GPS/map tracking, background tracking and rider navigation are not connected.
+- Online payments and signed payment webhooks are not connected. Refund requests and support/finance review exist, but actual refund transfers, seller payouts and bank settlements are not connected. COD reconciliation summaries are manual and are not bank reconciliation.
 - Full HR employee self-service, welfare/insurance claims, recognition and payroll processing are still incomplete; the current HR portal has basic employee records, attendance, leave and recruitment review.
 - AI Company Manager automation and full HQ reporting are not yet operational.
 - Customer phone OTP, WhatsApp notifications and provider integrations.
-- Android apps: GitHub Actions builds nine role-specific **debug APKs** as Capacitor WebView wrappers. They are for testing only, not signed production releases; role portals still share the same web app/backend.
+- Android apps: GitHub Actions builds nine role-specific **debug APKs** as Capacitor WebView wrappers. They are for testing only, not signed production releases; role portals have separate entry URLs but still share one web application/backend.
 - Product image upload/storage is connected for merchant uploads; real product photos still need to be added by shops.
 - End-to-end test with real merchant, rider, customer and a test order.
 
