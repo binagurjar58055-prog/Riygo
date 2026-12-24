@@ -223,3 +223,10 @@ assert.match(html, /id="productSearchStatus"[^>]*aria-live="polite"/, 'Search re
 assert.match(html, /कैटेगरी या दुकान खोजें/, 'Search hint must describe all supported search fields');
 assert.match(serviceWorker, /riygo-live-v35/, 'Service worker must refresh after customer search changes');
 assert.match(serviceWorker, /app\.js\?v=20261224-19/, 'Offline cache must include the latest app script');
+
+assert.match(app, /cat-count/, 'Customer category tiles must show live product counts');
+assert.match(app, /aria-label="\+n\+", \+count\+" सामान"/, 'Category counts must be accessible to screen readers');
+assert.match(app, /selected\+' कैटेगरी में '\+filtered\.length\+' सामान उपलब्ध हैं।/, 'Category selection must announce its matching product count');
+assert.match(html, /app\.js\?v=20261224-20/, 'HTML must load the current category-count app script');
+assert.match(serviceWorker, /riygo-live-v36/, 'Service worker must refresh after category-count UI changes');
+assert.match(serviceWorker, /app\.js\?v=20261224-20/, 'Offline cache must include the category-count app script');
