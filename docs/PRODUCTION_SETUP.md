@@ -4,7 +4,7 @@
 - Public web/PWA: https://binagurjar58055-prog.github.io/Riygo/
 - Repository: https://github.com/binagurjar58055-prog/Riygo
 - Backend: Supabase project RiyGo, Mumbai region, status ACTIVE_HEALTHY.
-- GitHub Pages deployment verified successful on 24 Dec 2026, run [51554732625](https://github.com/binagurjar58055-prog/Riygo/actions/runs/51554732625), commit `9e8c1ddba58dc86789f7a8137a9092de9ace1361`.
+- GitHub Pages deployment verified successful on 24 Dec 2026; the latest release workflow is tracked in GitHub Actions. The role-portal HTML files were refreshed to load the current `app.js?v=20261224-23` and `sw.js?v=20261224-05` bundles, and release smoke tests now assert this for all nine role portals.
 - Database migrations include the company role workflows, recruitment, refund-review controls and consolidated SELECT policies.
 - Supabase security/performance/health checks last returned only the Pro-tier leaked-password-protection warning; multiple-permissive-policy warnings were removed by the 2026-12-24 policy consolidation migration.
 
@@ -30,14 +30,14 @@
 At the last operational data check, the database had one Super Admin profile, 11 reference categories, and no real shops, products, customer orders, delivery tasks, employees, attendance, payroll or finance ledger records. The project therefore has no real operating marketplace data yet. A successful code deployment does not prove the end-to-end business process.
 
 ## Current limitations / launch blockers
-1. The role portals are separate entry URLs, but still use one shared web application and backend. They are not yet fully independent websites/apps.
-2. Android Actions build completed successfully on 24 Dec 2026: all nine jobs passed in [run 51548952427](https://github.com/binagurjar58055-prog/Riygo/actions/runs/51548952427), producing Customer, Shopkeeper, Delivery, Support, Accounts, HR, Manager, Admin and Super Admin debug APK artifacts. These are Capacitor WebView debug wrappers pointing to the hosted RiyGo website, require internet, and are not signed production releases. Artifact ZIPs are downloadable from the run's Artifacts section; do not publish as production APKs.
+1. The role portals are separate entry URLs and separate Android package builds, but the web UI still shares one application shell and backend. Role access is checked against the signed-in Supabase profile and backend RLS; this is not yet nine independently developed web applications.
+2. Android Actions successfully built nine role-specific debug APKs in [run 51559636600](https://github.com/binagurjar58055-prog/Riygo/actions/runs/51559636600): Customer, Shopkeeper, Delivery, Support, Accounts, HR, Manager, Admin and Super Admin. They are Capacitor WebView wrappers pointing to the hosted RiyGo website, require internet, and are not signed production releases. Do not publish debug APKs as production APKs. A fresh build for the refreshed portal bundle is triggered by the latest source commit and must pass before distributing these artifacts.
 3. The customer storefront still needs final production UX, real seller catalogue, approved product photos and inventory.
-4. Only COD is enabled. No payment gateway, signed payment webhook, automated refund payment, seller payout or bank settlement is connected.
-5. No SMS/WhatsApp OTP, web push or paid notifications are connected. OTP is shown in the authenticated in-app inbox.
+4. Only COD is enabled. No payment gateway or signed payment webhook is connected. Refund requests and support/finance review exist, but no actual refund transfer, seller payout or bank settlement is performed.
+5. Pickup/delivery OTP generation and verification are implemented; OTP is shown in the customer's authenticated in-app inbox. SMS/WhatsApp delivery and web push are not connected.
 6. Rider location is foreground-only while the app remains open; background tracking, route navigation and customer live-map tracking are not available.
 7. Finance is a draft/manual ledger workflow; HR/payroll and Manager/HQ automation are partial. No bank payout or salary transfer is performed.
-8. No real customer → merchant → company rider → OTP delivery → support/refund → finance end-to-end trial has been completed.
+8. No real customer → merchant → company rider → OTP delivery → support/refund → finance end-to-end trial has been completed. COD reconciliation summaries exist, but they are not bank settlement or proof of cash reconciliation.
 9. The Supabase leaked-password-protection advisor remains warning-level because the feature is Pro-tier. No paid upgrade was made; local password screening is best-effort and is not a server-side replacement.
 10. No legal entity registration, GST/FSSAI approvals, seller licences, bank account, statutory appointments or public legal disclosures have been confirmed in this project.
 
