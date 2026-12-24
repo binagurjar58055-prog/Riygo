@@ -78,3 +78,7 @@ body.is-admin-shell .head .search,body.is-admin-shell #cartBtn{display:none!impo
   body.is-customer-shell .section{scroll-margin-top:82px}
   body.is-customer-shell .panel{scroll-margin-top:82px}
 }
+
+/* Customer order progress timeline */
+.order-refresh{padding:4px 0 10px}.order-card{margin:10px 0;padding:13px}.order-progress{display:flex;justify-content:space-between;gap:4px;list-style:none;padding:15px 0 10px;margin:8px 0;overflow-x:auto}.order-progress li{position:relative;display:flex;flex:1;min-width:54px;flex-direction:column;align-items:center;gap:7px;text-align:center;color:var(--muted);font-size:10px;font-weight:700}.order-progress li:not(:last-child):after{content:"";position:absolute;height:3px;background:var(--line);left:calc(50% + 8px);right:calc(-50% + 8px);top:6px}.order-progress li.done:not(:last-child):after{background:var(--g)}.order-step-dot{width:14px;height:14px;border-radius:50%;border:2px solid #cbd8ce;background:#fff;z-index:1}.order-progress li.done .order-step-dot{border-color:var(--g);background:var(--g)}.order-progress li.current{color:var(--gd)}.order-progress li.current .order-step-dot{outline:3px solid var(--mint)}.order-cancelled{margin:10px 0;padding:8px 12px;background:#fff0ef;color:#a32d25;border-radius:8px;font-weight:800}
+@media(max-width:520px){.order-progress{justify-content:flex-start}.order-progress li{flex:0 0 65px}.order-progress li:not(:last-child):after{right:-57px}}
