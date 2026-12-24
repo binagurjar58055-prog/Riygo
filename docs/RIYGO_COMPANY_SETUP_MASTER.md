@@ -39,6 +39,8 @@
 
 **Single-owner execution pack:** [RiyGo Sole-Owner Setup Execution Pack](RIYGO_SOLE_OWNER_SETUP_EXECUTION_PACK.md) — detailed filing order, GST/ECO/TCS questions, Rajasthan premises checks, FSSAI/Legal Metrology, banking, Udyam and pilot launch gates.
 
+**Jaipur pilot operating manual:** [RiyGo Jaipur Pilot Operations Manual](RIYGO_JAIPUR_PILOT_OPERATIONS_MANUAL.md) — seller approval, rider safety, COD cash controls, support/refund SOP, daily controls and go-live approval.
+
 
 Do not choose or file a legal entity using guessed founder details. Broad comparison (not a legal recommendation):
 
