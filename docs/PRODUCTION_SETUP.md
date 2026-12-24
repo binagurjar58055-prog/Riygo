@@ -4,7 +4,7 @@
 - Public web/PWA: https://binagurjar58055-prog.github.io/Riygo/
 - Repository: https://github.com/binagurjar58055-prog/Riygo
 - Backend: Supabase project RiyGo, Mumbai region, status ACTIVE_HEALTHY.
-- GitHub Pages deployment last verified successful on commit `7cf3da57401d3863416020f16c361d97b957992e`; later documentation/migration commits trigger a fresh Pages workflow, so check Actions before assuming the latest commit is published.
+- GitHub Pages deployment verified successful on 24 Dec 2026, run [51554732625](https://github.com/binagurjar58055-prog/Riygo/actions/runs/51554732625), commit `9e8c1ddba58dc86789f7a8137a9092de9ace1361`.
 - Database migrations include the company role workflows, recruitment, refund-review controls and consolidated SELECT policies.
 - Supabase security/performance/health checks last returned only the Pro-tier leaked-password-protection warning; multiple-permissive-policy warnings were removed by the 2026-12-24 policy consolidation migration.
 
@@ -30,7 +30,7 @@ At the last operational data check, the database had one Super Admin profile, 11
 
 ## Current limitations / launch blockers
 1. The role portals are separate entry URLs, but still use one shared web application and backend. They are not yet fully independent websites/apps.
-2. Android Actions builds nine Capacitor WebView **debug** APKs. They point to the hosted RiyGo website, require internet, and are not signed production releases. Verify the latest workflow and artifacts before distribution.
+2. Android Actions build completed successfully on 24 Dec 2026: all nine jobs passed in [run 51548952427](https://github.com/binagurjar58055-prog/Riygo/actions/runs/51548952427), producing Customer, Shopkeeper, Delivery, Support, Accounts, HR, Manager, Admin and Super Admin debug APK artifacts. These are Capacitor WebView debug wrappers pointing to the hosted RiyGo website, require internet, and are not signed production releases. Artifact ZIPs are downloadable from the run's Artifacts section; do not publish as production APKs.
 3. The customer storefront still needs final production UX, real seller catalogue, approved product photos and inventory.
 4. Only COD is enabled. No payment gateway, signed payment webhook, automated refund payment, seller payout or bank settlement is connected.
 5. No SMS/WhatsApp OTP, web push or paid notifications are connected. OTP is shown in the authenticated in-app inbox.
