@@ -54,6 +54,14 @@ assert.match(app, /superadmin:\['super_admin'\]/, 'Super Admin app must require 
 assert.match(app, /if\(role==='area_manager'\|\|role==='city_manager'\)\{host\.innerHTML=[\s\S]*?return\}const results=/, 'Area/City managers must not receive unfiltered company-wide counts or service zones');
 assert.match(app, /if\(!appRoleAllowed\(profile\.role\|\|'customer'\)\)/, 'Profile-role authorization check missing');
 assert.match(app, /renderRole\(\);loadMyNotifications\(\);if\(authRole!=='customer'\)loadMyWorkforcePanel\(\)/, 'Every signed-in role must receive its own inbox, and staff roles must receive employee self-service');
+assert.match(app, /function setupStaffNavigation\(role\)/, 'Role-specific staff navigation missing');
+assert.match(app, /else setupStaffNavigation\(r\)/, 'Non-admin staff portals must initialize their own menu');
+assert.match(app, /merchant:\[\['overview'/, 'Shopkeeper menu must include store overview');
+assert.match(app, /rider:\[\['tasks'/, 'Delivery menu must include assigned tasks');
+assert.match(app, /support:\[\['tickets'/, 'Support menu must include tickets');
+assert.match(app, /accounts:\[\['ledger'/, 'Accounts menu must include finance ledger');
+assert.match(app, /hr:\[\['overview'/, 'HR menu must include workforce dashboard');
+assert.match(app, /area_manager:\[\['operations'/, 'Manager menu must include area operations');
 const authStart = app.indexOf('async function showAuth(user){');
 const roleCheckStart = app.indexOf("const {data:profile,error:profileError}=await sb.from('profiles')", authStart);
 const dashboardUnlock = app.indexOf("if(main)main.classList.remove('auth-locked')", authStart);

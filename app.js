@@ -61,6 +61,38 @@ function setupAdminNavigation(){
  const observer=new MutationObserver(apply);observer.observe(host,{childList:true});
  apply();
 }
+function setupStaffNavigation(role){
+ const host=$('workspace');if(!host||host.querySelector('#staffNav'))return;
+ const configs={
+  merchant:[['overview','मेरी दुकान',['merchantLive']],['products','प्रोडक्ट प्रबंधन',['productForm']]],
+  rider:[['tasks','डिलीवरी टास्क',['riderLive']],['availability','उपलब्धता',['riderAvailability']],['attendance','उपस्थिति / छुट्टी',['myWorkforce']],['inbox','सूचनाएँ',['myNotifications']]],
+  support:[['tickets','सपोर्ट टिकट',['supportLive']],['attendance','उपस्थिति / छुट्टी',['myWorkforce']],['inbox','सूचनाएँ',['myNotifications']]],
+  accounts:[['ledger','लेजर और Finance',['financeIntro','financeLive','financeEntryForm']],['payroll','Payroll',['payrollItemsPanel','payrollRunForm']],['attendance','उपस्थिति / छुट्टी',['myWorkforce']],['inbox','सूचनाएँ',['myNotifications']]],
+  finance:[['ledger','लेजर और Finance',['financeIntro','financeLive','financeEntryForm']],['payroll','Payroll',['payrollItemsPanel','payrollRunForm']],['attendance','उपस्थिति / छुट्टी',['myWorkforce']],['inbox','सूचनाएँ',['myNotifications']]],
+  hr:[['overview','HR डैशबोर्ड',['hrLive']],['recruitment','भर्ती',['hrApplications','adminEmployeeActivation','hrEmployeeForm']],['attendance','उपस्थिति / छुट्टी',['hrAttendanceForm','hrLeaveForm','myWorkforce']],['payroll','Payroll',['payrollItemsPanel']],['inbox','सूचनाएँ',['myNotifications']]],
+  area_manager:[['operations','क्षेत्र संचालन',['managerLive']],['attendance','उपस्थिति / छुट्टी',['myWorkforce']],['inbox','सूचनाएँ',['myNotifications']]],
+  city_manager:[['operations','शहर संचालन',['managerLive']],['attendance','उपस्थिति / छुट्टी',['myWorkforce']],['inbox','सूचनाएँ',['myNotifications']]],
+  hq:[['operations','कंपनी संचालन',['managerLive']],['attendance','उपस्थिति / छुट्टी',['myWorkforce']],['inbox','सूचनाएँ',['myNotifications']]],
+  ai:[['operations','Smart Sahayak',['managerLive']],['attendance','उपस्थिति / छुट्टी',['myWorkforce']],['inbox','सूचनाएँ',['myNotifications']]]
+ };
+ const groups=configs[role];if(!groups)return;
+ const nav=document.createElement('section');nav.id='staffNav';nav.className='panel admin-nav';
+ nav.innerHTML='<div class="admin-nav-head"><div><h2>आपका विभाग मेन्यू</h2><p class="muted">सुविधाएँ संबंधित मेन्यू में खोलें।</p></div><span class="admin-role-tag">'+esc(role)+'</span></div><div class="admin-nav-tabs">'+groups.map(([id,label])=>'<button type="button" class="admin-nav-tab" data-staff-tab="'+id+'">'+label+'</button>').join('')+'</div>';
+ host.prepend(nav);
+ let active=groups[0][0];
+ const contains=(el,id)=>el.id===id||!!el.querySelector('#'+id);
+ const apply=()=>{
+  [...host.children].forEach(el=>{
+   if(el===nav)return;
+   const group=groups.find(([id,label,targets])=>targets.some(target=>contains(el,target)))?.[0]||groups[0][0];
+   el.dataset.staffMenuGroup=group;el.hidden=group!==active;
+  });
+  nav.querySelectorAll('[data-staff-tab]').forEach(b=>{b.classList.toggle('active',b.dataset.staffTab===active);b.setAttribute('aria-pressed',String(b.dataset.staffTab===active))});
+ };
+ nav.querySelectorAll('[data-staff-tab]').forEach(b=>b.onclick=()=>{active=b.dataset.staffTab;apply()});
+ new MutationObserver(apply).observe(host,{childList:true});
+ apply();
+}
 async function loadShopApplication(){
  const host=$('shopApplicationLive');if(!host||!sb)return;
  const {data:{user}}=await sb.auth.getUser();if(!user)return;
@@ -81,7 +113,7 @@ if(r==='accounts'||r==='finance'){html='<div class="panel"><h2>Accounts & Financ
 if(r==='hr'){html='<div class="panel"><h2>HR & Workforce</h2><p class="muted">कर्मचारी, उपस्थिति, छुट्टी और payroll रिकॉर्ड। नया डेटा आने तक सभी गिनती 0 रहेगी।</p><div id="hrLive" class="empty">HR रिकॉर्ड लोड हो रहे हैं…</div></div>'}
 if(r==='hq'||r==='ai'||r==='area_manager'||r==='city_manager'){const heading=r==='hq'?'Company HQ':r==='area_manager'?'Area Manager Dashboard':r==='city_manager'?'City Manager Dashboard':'AI Operations Assistant';html='<div class="panel"><h2>'+heading+'</h2><p class="muted">सभी आँकड़े लाइव डेटाबेस से आएँगे और शुरुआत 0 से होगी।</p><div id="managerLive" class="empty">लाइव संचालन आँकड़े लोड हो रहे हैं…</div>'+(r==='ai'?'<p class="notice">AI की मुफ्त सुविधा अभी नियम-आधारित Smart Sahayak है; यह generative AI नहीं है और खुद से वित्तीय/कंपनी निर्णय नहीं लेता।</p>':'')+'</div>'}
 $('workspace').innerHTML=html;
-if(r==='admin'||r==='super_admin')setupAdminNavigation();
+if(r==='admin'||r==='super_admin')setupAdminNavigation();else setupStaffNavigation(r);
 if(r==='admin'||r==='super_admin'){loadAdminApprovedApplications();loadCompanyOverview(r);loadAdminShops();loadAdminSellerCompliance();loadAdminProducts();loadAdminOperations();loadAdminKyc();loadAdminServiceZones();loadAdminManagerAssignments();loadAdminNotifications();}if(r==='store_staff'&&sb)loadStaffOrders();if(r==='merchant'&&sb)loadMerchantDashboard();if(r==='rider'&&sb)loadRiderDashboard();if(r==='support'&&sb)loadSupportDashboard();if((r==='accounts'||r==='finance')&&sb){loadFinanceDashboard();loadPayrollItemsPanel();}if(r==='hr'&&sb){loadHRDashboard();loadHRApplications();}if(['hq','ai','area_manager','city_manager'].includes(r)&&sb)loadManagerDashboard(r);
 if($('productForm'))$('productForm').onsubmit=async e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));if(!sb)return toast('Backend उपलब्ध नहीं है');const {data:{user}}=await sb.auth.getUser();if(!user)return toast('प्रोडक्ट जोड़ने के लिए दुकानदार अकाउंट से लॉगिन करें');const {data:owned,error:shopError}=await sb.from('shops').select('id').eq('owner_id',user.id).limit(1);if(shopError||!owned?.length)return toast('आपकी दुकान अभी अकाउंट से जुड़ी नहीं है या आवेदन pending है');const {data:cat}=await sb.from('categories').select('id').eq('name',d.category).maybeSingle();let image_url=null;const file=d.image;if(file&&file.size){if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>5242880)return toast('फोटो JPG/PNG/WebP और 5 MB से कम होनी चाहिए');const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';const path=owned[0].id+'/'+crypto.randomUUID()+'.'+ext;const {error:uploadError}=await sb.storage.from('product-images').upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type});if(uploadError)return toast('फोटो अपलोड नहीं हुई: '+uploadError.message);image_url=sb.storage.from('product-images').getPublicUrl(path).data.publicUrl}const {error}=await sb.from('products').insert({shop_id:owned[0].id,category_id:cat?.id||null,name:d.name,price_paise:Math.round(Number(d.price)*100),stock_qty:Number(d.stock),unit_label:d.unit,quantity_value:1,image_url,active:false});if(error)return toast('सेव नहीं हुआ: '+error.message);toast('प्रोडक्ट सेव हुआ। Admin की मंजूरी के बाद ग्राहक इसे देख पाएँगे।');e.target.reset();loadMerchantDashboard()};
 
