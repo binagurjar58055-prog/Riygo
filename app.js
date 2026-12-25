@@ -65,11 +65,11 @@ function setupStaffNavigation(role){
  const host=$('workspace');if(!host||host.querySelector('#staffNav'))return;
  const configs={
   merchant:[['overview','मेरी दुकान',['merchantLive']],['products','प्रोडक्ट प्रबंधन',['productForm']]],
-  rider:[['tasks','डिलीवरी टास्क',['riderLive']],['availability','उपलब्धता',['riderAvailability']],['attendance','उपस्थिति / छुट्टी',['myWorkforce']],['inbox','सूचनाएँ',['myNotifications']]],
+  rider:[['tasks','डिलीवरी टास्क और उपलब्धता',['riderLive','riderAvailability']],['attendance','उपस्थिति / छुट्टी',['myWorkforce']],['inbox','सूचनाएँ',['myNotifications']]],
   support:[['tickets','सपोर्ट टिकट',['supportLive']],['attendance','उपस्थिति / छुट्टी',['myWorkforce']],['inbox','सूचनाएँ',['myNotifications']]],
   accounts:[['ledger','लेजर और Finance',['financeIntro','financeLive','financeEntryForm']],['payroll','Payroll',['payrollItemsPanel','payrollRunForm']],['attendance','उपस्थिति / छुट्टी',['myWorkforce']],['inbox','सूचनाएँ',['myNotifications']]],
   finance:[['ledger','लेजर और Finance',['financeIntro','financeLive','financeEntryForm']],['payroll','Payroll',['payrollItemsPanel','payrollRunForm']],['attendance','उपस्थिति / छुट्टी',['myWorkforce']],['inbox','सूचनाएँ',['myNotifications']]],
-  hr:[['overview','HR डैशबोर्ड',['hrLive']],['recruitment','भर्ती',['hrApplications','adminEmployeeActivation','hrEmployeeForm']],['attendance','उपस्थिति / छुट्टी',['hrAttendanceForm','hrLeaveForm','myWorkforce']],['payroll','Payroll',['payrollItemsPanel']],['inbox','सूचनाएँ',['myNotifications']]],
+  hr:[['overview','HR और कर्मचारी कार्य',['hrLive']],['recruitment','भर्ती',['hrApplications','adminEmployeeActivation']],['payroll','Payroll',['payrollItemsPanel']],['attendance','मेरी उपस्थिति / छुट्टी',['myWorkforce']],['inbox','सूचनाएँ',['myNotifications']]],
   area_manager:[['operations','क्षेत्र संचालन',['managerLive']],['attendance','उपस्थिति / छुट्टी',['myWorkforce']],['inbox','सूचनाएँ',['myNotifications']]],
   city_manager:[['operations','शहर संचालन',['managerLive']],['attendance','उपस्थिति / छुट्टी',['myWorkforce']],['inbox','सूचनाएँ',['myNotifications']]],
   hq:[['operations','कंपनी संचालन',['managerLive']],['attendance','उपस्थिति / छुट्टी',['myWorkforce']],['inbox','सूचनाएँ',['myNotifications']]],
@@ -82,6 +82,7 @@ function setupStaffNavigation(role){
  let active=groups[0][0];
  const contains=(el,id)=>el.id===id||!!el.querySelector('#'+id);
  const apply=()=>{
+  if(host.firstElementChild!==nav)host.prepend(nav);
   [...host.children].forEach(el=>{
    if(el===nav)return;
    const group=groups.find(([id,label,targets])=>targets.some(target=>contains(el,target)))?.[0]||groups[0][0];
