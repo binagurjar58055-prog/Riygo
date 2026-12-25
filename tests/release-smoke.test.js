@@ -32,6 +32,8 @@ for (const role of roles) {
   assert.ok(app.includes(role + ':'), 'Role access mapping missing ' + role);
 }
 
+assert.match(app, /get\('riygoApp'\)\|\|'customer'/, 'Main RiyGo website must default to the Customer app and reject staff roles');
+
 // The app marker is only a routing hint; the authenticated profile role is the authority.
 assert.match(app, /function appRoleAllowed\(role\)/, 'Authenticated role gate missing');
 assert.match(app, /const portalStaffLogin=!!requestedAppRole&&requestedAppRole!=='customer'/, 'Staff portals must require an existing authorized staff login');
