@@ -36,3 +36,11 @@ RiyGo के Android workflow में नौ अलग application IDs के 
 - Android release signing, privacy policy, store listing और production security review पूरा करना।
 
 किसी paid सेवा, upgrade या खर्च को उपयोगकर्ता की स्पष्ट मंजूरी के बिना चालू नहीं किया जाएगा।
+
+
+## Latest verified build — 26 Dec 2026
+- Pages deployment: [run 51853809367](https://github.com/binagurjar58055-prog/Riygo/actions/runs/51853809367) — successful.
+- Nine role APK jobs: [run 51853809385](https://github.com/binagurjar58055-prog/Riygo/actions/runs/51853809385) — all successful.
+- These are debug APKs packaged as temporary Actions artifacts, not signed Play Store releases. Artifact downloads expire 24–25 Jan 2027.
+- The role-specific portal URLs are separate entry points, but all still use the shared RiyGo web application shell and backend. They are not nine independently developed websites.
+- Do not treat build success as proof of real-world readiness. No live shops, products, service zones, orders, riders or employee records were present in the verified database on 26 Dec 2026.
