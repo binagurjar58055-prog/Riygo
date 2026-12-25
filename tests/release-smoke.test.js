@@ -99,7 +99,10 @@ const recruitmentMigration = fs.readFileSync('supabase/migrations/20261223222847
 const recruitmentHardening = fs.readFileSync('supabase/migrations/20261223223021_employee_recruitment_privilege_hardening.sql', 'utf8');
 assert.ok(fs.existsSync('portals/careers/index.html'), 'Separate Careers portal entry missing');
 assert.match(html, /portals\/careers\//, 'Customer site must expose public Careers entry');
-assert.match(fs.readFileSync('portals/careers/index.html', 'utf8'), /riygoApp=careers/, 'Careers portal route missing');
+assert.match(fs.readFileSync('portals/careers/index.html', 'utf8'), /p\.set\("riygoApp","careers"\)/, 'Careers portal route missing');
+assert.match(app, /if\(!shopkeeperApplicantPortal&&\$\('kycArea'\)\)\$\('kycArea'\)\.remove\(\)/, 'Customer and non-Shopkeeper portals must not show KYC');
+assert.match(app, /shopkeeperApplicantPortal&&authRole==='customer'\)loadKycRecord\(\)/, 'Only Shopkeeper applicants may load KYC');
+assert.match(app, /\$\('kycForm'\)&&shopkeeperApplicantPortal/, 'Only Shopkeeper applicants may submit KYC');
 assert.match(app, /careers:\['customer'\]/, 'Careers portal must allow applicants with customer-role accounts');
 assert.match(app, /async function loadEmployeeApplicationPortal\(/, 'Employee application workflow missing');
 assert.match(app, /async function loadHRApplications\(/, 'HR application review workflow missing');
