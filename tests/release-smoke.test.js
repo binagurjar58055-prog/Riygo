@@ -42,7 +42,9 @@ assert.match(app, /shopkeeperApplicantPortal/, 'Shopkeeper portal must allow con
 assert.match(schema, /create policy "shop owner create application" on public\.shops for insert with check \(owner_id=auth\.uid\(\) and approved=false and membership_active=false\)/, 'Shopkeeper application must rely on pending-only owner RLS policy');
 assert.match(app, /approved:false,membership_active:false,is_open:false/, 'Shopkeeper self-application must never self-approve or activate membership');
 assert.match(app, /shopkeeper:\['merchant','customer'\]/, 'Shopkeeper portal must allow customer-role applicants before approval');
-assert.match(app, /\$\('authSignup'\)\.hidden=portalStaffLogin&&!applicantSignupPortal/, 'Applicant signup must be enabled only on Shopkeeper and Careers portals');
+assert.match(app, /function applyAuthFormMode\(\)/, 'Login-first and explicit registration mode must be present');
+assert.match(app, /if\(\$\('authSwitch'\)\)\$\('authSwitch'\)\.hidden=portalStaffLogin&&!canApply/, 'Only customer, Shopkeeper applicant, and Careers applicant portals may switch to registration');
+assert.match(app, /authFormMode='login';applyAuthFormMode\(\)/, 'Returning users must see login first');
 assert.match(app, /if\(\$\('authReset'\)\)\$\('authReset'\)\.hidden=false/, 'Staff users must retain password recovery');
 assert.match(app, /केवल पहले से स्वीकृत और अधिकृत अकाउंट से लॉगिन करें/, 'Staff login must explain approval-only access');
 assert.match(app, /admin:\['admin'\]/, 'Admin app must not admit Super Admin');
