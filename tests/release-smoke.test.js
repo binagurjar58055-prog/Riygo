@@ -95,7 +95,8 @@ assert.match(html, /authLogout/, 'Logout UI missing');
 assert.doesNotMatch(html, /id="kycArea"|id="kycForm"/, 'Customer storefront must not contain customer KYC fields');
 for (const role of roles) {
   const portal = fs.readFileSync('portals/' + portalPaths[role] + '/index.html', 'utf8');
-  assert.doesNotMatch(portal, /id="kycArea"|id="kycForm"/, role + ' portal must not contain a customer KYC form');
+  if (role === 'shopkeeper') assert.match(portal, /id="kycArea"/, 'Shopkeeper applicants must retain KYC');
+  else assert.doesNotMatch(portal, /id="kycArea"|id="kycForm"/, role + ' portal must not contain a customer KYC form');
 }
 assert.doesNotMatch(fs.readFileSync('portals/careers/index.html', 'utf8'), /id="kycArea"|id="kycForm"/, 'Careers applicants must not be asked for customer KYC');
 assert.match(fs.readFileSync('portals/shopkeeper/index.html', 'utf8'), /id="kycArea"/, 'Shopkeeper applicant KYC must remain available');
