@@ -81,3 +81,12 @@ Important date: the Consumer Protection (E-Commerce) Amendment Rules, 2026 are n
 
 ## Deployment retry note — 24 Dec 2026
 The retry of Pages run `51556695834` passed JavaScript validation and release smoke tests and uploaded the site artifact, but GitHub Pages deployment then failed because retrying the same workflow run left two artifacts named `github-pages` in that run. This is a GitHub Actions artifact-selection issue, not an application syntax or smoke-test failure. A fresh workflow run from a new commit was created as run [51557258904](https://github.com/binagurjar58055-prog/Riygo/actions/runs/51557258904), commit `ccf48fe1f6505dcfe8192589ad61d6538cb1a1ae`. It passed all JavaScript checks and release smoke tests, found exactly one Pages artifact, and GitHub reported the deployment successful on 24 Dec 2026. The public deployment is now updated to this commit.
+
+
+## Verified status — 26 Dec 2026
+- Source commit: `384263ecbd2b527bf2432cf51f749a01c775e42e`.
+- GitHub Pages run [51853809367](https://github.com/binagurjar58055-prog/Riygo/actions/runs/51853809367) completed successfully.
+- Android build run [51853809385](https://github.com/binagurjar58055-prog/Riygo/actions/runs/51853809385) completed successfully; all nine role APK jobs passed.
+- The nine APKs are GitHub Actions artifacts, not signed production releases. They expire on 24–25 Jan 2027; download and test them before expiry.
+- Read-only database verification on 26 Dec 2026: 3 profiles; 0 shops, products, orders, delivery tasks, employees, service zones, support tickets, finance entries and employee applications. Do not enable public ordering until real operations are onboarded and end-to-end tested.
+- Remaining blockers are unchanged: distinct independently developed web frontends (current portals still share `app.js` and one backend), signed release APKs, real seller/staff onboarding, payment gateway/prepaid, external messaging/push, background location, real finance settlement/payroll transfer, legal registrations and owner-approved launch.
