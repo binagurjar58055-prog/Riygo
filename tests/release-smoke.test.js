@@ -92,6 +92,13 @@ for (const fn of ['loadCustomerOrders','loadMerchantDashboard','loadStaffOrders'
 assert.match(html, /authSignup/, 'Signup UI missing');
 assert.match(html, /authLogin/, 'Login UI missing');
 assert.match(html, /authLogout/, 'Logout UI missing');
+assert.doesNotMatch(html, /id="kycArea"|id="kycForm"/, 'Customer storefront must not contain customer KYC fields');
+for (const role of roles) {
+  const portal = fs.readFileSync('portals/' + portalPaths[role] + '/index.html', 'utf8');
+  assert.doesNotMatch(portal, /id="kycArea"|id="kycForm"/, role + ' portal must not contain a customer KYC form');
+}
+assert.doesNotMatch(fs.readFileSync('portals/careers/index.html', 'utf8'), /id="kycArea"|id="kycForm"/, 'Careers applicants must not be asked for customer KYC');
+assert.match(fs.readFileSync('portals/shopkeeper/index.html', 'utf8'), /id="kycArea"/, 'Shopkeeper applicant KYC must remain available');
 assert.match(html, /sb_publishable_/, 'Expected publishable Supabase key not found');
 assert.doesNotMatch(html, /service_role|SUPABASE_SERVICE_ROLE/i, 'Service-role secret must never be shipped to the client');
 assert.match(workflow, /APP_ROLE:\s*\$\{\{ matrix\.id \}\}/, 'APK build must set its role marker');
@@ -202,7 +209,7 @@ assert.match(customerOrdersPanel, /data-order-refresh/, 'Customer must be able t
 assert.match(customerOrdersPanel, /लाइव GPS ट्रैकिंग अभी उपलब्ध नहीं/, 'Order tracking must not claim unavailable live GPS');
 assert.match(fs.readFileSync('styles.css', 'utf8'), /\.order-progress/, 'Customer order timeline styling missing');
 const serviceWorker = fs.readFileSync('sw.js', 'utf8');
-assert.match(serviceWorker, /riygo-live-v41/, 'Service worker must invalidate the previous offline cache');
+assert.match(serviceWorker, /riygo-live-v42/, 'Service worker must invalidate the previous offline cache');
 assert.match(html, /sw\.js\?v=20261224-05/, 'Portal shell must register the refreshed service worker');
 assert.match(serviceWorker, /styles\.css\?v=20261224-05/, 'Offline cache must include the current stylesheet');
 assert.match(serviceWorker, /app\.js\?v=20261226-02/, 'Offline cache must include the current application script');
@@ -231,16 +238,16 @@ assert.match(app, /p\.name,p\.category,p\.unit,db\.shops\.find/, 'Search must in
 assert.match(app, /productSearchStatus/, 'Search results must announce the visible result count or empty state');
 assert.match(html, /id="productSearchStatus"[^>]*aria-live="polite"/, 'Search result updates must be announced accessibly');
 assert.match(html, /कैटेगरी या दुकान खोजें/, 'Search hint must describe all supported search fields');
-assert.match(serviceWorker, /riygo-live-v41/, 'Service worker must refresh after customer search changes');
+assert.match(serviceWorker, /riygo-live-v42/, 'Service worker must refresh after customer search changes');
 assert.match(serviceWorker, /app\.js\?v=20261226-02/, 'Offline cache must include the latest app script');
 
 assert.match(app, /cat-count/, 'Customer category tiles must show live product counts');
 assert.match(app, /aria-label=.*सामान/, 'Category counts must be accessible to screen readers');
 assert.match(app, /selected\+' कैटेगरी में '\+filtered\.length\+' सामान उपलब्ध हैं।/, 'Category selection must announce its matching product count');
 assert.match(html, /app\.js\?v=20261226-02/, 'HTML must load the current category-count app script');
-assert.match(serviceWorker, /riygo-live-v41/, 'Service worker must refresh after category-count UI changes');
+assert.match(serviceWorker, /riygo-live-v42/, 'Service worker must refresh after category-count UI changes');
 assert.match(serviceWorker, /app\.js\?v=20261226-02/, 'Offline cache must include the category-count app script');
-assert.match(serviceWorker, /riygo-live-v41/, 'Service worker cache version must match the current release');
+assert.match(serviceWorker, /riygo-live-v42/, 'Service worker cache version must match the current release');
 for (const role of roles) {
   const portal = fs.readFileSync('portals/' + portalPaths[role] + '/index.html', 'utf8');
   assert.match(portal, /app\.js\?v=20261226-02/, 'Role portal must load the current application bundle: ' + role);
