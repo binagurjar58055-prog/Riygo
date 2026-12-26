@@ -7,7 +7,7 @@
 <div class="notice"><b>लॉन्च से पहले जाँच:</b> अकाउंट और कुछ डेटाबेस वर्कफ़्लो जुड़े हैं। वास्तविक दुकानें, OTP/SMS, ऑनलाइन भुगतान, GPS/लाइव ट्रैकिंग और कंपनी संचालन की सेवाएँ कॉन्फ़िगर व परीक्षण होने तक लाइव ऑर्डर/डिलीवरी उपलब्ध नहीं मानी जाएँ।</div>
 <section class="panel" id="accountPanel">
 <h2>RiyGo अकाउंट</h2>
-<p class="muted">एक बार अकाउंट बनाएँ। ईमेल verify करें और आगे हमेशा इसी अकाउंट से लॉगिन करें। आपकी प्रोफाइल, KYC, कार्ट और ऑर्डर सेव रहेंगे।</p>
+<p class="muted">एक बार अकाउंट बनाएँ। ईमेल verify करें और आगे हमेशा इसी अकाउंट से लॉगिन करें। आपकी प्रोफाइल, कार्ट और ऑर्डर सेव रहेंगे।</p>
 <div class="formgrid">
 <div class="field"><label>नाम (नए अकाउंट के लिए)</label><input id="authName" autocomplete="name" placeholder="आपका नाम"></div>
 <div class="field"><label>ईमेल</label><input id="authEmail" type="email" autocomplete="email" placeholder="name@example.com" required></div>
@@ -32,7 +32,7 @@
 <div class="section row"><span class="muted">RiyGo · स्थानीय दुकानें · COD उपलब्धता लाइव दुकान/ऑर्डर सेवा पर निर्भर</span></div>
 </main>
 <footer class="footer"><div class="wrap"><b>RiyGo</b> — स्थानीय दुकानों से भी अब घर बैठे खरीदारी!<br><a href="portals/careers/">RiyGo में नौकरी करें · Careers</a><div id="companyPublicDisclosure" class="muted" aria-live="polite">कंपनी की सार्वजनिक जानकारी लोड हो रही है…</div><br>© 2026 RiyGo. वास्तविक सेवा शुरू होने से पहले backend, सुरक्षा और payment/delivery integrations की जाँच आवश्यक है।</div></footer>
-<aside class="drawer" id="drawer"><button class="btn close" id="closeCart">बंद करें ✕</button><h2>आपका कार्ट</h2><div id="cartItems"></div><h3 id="cartTotal">कुल: ₹0</h3><div class="field" style="margin:12px 0"><label>डिलीवरी क्षेत्र</label><select id="deliveryArea" disabled><option value="">अभी कोई सक्रिय क्षेत्र नहीं है</option></select></div><div class="field" style="margin:12px 0"><label>डिलीवरी का पूरा पता</label><textarea id="deliveryAddress" rows="3" placeholder="मकान नंबर, गली, लैंडमार्क"></textarea></div><div class="notice">केवल वास्तविक, मंजूर दुकान के प्रोडक्ट और लॉगिन के साथ COD ऑर्डर बन सकता है।</div><button class="btn primary" style="width:100%" id="checkout">COD ऑर्डर बनाएँ</button></aside>
+<aside class="drawer" id="drawer"><button class="btn close" id="closeCart">बंद करें ✕</button><h2>आपका कार्ट</h2><div id="cartItems"></div><h3 id="cartTotal">कुल: ₹0</h3><div class="field" style="margin:12px 0"><label>डिलीवरी क्षेत्र</label><select id="deliveryArea" disabled><option value="">अभी कोई सक्रिय क्षेत्र नहीं है</option></select></div><div class="field" style="margin:12px 0"><label>डिलीवरी का पूरा पता</label><textarea id="deliveryAddress" rows="3" placeholder="मकान नंबर, गली, लैंडमार्क"></textarea></div><div class="field" style="margin:12px 0"><label for="paymentMethod">भुगतान का तरीका</label><select id="paymentMethod"><option value="cod" selected>Cash on Delivery (COD)</option><option value="online" disabled>Prepaid / Online — अभी उपलब्ध नहीं</option></select></div><div class="notice">COD ऑर्डर उपलब्ध सक्रिय क्षेत्र और वास्तविक मंजूर दुकान/प्रोडक्ट पर निर्भर है। Prepaid/Online भुगतान गेटवे जुड़ने और परीक्षण के बाद उपलब्ध होगा।</div><button class="btn primary" style="width:100%" id="checkout">COD ऑर्डर बनाएँ</button></aside>
 <div id="toast" class="toast" role="status"></div><script src="password-check.js?v=20261223-33"></script><script>
 window.RIYGO_SUPABASE_URL="https://ncfrevltmgeovizkmopn.supabase.co";
 window.RIYGO_SUPABASE_KEY="sb_publishable_fVQV_ZMya5u1f33-JSu7Rw_AftNraj-";
