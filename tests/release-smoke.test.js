@@ -89,6 +89,9 @@ assert.match(app, /यह केवल अनुरोध है; जाँच �
 assert.match(app, /class="stockAdjustForm"/, 'Merchant exact stock adjustment form missing');
 assert.match(app, /Number.isFinite\(stock\).*stock<0/, 'Merchant stock must reject invalid or negative quantities');
 assert.match(app, /function productCard\(p\)[\s\S]*?मात्रा: '\+esc\(p\.unit\)/, 'Customer product cards must show the database sale unit');
+assert.match(app, /const available=Number\.isFinite\(Number\(p\.stock\)\)&&Number\(p\.stock\)>0/, 'Product card must identify in-stock products');
+assert.match(app, /अभी उपलब्ध नहीं · मात्रा:/, 'Out-of-stock products must be clearly labelled');
+assert.match(app, /स्टॉक खत्म/, 'Out-of-stock add button must be disabled and labelled');
 assert.doesNotMatch(app, /function productCard\(p\)[\s\S]*?<select id="unit-/, 'Do not offer unsupported weight or volume variants at the base product price');
 assert.match(app, /function add\(id\)[\s\S]*?let unit=p\.unit/, 'Cart quantity must use the actual product sale unit');
 assert.match(app, /riygoApp/, 'Role-specific app routing missing');
@@ -221,10 +224,10 @@ assert.match(customerOrdersPanel, /data-order-refresh/, 'Customer must be able t
 assert.match(customerOrdersPanel, /लाइव GPS ट्रैकिंग अभी उपलब्ध नहीं/, 'Order tracking must not claim unavailable live GPS');
 assert.match(fs.readFileSync('styles.css', 'utf8'), /\.order-progress/, 'Customer order timeline styling missing');
 const serviceWorker = fs.readFileSync('sw.js', 'utf8');
-assert.match(serviceWorker, /riygo-live-v44/, 'Service worker must invalidate the previous offline cache');
-assert.match(html, /sw\.js\?v=20261231-01/, 'Portal shell must register the refreshed service worker');
+assert.match(serviceWorker, /riygo-live-v45/, 'Service worker must invalidate the previous offline cache');
+assert.match(html, /sw\.js\?v=20261231-02/, 'Portal shell must register the refreshed service worker');
 assert.match(serviceWorker, /styles\.css\?v=20261224-05/, 'Offline cache must include the current stylesheet');
-assert.match(serviceWorker, /app\.js\?v=20261231-01/, 'Offline cache must include the current application script');
+assert.match(serviceWorker, /app\.js\?v=20261231-02/, 'Offline cache must include the current application script');
 assert.match(serviceWorker, /portals\/careers\//, 'Offline cache must include the Careers portal entry');
 assert.match(serviceWorker, /portals\/support\//, 'Offline cache must include the Support portal entry');
 assert.match(html, /name="latitude"/, 'Shop applications must capture optional pickup latitude');
@@ -250,20 +253,20 @@ assert.match(app, /p\.name,p\.category,p\.unit,db\.shops\.find/, 'Search must in
 assert.match(app, /productSearchStatus/, 'Search results must announce the visible result count or empty state');
 assert.match(html, /id="productSearchStatus"[^>]*aria-live="polite"/, 'Search result updates must be announced accessibly');
 assert.match(html, /कैटेगरी या दुकान खोजें/, 'Search hint must describe all supported search fields');
-assert.match(serviceWorker, /riygo-live-v44/, 'Service worker must refresh after customer search changes');
-assert.match(serviceWorker, /app\.js\?v=20261231-01/, 'Offline cache must include the latest app script');
+assert.match(serviceWorker, /riygo-live-v45/, 'Service worker must refresh after customer search changes');
+assert.match(serviceWorker, /app\.js\?v=20261231-02/, 'Offline cache must include the latest app script');
 
 assert.match(app, /cat-count/, 'Customer category tiles must show live product counts');
 assert.match(app, /aria-label=.*सामान/, 'Category counts must be accessible to screen readers');
 assert.match(app, /selected\+' कैटेगरी में '\+filtered\.length\+' सामान उपलब्ध हैं।/, 'Category selection must announce its matching product count');
-assert.match(html, /app\.js\?v=20261231-01/, 'HTML must load the current category-count app script');
-assert.match(serviceWorker, /riygo-live-v44/, 'Service worker must refresh after category-count UI changes');
-assert.match(serviceWorker, /app\.js\?v=20261231-01/, 'Offline cache must include the category-count app script');
-assert.match(serviceWorker, /riygo-live-v44/, 'Service worker cache version must match the current release');
+assert.match(html, /app\.js\?v=20261231-02/, 'HTML must load the current category-count app script');
+assert.match(serviceWorker, /riygo-live-v45/, 'Service worker must refresh after category-count UI changes');
+assert.match(serviceWorker, /app\.js\?v=20261231-02/, 'Offline cache must include the category-count app script');
+assert.match(serviceWorker, /riygo-live-v45/, 'Service worker cache version must match the current release');
 for (const role of roles) {
   const portal = fs.readFileSync('portals/' + portalPaths[role] + '/index.html', 'utf8');
-  assert.match(portal, /app\.js\?v=20261231-01/, 'Role portal must load the current application bundle: ' + role);
-  assert.match(portal, /sw\.js\?v=20261231-01/, 'Role portal must register the current service worker: ' + role);
+  assert.match(portal, /app\.js\?v=20261231-02/, 'Role portal must load the current application bundle: ' + role);
+  assert.match(portal, /sw\.js\?v=20261231-02/, 'Role portal must register the current service worker: ' + role);
 }
 
 
